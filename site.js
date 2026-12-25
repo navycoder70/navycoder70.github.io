@@ -1,30 +1,114 @@
-const selected=[
- ["enterprise-rag-assistant","Atlas","Angular · .NET · FastAPI · Qdrant","I built a document assistant that shows the passage behind each answer. On 12 synthetic questions, the expected source appeared in the first three results 10 times.","Atlas her yanıtın dayandığı bölümü gösteriyor. 12 sentetik sorunun 10’unda beklenen kaynak ilk üç sonuç arasına girdi.","atlas.png","https://raw.githubusercontent.com/navycoder70/enterprise-rag-assistant/main/docs/demo.mp4","Demo"],
- ["learning-ai","Learning AI","JavaScript · Python · MCP","A free Turkish learning platform with 40 lessons. Change a dataset, compare regression models, or run Python in the browser.","40 derslik ücretsiz Türkçe eğitim platformu. Veri setini değiştir, regresyon modellerini karşılaştır veya tarayıcıda Python çalıştır.","learning.png","https://navycoder70.github.io/learning-ai/","Live ↗","Site ↗"]
+const selected = [
+  [
+    "intelligent-sql-assistant",
+    "Mercek",
+    "Angular · .NET · SQL · ECharts",
+    "Ask a retail question in Turkish, inspect the SQL behind the chart and export the results to Excel. I used 780 synthetic observations to test the reporting workflow.",
+    "Türkçe perakende sorularını SQL sorgularına, grafiklere ve Excel raporlarına dönüştürdüm. Raporlama akışını 780 sentetik gözlemle sınadım.",
+    "mercek.png",
+  ],
+  [
+    "enterprise-rag-assistant",
+    "Atlas",
+    "Angular · .NET · FastAPI · Qdrant",
+    "I built a document assistant that shows the passage behind each answer. On 12 synthetic questions, the expected source appeared in the first three results 10 times.",
+    "Atlas her yanıtın dayandığı bölümü gösteriyor. 12 sentetik sorunun 10’unda beklenen kaynak ilk üç sonuç arasına girdi.",
+    "atlas.png",
+    "https://raw.githubusercontent.com/navycoder70/enterprise-rag-assistant/main/docs/demo.mp4",
+    "Demo",
+  ],
+  [
+    "learning-ai",
+    "Learning AI",
+    "JavaScript · Python · MCP",
+    "A free Turkish learning platform with 40 lessons. Change a dataset, compare regression models, or run Python in the browser.",
+    "40 derslik ücretsiz Türkçe eğitim platformu. Veri setini değiştir, regresyon modellerini karşılaştır veya tarayıcıda Python çalıştır.",
+    "learning.png",
+    "https://navycoder70.github.io/learning-ai/",
+    "Live ↗",
+    "Site ↗",
+  ],
 ];
-const base="https://github.com/navycoder70/";
-const lang=document.getElementById("language");
-const labels=Array.from(document.querySelectorAll("[data-tr]"),el=>[el,el.textContent]);
-const local=new URLSearchParams(location.search).get("lang");
-let tr=local==="tr"||(!local&&navigator.language.startsWith("tr"));
-function render(){
- document.documentElement.lang=tr?"tr":"en";
- for(const [element,en] of labels)element.textContent=tr?element.dataset.tr:en;
- lang.textContent=tr?"EN":"TR";
- lang.setAttribute("aria-label",tr?"English":"Türkçe");
- document.getElementById("resume").href=tr?"Mehmet-Ozlu-TR.pdf":"Mehmet-Ozlu-EN.pdf";
- document.getElementById("selected").innerHTML=selected.map(([repo,name,stack,en,turkish,img,link,label,other])=>
- '<article><div><small>'+stack+'</small><h3>'+name+'</h3><p>'+(tr?turkish:en)+'</p><div class="links"><a href="'+base+repo+'">GitHub ↗</a>'+(link?'<a href="'+link+'">'+(tr&&other?other:label)+'</a>':'')+'</div></div><img loading="lazy" alt="'+name+'" src="'+img+'"></article>').join("");
+const base = "https://github.com/navycoder70/";
+const lang = document.getElementById("language");
+const labels = Array.from(document.querySelectorAll("[data-tr]"), (el) => [
+  el,
+  el.textContent,
+]);
+const local = new URLSearchParams(location.search).get("lang");
+let tr = local === "tr" || (!local && navigator.language.startsWith("tr"));
+function render() {
+  document.documentElement.lang = tr ? "tr" : "en";
+  for (const [element, en] of labels)
+    element.textContent = tr ? element.dataset.tr : en;
+  lang.textContent = tr ? "EN" : "TR";
+  lang.setAttribute("aria-label", tr ? "English" : "Türkçe");
+  document.getElementById("resume").href = tr
+    ? "Mehmet-Ozlu-TR.pdf"
+    : "Mehmet-Ozlu-EN.pdf";
+  document.getElementById("selected").innerHTML = selected
+    .map(
+      ([repo, name, stack, en, turkish, img, link, label, other]) =>
+        "<article><div><small>" +
+        stack +
+        "</small><h3>" +
+        name +
+        "</h3><p>" +
+        (tr ? turkish : en) +
+        '</p><div class="links"><a href="' +
+        base +
+        repo +
+        '">GitHub ↗</a>' +
+        (link
+          ? '<a href="' + link + '">' + (tr && other ? other : label) + "</a>"
+          : "") +
+        '</div></div><img loading="lazy" alt="' +
+        name +
+        '" src="' +
+        img +
+        '"></article>',
+    )
+    .join("");
 }
-lang.onclick=()=>{tr=!tr;history.replaceState(null,"","?lang="+(tr?"tr":"en")+location.hash);render()};
+lang.onclick = () => {
+  tr = !tr;
+  history.replaceState(null, "", "?lang=" + (tr ? "tr" : "en") + location.hash);
+  render();
+};
 render();
-async function publicProjects(){
- const response=await fetch("https://api.github.com/users/navycoder70/repos?type=owner&sort=created&per_page=100");
- if(!response.ok)return;
- for(const repo of await response.json()){
- if(repo.fork||repo.archived||repo.private||!repo.size||repo.name==="navycoder70.github.io"||repo.name==="navycoder70"||selected.some(row=>row[0]===repo.name))continue;
- if(repo.created_at.slice(0,10)<"2026-12-25"&&!repo.topics?.includes("portfolio-project"))continue;
- const link=document.createElement("a");link.href=base+encodeURIComponent(repo.name);link.textContent=repo.name+" ↗"+(repo.description?" · "+repo.description:"");document.getElementById("more").append(link);
- }
+async function publicProjects() {
+  const response = await fetch(
+    "https://api.github.com/users/navycoder70/repos?type=owner&sort=created&per_page=100",
+  );
+  if (!response.ok) return;
+  for (const repo of await response.json()) {
+    if (
+      repo.fork ||
+      repo.archived ||
+      repo.private ||
+      repo.name === "navycoder70.github.io" ||
+      repo.name === "navycoder70" ||
+      selected.some((row) => row[0] === repo.name)
+    )
+      continue;
+    if (
+      repo.created_at.slice(0, 10) < "2026-12-25" &&
+      !repo.topics?.includes("portfolio-project")
+    )
+      continue;
+    if (!repo.size) {
+      const commits = await fetch(
+        "https://api.github.com/repos/navycoder70/" +
+          encodeURIComponent(repo.name) +
+          "/commits?per_page=1",
+      );
+      if (!commits.ok) continue;
+    }
+    const link = document.createElement("a");
+    link.href = base + encodeURIComponent(repo.name);
+    link.textContent =
+      repo.name + " ↗" + (repo.description ? " · " + repo.description : "");
+    document.getElementById("more").append(link);
+  }
 }
-publicProjects().catch(()=>{});
+publicProjects().catch(() => {});
