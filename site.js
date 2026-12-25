@@ -7,7 +7,7 @@ const selected = [
     "Türkçe perakende sorularını SQL sorgularına, grafiklere ve Excel raporlarına dönüştürdüm. Raporlama akışını 780 sentetik gözlemle sınadım.",
     "mercek.png",
     "https://raw.githubusercontent.com/navycoder70/intelligent-sql-assistant/main/docs/demo.mp4",
-    "Demo",
+    "Video",
   ],
   [
     "enterprise-rag-assistant",
@@ -17,7 +17,17 @@ const selected = [
     "Atlas her yanıtın dayandığı bölümü gösteriyor. 12 sentetik sorunun 10’unda beklenen kaynak ilk üç sonuç arasına girdi.",
     "atlas.png",
     "https://raw.githubusercontent.com/navycoder70/enterprise-rag-assistant/main/docs/demo.mp4",
-    "Demo",
+    "Video",
+  ],
+  [
+    "multi-agent-business-intelligence",
+    "Pusula",
+    "Python · LangGraph · FastAPI · SQLite",
+    "Compare two quarters of sales, identify the category losing volume and approve a forecast report. I used LangGraph to validate the totals before release.",
+    "İki çeyreğin satışlarını karşılaştır, düşüşteki kategoriyi bul ve tahmin raporunu onayla. Toplamları rapor öncesinde LangGraph ile doğruladım.",
+    "pusula.png",
+    null,
+    null,
   ],
   [
     "learning-ai",
@@ -43,6 +53,8 @@ function render() {
   document.documentElement.lang = tr ? "tr" : "en";
   for (const [element, en] of labels)
     element.textContent = tr ? element.dataset.tr : en;
+  document.getElementById("try").href =
+    "demo.html?project=mercek&lang=" + (tr ? "tr" : "en");
   lang.textContent = tr ? "EN" : "TR";
   lang.setAttribute("aria-label", tr ? "English" : "Türkçe");
   document.getElementById("resume").href = tr
@@ -57,7 +69,17 @@ function render() {
         name +
         "</h3><p>" +
         (tr ? turkish : en) +
-        '</p><div class="links"><a href="' +
+        '</p><div class="links">' +
+        (repo === "learning-ai"
+          ? ""
+          : '<a class="cta" href="demo.html?project=' +
+            name.toLowerCase() +
+            "&lang=" +
+            (tr ? "tr" : "en") +
+            '">' +
+            (tr ? "Demoyu dene" : "Try demo") +
+            " →</a>") +
+        '<a href="' +
         base +
         repo +
         '">GitHub ↗</a>' +
