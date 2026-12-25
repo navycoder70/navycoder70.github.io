@@ -62,7 +62,7 @@ const { chromium } = require("playwright-core"),
         const base = "/" + lang + "/",
           prefix = base + (lang === "tr" ? "projeler" : "projects") + "/";
         await go(base);
-        assert.equal(await p.locator("article").count(), 18);
+        assert.equal(await p.locator("article").count(), 19);
         assert.equal(await p.locator("#metrics tbody tr").count(), 4);
         assert(
           (await p.getAttribute("iframe", "src")).includes("Mehmet-Ozlu-AI-"),
@@ -198,7 +198,7 @@ const { chromium } = require("playwright-core"),
     }
     const nojs = await b.newPage({ javaScriptEnabled: false });
     await nojs.goto(root + "/tr/");
-    assert.equal(await nojs.locator("article").count(), 18);
+    assert.equal(await nojs.locator("article").count(), 19);
     await p.goto(root + "/?lang=tr#work", { waitUntil: "commit" });
     await p.waitForURL("**/tr/#work");
     assert.deepEqual(errors, []);

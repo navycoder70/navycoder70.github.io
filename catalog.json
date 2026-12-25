@@ -258,5 +258,19 @@
     "Örnek kayıtları incele veya tarayıcıda iki profil oluştur.",
     "Each profile opens the same local journal. Transfer encrypted backups manually between devices.",
     "İki profil aynı tarayıcıdaki günlüğü açar. Başka bir cihaza geçmek için şifreli yedeği elle taşı."
+  ],
+  [
+    "pati-adasi",
+    "Pati Adası",
+    "pati-adasi",
+    "JavaScript,Agent Workflows,SVG,Dijkstra",
+    "engine.js",
+    "Turkish commands|Task planning|Dijkstra|SVG",
+    "Give three animal agents a goal in Turkish and watch them prepare an island festival.",
+    "Üç minik ajana Türkçe görev ver, adayı birlikte şenliğe hazırlasınlar.",
+    "Try “Feneri yak” to light the lighthouse.",
+    "“Feneri yak” yaz ve görev planını incele.",
+    "Try “Feneri yak” to light the lighthouse. A local parser maps Turkish words to tasks. Agents gather wood and stone, build the bridge and recalculate the path across the water. Reloading restores the queue and refunds reserved supplies before restarting unfinished tasks.",
+    "“Feneri yak” komutuyla başla. Yerel sözlük komutu göreve dönüştürür. Ajanlar odun ve taş toplar, köprüyü kurar ve yeni yolu kullanarak karşıya geçer. Sayfa yenilenince yarım kalan işler için ayrılan kaynaklar iade edilir ve ekip görevleri yeniden paylaşır."
   ]
 ]
