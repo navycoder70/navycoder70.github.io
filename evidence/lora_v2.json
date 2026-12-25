@@ -1,0 +1,638 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "rank": 4,
+  "epochs": [
+    {
+      "train": 1.1684716145197551,
+      "validation": 1.0298445224761963,
+      "correct": 17
+    },
+    {
+      "train": 0.9494367904133267,
+      "validation": 0.7454960346221924,
+      "correct": 36
+    },
+    {
+      "train": 0.5200414525138007,
+      "validation": 0.2902374565601349,
+      "correct": 36
+    },
+    {
+      "train": 0.12948457275827727,
+      "validation": 0.061053454875946045,
+      "correct": 36
+    },
+    {
+      "train": 0.007685717932569484,
+      "validation": 0.010597766377031803,
+      "correct": 36
+    },
+    {
+      "train": 0.0006842159814873917,
+      "validation": 0.0023572875652462244,
+      "correct": 36
+    },
+    {
+      "train": 0.0001844299882173396,
+      "validation": 0.0031339533161371946,
+      "correct": 36
+    }
+  ],
+  "base": {
+    "correct": 23,
+    "total": 72,
+    "seconds": 9.735,
+    "loss": 1.2636889219284058,
+    "pred": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "trainable": 64512,
+  "test": [
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 2 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      2,
+      "Bursa"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 4 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      4,
+      "Bursa"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 8 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      8,
+      "Bursa"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 12 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      12,
+      "Bursa"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 2 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      2,
+      "\u0130zmir"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 4 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      4,
+      "\u0130zmir"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 8 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      8,
+      "\u0130zmir"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 12 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      12,
+      "\u0130zmir"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 2 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      2,
+      "Ankara"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 4 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      4,
+      "Ankara"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 8 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      8,
+      "Ankara"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 12 haftal\u0131k sat\u0131\u015f tutar\u0131 raporunu \u00e7\u0131kar",
+      0,
+      12,
+      "Ankara"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 2 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      2,
+      "Bursa"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 4 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      4,
+      "Bursa"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 8 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      8,
+      "Bursa"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 12 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      12,
+      "Bursa"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 2 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      2,
+      "\u0130zmir"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 4 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      4,
+      "\u0130zmir"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 8 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      8,
+      "\u0130zmir"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 12 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      12,
+      "\u0130zmir"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 2 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      2,
+      "Ankara"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 4 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      4,
+      "Ankara"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 8 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      8,
+      "Ankara"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 12 haftal\u0131k kapasite miktar\u0131 raporunu \u00e7\u0131kar",
+      1,
+      12,
+      "Ankara"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 2 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      2,
+      "Bursa"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 4 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      4,
+      "Bursa"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 8 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      8,
+      "Bursa"
+    ],
+    [
+      "Bursa ma\u011fazalar\u0131 i\u00e7in 12 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      12,
+      "Bursa"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 2 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      2,
+      "\u0130zmir"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 4 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      4,
+      "\u0130zmir"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 8 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      8,
+      "\u0130zmir"
+    ],
+    [
+      "\u0130zmir ma\u011fazalar\u0131 i\u00e7in 12 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      12,
+      "\u0130zmir"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 2 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      2,
+      "Ankara"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 4 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      4,
+      "Ankara"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 8 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      8,
+      "Ankara"
+    ],
+    [
+      "Ankara ma\u011fazalar\u0131 i\u00e7in 12 haftal\u0131k iade adedi raporunu \u00e7\u0131kar",
+      2,
+      12,
+      "Ankara"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 2 hafta, \u015fehir Bursa",
+      0,
+      2,
+      "Bursa"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 4 hafta, \u015fehir Bursa",
+      0,
+      4,
+      "Bursa"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 8 hafta, \u015fehir Bursa",
+      0,
+      8,
+      "Bursa"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 12 hafta, \u015fehir Bursa",
+      0,
+      12,
+      "Bursa"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 2 hafta, \u015fehir \u0130zmir",
+      0,
+      2,
+      "\u0130zmir"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 4 hafta, \u015fehir \u0130zmir",
+      0,
+      4,
+      "\u0130zmir"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 8 hafta, \u015fehir \u0130zmir",
+      0,
+      8,
+      "\u0130zmir"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 12 hafta, \u015fehir \u0130zmir",
+      0,
+      12,
+      "\u0130zmir"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 2 hafta, \u015fehir Ankara",
+      0,
+      2,
+      "Ankara"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 4 hafta, \u015fehir Ankara",
+      0,
+      4,
+      "Ankara"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 8 hafta, \u015fehir Ankara",
+      0,
+      8,
+      "Ankara"
+    ],
+    [
+      "Bana sat\u0131\u015f tutar\u0131 verisini ver, d\u00f6nem 12 hafta, \u015fehir Ankara",
+      0,
+      12,
+      "Ankara"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 2 hafta, \u015fehir Bursa",
+      1,
+      2,
+      "Bursa"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 4 hafta, \u015fehir Bursa",
+      1,
+      4,
+      "Bursa"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 8 hafta, \u015fehir Bursa",
+      1,
+      8,
+      "Bursa"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 12 hafta, \u015fehir Bursa",
+      1,
+      12,
+      "Bursa"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 2 hafta, \u015fehir \u0130zmir",
+      1,
+      2,
+      "\u0130zmir"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 4 hafta, \u015fehir \u0130zmir",
+      1,
+      4,
+      "\u0130zmir"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 8 hafta, \u015fehir \u0130zmir",
+      1,
+      8,
+      "\u0130zmir"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 12 hafta, \u015fehir \u0130zmir",
+      1,
+      12,
+      "\u0130zmir"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 2 hafta, \u015fehir Ankara",
+      1,
+      2,
+      "Ankara"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 4 hafta, \u015fehir Ankara",
+      1,
+      4,
+      "Ankara"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 8 hafta, \u015fehir Ankara",
+      1,
+      8,
+      "Ankara"
+    ],
+    [
+      "Bana kapasite miktar\u0131 verisini ver, d\u00f6nem 12 hafta, \u015fehir Ankara",
+      1,
+      12,
+      "Ankara"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 2 hafta, \u015fehir Bursa",
+      2,
+      2,
+      "Bursa"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 4 hafta, \u015fehir Bursa",
+      2,
+      4,
+      "Bursa"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 8 hafta, \u015fehir Bursa",
+      2,
+      8,
+      "Bursa"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 12 hafta, \u015fehir Bursa",
+      2,
+      12,
+      "Bursa"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 2 hafta, \u015fehir \u0130zmir",
+      2,
+      2,
+      "\u0130zmir"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 4 hafta, \u015fehir \u0130zmir",
+      2,
+      4,
+      "\u0130zmir"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 8 hafta, \u015fehir \u0130zmir",
+      2,
+      8,
+      "\u0130zmir"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 12 hafta, \u015fehir \u0130zmir",
+      2,
+      12,
+      "\u0130zmir"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 2 hafta, \u015fehir Ankara",
+      2,
+      2,
+      "Ankara"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 4 hafta, \u015fehir Ankara",
+      2,
+      4,
+      "Ankara"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 8 hafta, \u015fehir Ankara",
+      2,
+      8,
+      "Ankara"
+    ],
+    [
+      "Bana iade adedi verisini ver, d\u00f6nem 12 hafta, \u015fehir Ankara",
+      2,
+      12,
+      "Ankara"
+    ]
+  ],
+  "selected_epoch": 6,
+  "adapted": {
+    "correct": 60,
+    "total": 72,
+    "seconds": 8.828,
+    "loss": 0.8453415036201477,
+    "pred": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  }
+}

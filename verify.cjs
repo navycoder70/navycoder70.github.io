@@ -67,6 +67,10 @@ const { chromium } = require("playwright-core"),
         assert(
           (await p.getAttribute("iframe", "src")).includes("Mehmet-Ozlu-AI-"),
         );
+        await p.click("#example");
+        assert((await p.innerText("#evidence")).includes("Kubernetes"));
+        assert.equal(await p.locator("#evidence a").count(), 8);
+        await p.click("#erase");
         await p.fill("#finder", "motionlab");
         assert.equal(await p.locator("article:visible").count(), 1);
         await p.fill("#finder", "");
@@ -80,6 +84,11 @@ const { chromium } = require("playwright-core"),
         await p.press("form input", "Enter");
         assert.equal(await p.locator("#answers a").count(), 0);
         await p.click("#theme");
+        await go(base + "dashboard/");
+        await p.waitForSelector("#measure");
+        assert.equal(await p.locator("#arena meter").count(), 9);
+        await go(base + "blog/denge/");
+        await p.waitForSelector("#denge");
         await go(base + "dashboard/");
         await p.click("#probe");
         await p.waitForFunction(() =>

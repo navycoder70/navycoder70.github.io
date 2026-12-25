@@ -1,0 +1,100 @@
+[
+    {
+        "repo":  "denge-allocation",
+        "name":  "Model and service checks",
+        "url":  "https://github.com/navycoder70/denge-allocation/actions/runs/51862097345",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "denge-allocation",
+        "name":  "Model and service checks",
+        "url":  "https://github.com/navycoder70/denge-allocation/actions/runs/51861378452",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "enterprise-rag-assistant",
+        "name":  "verify",
+        "url":  "https://github.com/navycoder70/enterprise-rag-assistant/actions/runs/51862043608",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "enterprise-rag-assistant",
+        "name":  "verify",
+        "url":  "https://github.com/navycoder70/enterprise-rag-assistant/actions/runs/51857743908",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "enterprise-rag-assistant",
+        "name":  "verify",
+        "url":  "https://github.com/navycoder70/enterprise-rag-assistant/actions/runs/51808546392",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "enterprise-rag-assistant",
+        "name":  "verify",
+        "url":  "https://github.com/navycoder70/enterprise-rag-assistant/actions/runs/51782744375",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "retail-ai-engineering",
+        "name":  "Verify retail experiments",
+        "url":  "https://github.com/navycoder70/retail-ai-engineering/actions/runs/51862222329",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "retail-ai-engineering",
+        "name":  "pages build and deployment",
+        "url":  "https://github.com/navycoder70/retail-ai-engineering/actions/runs/51862220836",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "retail-ai-engineering",
+        "name":  "Verify retail experiments",
+        "url":  "https://github.com/navycoder70/retail-ai-engineering/actions/runs/51857480048",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "retail-ai-engineering",
+        "name":  "pages build and deployment",
+        "url":  "https://github.com/navycoder70/retail-ai-engineering/actions/runs/51857473724",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "navycoder70.github.io",
+        "name":  "Portfolio checks",
+        "url":  "https://github.com/navycoder70/navycoder70.github.io/actions/runs/51858405911",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "navycoder70.github.io",
+        "name":  "pages build and deployment",
+        "url":  "https://github.com/navycoder70/navycoder70.github.io/actions/runs/51858404202",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "navycoder70.github.io",
+        "name":  "Portfolio checks",
+        "url":  "https://github.com/navycoder70/navycoder70.github.io/actions/runs/51858253242",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "navycoder70.github.io",
+        "name":  "pages build and deployment",
+        "url":  "https://github.com/navycoder70/navycoder70.github.io/actions/runs/51858251918",
+        "date":  "2026-12-25",
+        "result":  "success"
+    }
+]

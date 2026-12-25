@@ -192,7 +192,9 @@ const pre = (obj) => {
 };
 async function labs(id) {
   const r = await fetch(
-    "/evidence/" + (id === "ongoru" ? "forecast" : id === "atlas" ? "playground" : id) + ".json",
+    "/evidence/" +
+      (id === "ongoru" ? "forecast" : id === "atlas" ? "playground" : id) +
+      ".json",
   );
   if (!r.ok) throw Error("data");
   const data = await r.json(),
@@ -442,5 +444,118 @@ if ($("#probe"))
         " ms";
     } catch {
       $("#timing").textContent = t("Unavailable", "Ulaşılamadı");
+    }
+  };
+
+if ($("#matcher")) {
+  const code = "https://github.com/navycoder70/",
+    local = tr ? "/tr/projeler/" : "/en/projects/";
+  const skills = [
+    ["Python", /\bpython\b/i, "atlas", "mercek", "ongoru"],
+    ["SQL", /\bsql\b/i, "mercek"],
+    ["SQL Server", /sql server|mssql/i, "mercek"],
+    ["RAG", /\brag\b|retrieval.augmented/i, "atlas"],
+    [".NET", /\.net|c#/i, "atlas", "mercek"],
+    ["Angular", /angular/i, "atlas", "mercek"],
+    [
+      "Machine Learning",
+      /machine learning|makine öğren|\bml\b|lightgbm/i,
+      "ongoru",
+      "denge",
+    ],
+    ["Docker", /docker/i, "atlas", "mercek", "ongoru"],
+    ["FastAPI", /fastapi/i, "mercek", "atlas"],
+    ["LangGraph", /langgraph|ai agent/i, "pusula"],
+    ["MLflow", /mlflow/i, "tracking"],
+    ["Observability", /observability|opentelemetry|gözlemlenebilir/i, "gozcu"],
+    ["Cloudflare", /cloudflare|\bd1\b/i, "denge"],
+    ["PyTorch", /pytorch/i, "damga"],
+    ...[
+      "Kubernetes",
+      "Terraform",
+      "AWS",
+      "Kafka",
+      "Spark",
+      "Grafana",
+      "Airflow",
+      "Azure AI",
+      "TensorFlow",
+      "Go",
+      "Rust",
+    ].map((k) => [k, new RegExp("\\b" + k + "\\b", "i")]),
+  ];
+  const map = {
+    atlas: ["Atlas", local + "atlas/"],
+    mercek: ["Mercek", local + "mercek/"],
+    ongoru: ["Öngörü", local + "ongoru/"],
+    pusula: ["Pusula", local + "pusula/"],
+    denge: ["Denge", code + "denge-allocation/blob/main/src/worker.js"],
+    gozcu: ["Gözcü", code + "retail-ai-engineering/blob/main/service.py"],
+    tracking: [
+      "Öngörü",
+      code + "retail-demand-forecasting/blob/main/tracking.py",
+    ],
+    damga: ["Damga", code + "retail-ai-engineering/blob/main/damga.py"],
+  };
+  $("#match").onclick = () => {
+    const rows = skills.filter(([, pattern]) => pattern.test($("#job").value));
+    $("#evidence").innerHTML = rows.length
+      ? rows
+          .map(
+            ([label, regex, ...hits]) =>
+              "<p><b>" +
+              label +
+              "</b> · " +
+              (hits.length
+                ? hits
+                    .map(
+                      (k) =>
+                        '<a href="' + map[k][1] + '">' + map[k][0] + "</a>",
+                    )
+                    .join(" / ")
+                : t("No verified project", "Doğrulanmış proje yok")) +
+              "</p>",
+          )
+          .join("")
+      : t(
+          "No skills from the supported list detected.",
+          "Desteklenen listeden bir beceri bulunamadı.",
+        );
+  };
+  $("#example").onclick = () => {
+    $("#job").value =
+      "Python, SQL, RAG, Machine Learning, Observability, Kubernetes";
+    $("#match").click();
+  };
+  $("#erase").onclick = () => {
+    $("#job").value = "";
+    $("#evidence").replaceChildren();
+  };
+  $("#job").oninput = () => $("#evidence").replaceChildren();
+}
+if ($("#measure"))
+  $("#measure").onclick = async () => {
+    const label = $("#measurement");
+    label.textContent = t("Loading…", "Yükleniyor…");
+    try {
+      const r = await fetch($("#measure").dataset.source, {
+        cache: "no-store",
+        credentials: "omit",
+      });
+      if (!r.ok) throw Error();
+      const data = await r.json();
+      label.textContent = data.samples
+        ? data.samples +
+          t(" recent requests", " son istek") +
+          " · " +
+          data.percentiles
+            .map((ms, i) => ["P50", "P95", "P99"][i] + " " + ms + " ms")
+            .join(" · ")
+        : t("No samples", "Örnek yok");
+    } catch {
+      label.textContent = t(
+        "Use the traces link to inspect the service.",
+        "İşlem kayıtları bağlantısından servisi kontrol edebilirsin.",
+      );
     }
   };

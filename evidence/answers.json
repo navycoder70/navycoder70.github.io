@@ -1,0 +1,589 @@
+{
+  "BM25": {
+    "total": 100,
+    "correct": 55,
+    "wrong": 20,
+    "abstain": 25,
+    "errors": [
+      {
+        "query": "Paket varış tarihi?",
+        "required": "3 iş günü",
+        "answer": ""
+      },
+      {
+        "query": "Sevkiyatlar kaç günde ulaşır?",
+        "required": "3 iş günü",
+        "answer": ""
+      },
+      {
+        "query": "Siparişim adresime kaç günde ulaşır?",
+        "required": "3 iş günü",
+        "answer": ""
+      },
+      {
+        "query": "Geri gönderme şifresi ne zaman biter?",
+        "required": "48 saat",
+        "answer": ""
+      },
+      {
+        "query": "Ürünü geri yollamak için kod süresi?",
+        "required": "48 saat",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Stokları haftanın hangi günü sayıyoruz?",
+        "required": "her pazartesi",
+        "answer": "Eğitim kaydı cuma günü kapanır."
+      },
+      {
+        "query": "Raftaki ürünler ne zaman sayılır?",
+        "required": "her pazartesi",
+        "answer": "Kırık ürünler karantina rafına ayrılır."
+      },
+      {
+        "query": "Mağazada sayım günü hangisi?",
+        "required": "her pazartesi",
+        "answer": "Eğitim kaydı cuma günü kapanır."
+      },
+      {
+        "query": "Hesap parolası sıfırlama süresi?",
+        "required": "15 dakika",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Mal kabul binasına sabah kaçta girerim?",
+        "required": "08.00",
+        "answer": ""
+      },
+      {
+        "query": "Tedarikçi faturasını ne zaman öderiz?",
+        "required": "30 gün",
+        "answer": ""
+      },
+      {
+        "query": "Borç kapatma süresi?",
+        "required": "30 gün",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Kursa yazılmak için son gün?",
+        "required": "cuma günü",
+        "answer": "Ürün transferi için bölge yöneticisi onayı gerekir."
+      },
+      {
+        "query": "Seminer kayıtları ne zaman bitiyor?",
+        "required": "cuma günü",
+        "answer": ""
+      },
+      {
+        "query": "Eğitime katılmak için son tarih?",
+        "required": "cuma günü",
+        "answer": "Ürün transferi için bölge yöneticisi onayı gerekir."
+      },
+      {
+        "query": "Transfer yetkilisi kim?",
+        "required": "bölge yöneticisi",
+        "answer": ""
+      },
+      {
+        "query": "Ürünü başka şubeye taşımayı kim onaylar?",
+        "required": "bölge yöneticisi",
+        "answer": ""
+      },
+      {
+        "query": "Kasa personelinin mesai süresi?",
+        "required": "yedi saat",
+        "answer": "Kasa açılışı çift imza gerektirir."
+      },
+      {
+        "query": "Vardiya süresi kaç saat?",
+        "required": "yedi saat",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Ödeme noktasında çalışma süresi ne?",
+        "required": "yedi saat",
+        "answer": "Fatura ödeme vadesi 30 gündür."
+      },
+      {
+        "query": "Kırılan ürünleri nereye koyarım?",
+        "required": "karantina rafına",
+        "answer": ""
+      },
+      {
+        "query": "Hasarlı parçalar hangi rafta?",
+        "required": "karantina rafına",
+        "answer": ""
+      },
+      {
+        "query": "Zarar gören malı nereye ayırayım?",
+        "required": "karantina rafına",
+        "answer": ""
+      },
+      {
+        "query": "Etiket ne zaman değiştirilir?",
+        "required": "satış öncesi",
+        "answer": ""
+      },
+      {
+        "query": "Satıştan önce etiket yenilenir mi?",
+        "required": "satış öncesi",
+        "answer": "Yıllık izin talebi iki hafta önce açılır."
+      },
+      {
+        "query": "Pazar günü fiyat avantajı nedir?",
+        "required": "yüzde on",
+        "answer": "Eğitim kaydı cuma günü kapanır."
+      },
+      {
+        "query": "Isınan sevkiyatı kime bildiririm?",
+        "required": "kalite ekibine",
+        "answer": ""
+      },
+      {
+        "query": "Sıcaklık ihlalinin muhatabı kim?",
+        "required": "kalite ekibine",
+        "answer": ""
+      },
+      {
+        "query": "Soğutma sorunu hangi ekibe gider?",
+        "required": "kalite ekibine",
+        "answer": ""
+      },
+      {
+        "query": "Bulduğum kartı nereye götüreyim?",
+        "required": "güvenlik masasına",
+        "answer": ""
+      },
+      {
+        "query": "Yerde bulunan personel kartını kime veririm?",
+        "required": "güvenlik masasına",
+        "answer": ""
+      },
+      {
+        "query": "Akşam raporunu nereye yollayayım?",
+        "required": "müdüre eposta",
+        "answer": ""
+      },
+      {
+        "query": "Kapanış dökümü nasıl paylaşılır?",
+        "required": "müdüre eposta",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "İzin için bildirim süresi?",
+        "required": "iki hafta önce",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Tek kişi kasayı açabilir mi?",
+        "required": "çift imza",
+        "answer": ""
+      },
+      {
+        "query": "Sabah kasayı kimler imzalar?",
+        "required": "çift imza",
+        "answer": ""
+      },
+      {
+        "query": "Kabine kaç ürün sokulur?",
+        "required": "beş parça",
+        "answer": "Ürün transferi için bölge yöneticisi onayı gerekir."
+      },
+      {
+        "query": "Soyunma odasına kaç giysi alırım?",
+        "required": "beş parça",
+        "answer": ""
+      },
+      {
+        "query": "Kuponun kullanım ömrü ne?",
+        "required": "bir yıl",
+        "answer": ""
+      },
+      {
+        "query": "Çek geçerlilik süresi?",
+        "required": "bir yıl",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Armağan kuponunu kaç ay kullanabilirim?",
+        "required": "bir yıl",
+        "answer": ""
+      },
+      {
+        "query": "Şube kaçta kapanır?",
+        "required": "22.00",
+        "answer": "Eğitim kaydı cuma günü kapanır."
+      },
+      {
+        "query": "Mağaza akşam kaça kadar açık?",
+        "required": "22.00",
+        "answer": "Mağaza stok sayımı her pazartesi yapılır."
+      },
+      {
+        "query": "Son müşteri saat kaçta çıkar?",
+        "required": "22.00",
+        "answer": "İade kodu 48 saat geçerlidir."
+      },
+      {
+        "query": "Dükkan ne zaman kapanıyor?",
+        "required": "22.00",
+        "answer": ""
+      }
+    ]
+  },
+  "MiniLM": {
+    "total": 100,
+    "correct": 74,
+    "wrong": 26,
+    "abstain": 0,
+    "errors": [
+      {
+        "query": "Paket varış tarihi?",
+        "required": "3 iş günü",
+        "answer": "Hediye çeki bir yıl geçerlidir."
+      },
+      {
+        "query": "Sevkiyatlar kaç günde ulaşır?",
+        "required": "3 iş günü",
+        "answer": "Kasiyer vardiyası yedi saat sürer."
+      },
+      {
+        "query": "Siparişim adresime kaç günde ulaşır?",
+        "required": "3 iş günü",
+        "answer": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+      },
+      {
+        "query": "Geri gönderme şifresi ne zaman biter?",
+        "required": "48 saat",
+        "answer": "Kayıp kart güvenlik masasına teslim edilir."
+      },
+      {
+        "query": "Ürünü geri yollamak için kod süresi?",
+        "required": "48 saat",
+        "answer": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+      },
+      {
+        "query": "Envanter sayımı ne zaman?",
+        "required": "her pazartesi",
+        "answer": "Hediye çeki bir yıl geçerlidir."
+      },
+      {
+        "query": "Stokları haftanın hangi günü sayıyoruz?",
+        "required": "her pazartesi",
+        "answer": "Yıllık izin talebi iki hafta önce açılır."
+      },
+      {
+        "query": "Raftaki ürünler ne zaman sayılır?",
+        "required": "her pazartesi",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Mağazada sayım günü hangisi?",
+        "required": "her pazartesi",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Parola yenileme bağlantısı?",
+        "required": "15 dakika",
+        "answer": "Kırık ürünler karantina rafına ayrılır."
+      },
+      {
+        "query": "Şifre yenileme linki ne zaman kapanır?",
+        "required": "15 dakika",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Fatura vadesi nedir?",
+        "required": "30 gün",
+        "answer": "Kasa açılışı çift imza gerektirir."
+      },
+      {
+        "query": "Ödeme için kaç günüm var?",
+        "required": "30 gün",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Kursa yazılmak için son gün?",
+        "required": "cuma günü",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Seminer kayıtları ne zaman bitiyor?",
+        "required": "cuma günü",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Kasa personelinin mesai süresi?",
+        "required": "yedi saat",
+        "answer": "Gün sonu raporu müdüre eposta ile gönderilir."
+      },
+      {
+        "query": "Vardiya süresi kaç saat?",
+        "required": "yedi saat",
+        "answer": "İade kodu 48 saat geçerlidir."
+      },
+      {
+        "query": "Kasada çalışanların vardiyası ne kadar?",
+        "required": "yedi saat",
+        "answer": "Deneme kabinine en fazla beş parça alınır."
+      },
+      {
+        "query": "Ödeme noktasında çalışma süresi ne?",
+        "required": "yedi saat",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Isınan sevkiyatı kime bildiririm?",
+        "required": "kalite ekibine",
+        "answer": "Gün sonu raporu müdüre eposta ile gönderilir."
+      },
+      {
+        "query": "Zincir ihlalinde kim haberdar edilir?",
+        "required": "kalite ekibine",
+        "answer": "Kayıp kart güvenlik masasına teslim edilir."
+      },
+      {
+        "query": "Güvenliğe hangi kayıp eşya teslim edilir?",
+        "required": "güvenlik masasına",
+        "answer": "Kırık ürünler karantina rafına ayrılır."
+      },
+      {
+        "query": "Kapanış dökümü nasıl paylaşılır?",
+        "required": "müdüre eposta",
+        "answer": "Kırık ürünler karantina rafına ayrılır."
+      },
+      {
+        "query": "Kasa açılış prosedürü nedir?",
+        "required": "çift imza",
+        "answer": "Depo giriş kapısı 08.00 itibarıyla açılır."
+      },
+      {
+        "query": "Kuponun kullanım ömrü ne?",
+        "required": "bir yıl",
+        "answer": "Fatura ödeme vadesi 30 gündür."
+      },
+      {
+        "query": "Çek geçerlilik süresi?",
+        "required": "bir yıl",
+        "answer": "Yıllık izin talebi iki hafta önce açılır."
+      }
+    ]
+  },
+  "Hybrid": {
+    "total": 100,
+    "correct": 80,
+    "wrong": 20,
+    "abstain": 0,
+    "errors": [
+      {
+        "query": "Paket varış tarihi?",
+        "required": "3 iş günü",
+        "answer": "Hediye çeki bir yıl geçerlidir."
+      },
+      {
+        "query": "Sevkiyatlar kaç günde ulaşır?",
+        "required": "3 iş günü",
+        "answer": "Kasiyer vardiyası yedi saat sürer."
+      },
+      {
+        "query": "Siparişim adresime kaç günde ulaşır?",
+        "required": "3 iş günü",
+        "answer": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+      },
+      {
+        "query": "Geri gönderme şifresi ne zaman biter?",
+        "required": "48 saat",
+        "answer": "Kayıp kart güvenlik masasına teslim edilir."
+      },
+      {
+        "query": "Ürünü geri yollamak için kod süresi?",
+        "required": "48 saat",
+        "answer": "Ürün transferi için bölge yöneticisi onayı gerekir."
+      },
+      {
+        "query": "Stokları haftanın hangi günü sayıyoruz?",
+        "required": "her pazartesi",
+        "answer": "Yıllık izin talebi iki hafta önce açılır."
+      },
+      {
+        "query": "Raftaki ürünler ne zaman sayılır?",
+        "required": "her pazartesi",
+        "answer": "Kırık ürünler karantina rafına ayrılır."
+      },
+      {
+        "query": "Mağazada sayım günü hangisi?",
+        "required": "her pazartesi",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Kursa yazılmak için son gün?",
+        "required": "cuma günü",
+        "answer": "Gün sonu raporu müdüre eposta ile gönderilir."
+      },
+      {
+        "query": "Seminer kayıtları ne zaman bitiyor?",
+        "required": "cuma günü",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Kasa personelinin mesai süresi?",
+        "required": "yedi saat",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Vardiya süresi kaç saat?",
+        "required": "yedi saat",
+        "answer": "İade kodu 48 saat geçerlidir."
+      },
+      {
+        "query": "Ödeme noktasında çalışma süresi ne?",
+        "required": "yedi saat",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Pazar günü fiyat avantajı nedir?",
+        "required": "yüzde on",
+        "answer": "Fiyat etiketi değişikliği satış öncesi yapılır."
+      },
+      {
+        "query": "Isınan sevkiyatı kime bildiririm?",
+        "required": "kalite ekibine",
+        "answer": "Gün sonu raporu müdüre eposta ile gönderilir."
+      },
+      {
+        "query": "Zincir ihlalinde kim haberdar edilir?",
+        "required": "kalite ekibine",
+        "answer": "Kayıp kart güvenlik masasına teslim edilir."
+      },
+      {
+        "query": "Kapanış dökümü nasıl paylaşılır?",
+        "required": "müdüre eposta",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Kuponun kullanım ömrü ne?",
+        "required": "bir yıl",
+        "answer": "Fatura ödeme vadesi 30 gündür."
+      },
+      {
+        "query": "Çek geçerlilik süresi?",
+        "required": "bir yıl",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Şube kaçta kapanır?",
+        "required": "22.00",
+        "answer": "Eğitim kaydı cuma günü kapanır."
+      }
+    ]
+  },
+  "Hybrid + trigrams": {
+    "total": 100,
+    "correct": 80,
+    "wrong": 20,
+    "abstain": 0,
+    "errors": [
+      {
+        "query": "Paket varış tarihi?",
+        "required": "3 iş günü",
+        "answer": "Hediye çeki bir yıl geçerlidir."
+      },
+      {
+        "query": "Sevkiyatlar kaç günde ulaşır?",
+        "required": "3 iş günü",
+        "answer": "Kasiyer vardiyası yedi saat sürer."
+      },
+      {
+        "query": "Siparişim adresime kaç günde ulaşır?",
+        "required": "3 iş günü",
+        "answer": "Fatura ödeme vadesi 30 gündür."
+      },
+      {
+        "query": "Geri gönderme şifresi ne zaman biter?",
+        "required": "48 saat",
+        "answer": "Kayıp kart güvenlik masasına teslim edilir."
+      },
+      {
+        "query": "Ürünü geri yollamak için kod süresi?",
+        "required": "48 saat",
+        "answer": "Ürün transferi için bölge yöneticisi onayı gerekir."
+      },
+      {
+        "query": "Stokları haftanın hangi günü sayıyoruz?",
+        "required": "her pazartesi",
+        "answer": "Yıllık izin talebi iki hafta önce açılır."
+      },
+      {
+        "query": "Raftaki ürünler ne zaman sayılır?",
+        "required": "her pazartesi",
+        "answer": "Kırık ürünler karantina rafına ayrılır."
+      },
+      {
+        "query": "Mağazada sayım günü hangisi?",
+        "required": "her pazartesi",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Kursa yazılmak için son gün?",
+        "required": "cuma günü",
+        "answer": "Gün sonu raporu müdüre eposta ile gönderilir."
+      },
+      {
+        "query": "Seminer kayıtları ne zaman bitiyor?",
+        "required": "cuma günü",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Kasa personelinin mesai süresi?",
+        "required": "yedi saat",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Vardiya süresi kaç saat?",
+        "required": "yedi saat",
+        "answer": "İade kodu 48 saat geçerlidir."
+      },
+      {
+        "query": "Ödeme noktasında çalışma süresi ne?",
+        "required": "yedi saat",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Pazar günü fiyat avantajı nedir?",
+        "required": "yüzde on",
+        "answer": "Fiyat etiketi değişikliği satış öncesi yapılır."
+      },
+      {
+        "query": "Isınan sevkiyatı kime bildiririm?",
+        "required": "kalite ekibine",
+        "answer": "Gün sonu raporu müdüre eposta ile gönderilir."
+      },
+      {
+        "query": "Zincir ihlalinde kim haberdar edilir?",
+        "required": "kalite ekibine",
+        "answer": "Kayıp kart güvenlik masasına teslim edilir."
+      },
+      {
+        "query": "Kapanış dökümü nasıl paylaşılır?",
+        "required": "müdüre eposta",
+        "answer": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+      },
+      {
+        "query": "Kuponun kullanım ömrü ne?",
+        "required": "bir yıl",
+        "answer": "Fatura ödeme vadesi 30 gündür."
+      },
+      {
+        "query": "Çek geçerlilik süresi?",
+        "required": "bir yıl",
+        "answer": "Standart kargo teslimat süresi 3 iş günüdür."
+      },
+      {
+        "query": "Şube kaçta kapanır?",
+        "required": "22.00",
+        "answer": "Eğitim kaydı cuma günü kapanır."
+      }
+    ]
+  }
+}
