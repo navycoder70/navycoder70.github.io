@@ -54,6 +54,52 @@ function render() {
   for (const [element, en] of labels)
     element.textContent = tr ? element.dataset.tr : en;
   document.getElementById("try").href = "#work";
+  const trio = [
+    [
+      "orderflow",
+      "Orderflow",
+      "C# · ASP.NET Core · REST",
+      "Retry a retail order without deducting inventory twice. Inspect conflicts and see how I tested concurrent reservations.",
+      "Bir siparişi stoktan iki kez düşmeden tekrar gönder. Çakışmaları ve eşzamanlı rezervasyon testlerini incele.",
+    ],
+    [
+      "signal",
+      "Signal",
+      "Python · SQLite · ETL",
+      "Clean a CSV batch, quarantine bad records and flag unusual sales with a robust statistical rule.",
+      "CSV dosyasındaki hatalı kayıtları ayır. Olağan dışı satışları medyan tabanlı bir kuralla incele.",
+    ],
+    [
+      "arcade",
+      "Dev Arcade",
+      "JavaScript · SQL · ML",
+      "Play nine puzzles about load balancing, SQL filters and the cost of AI decisions.",
+      "Yük dengeleme, SQL filtreleri ve yapay zekâ kararları üzerine dokuz bulmacayı çöz.",
+    ],
+  ];
+  document.getElementById("trio").innerHTML = trio
+    .map(
+      ([slug, title, stack, en, tu], i) =>
+        '<div><img src="' +
+        slug +
+        '.png" alt=""><div class="body"><small>' +
+        stack +
+        "</small><h3>" +
+        title +
+        "</h3><p>" +
+        (tr ? tu : en) +
+        '</p><div class="links"><a class="cta" href="' +
+        slug +
+        "/?lang=" +
+        (tr ? "tr" : "en") +
+        '">' +
+        (i === 2 ? (tr ? "Oyna" : "Play") : tr ? "Demoyu dene" : "Try demo") +
+        ' →</a><a href="' +
+        base +
+        ["orderflow-dotnet", "signal-data-pipeline", "developer-arcade"][i] +
+        '">GitHub ↗</a></div></div></div>',
+    )
+    .join("");
   const labs = [
     [
       "Rota",
@@ -160,6 +206,9 @@ async function publicProjects() {
       repo.name === "navycoder70.github.io" ||
       repo.name === "navycoder70" ||
       repo.name === "field-ai-lab" ||
+      ["orderflow-dotnet", "signal-data-pipeline", "developer-arcade"].includes(
+        repo.name,
+      ) ||
       selected.some((row) => row[0] === repo.name)
     )
       continue;

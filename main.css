@@ -362,3 +362,57 @@ footer {
     display: none;
   }
 }
+#trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0 54px;
+}
+#trio > div {
+  display: flex;
+  flex-direction: column;
+  background: #fffef9;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  border-radius: 16px;
+}
+#trio img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.47;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--line);
+}
+#trio .body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+#trio h3 {
+  margin: 10px 0;
+  font-size: 30px;
+}
+#trio p {
+  font-size: 15px;
+  margin: 0 0 18px;
+}
+#trio .links {
+  margin-top: auto;
+  gap: 14px;
+  font-size: 14px;
+}
+#trio small {
+  font-size: 12px;
+}
+@media (max-width: 940px) {
+  #trio {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  #trio {
+    display: none;
+  }
+}

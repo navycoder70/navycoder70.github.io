@@ -1,0 +1,398 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f0f2f7;
+  color: #192843;
+  font:
+    16px/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+main,
+header {
+  width: min(1100px, 93%);
+  margin: auto;
+}
+header,
+.line,
+nav,
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  padding: 18px 0;
+  border-bottom: 1px solid #d1d8e3;
+  margin-bottom: 32px;
+}
+a {
+  font-weight: 650;
+  color: #27439f;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+#home {
+  font-size: 26px;
+  letter-spacing: -2px;
+  color: inherit;
+}
+span {
+  color: #ed7234;
+}
+small {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: #4056af;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(33px, 5vw, 54px);
+  letter-spacing: -0.048em;
+  line-height: 1.2;
+  margin: 6px 0;
+}
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+p {
+  color: #53627d;
+}
+nav,
+.line {
+  justify-content: flex-start;
+}
+nav:not(:empty) {
+  margin-top: 20px;
+}
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  margin: 24px 0;
+}
+article,
+aside {
+  border: 1px solid #dce1eb;
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 30px);
+  background: white;
+  box-shadow: 0 12px 30px #17326a08;
+  min-width: 0;
+}
+aside {
+  background: #172342;
+  color: white;
+  border: 0;
+}
+aside p,
+aside small {
+  color: #c1d2f1;
+}
+aside p,
+article p,
+.line:not(header .line) {
+  margin-top: 14px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  max-width: 100%;
+  border: 1px solid #cdd5e3;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: white;
+  color: #172342;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 600;
+}
+button:hover {
+  border-color: #3450dc;
+}
+button.primary,
+button.active {
+  background: #354fd5;
+  color: white;
+  border-color: #354fd5;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+aside button {
+  background: #a8f3da;
+  border: 0;
+}
+textarea {
+  width: 100%;
+  font:
+    15px/1.55 Consolas,
+    monospace;
+  margin: 16px 0 8px;
+  resize: vertical;
+}
+input[type="range"] {
+  width: 100%;
+  padding: 0;
+  accent-color: #3856d9;
+}
+input[type="number"] {
+  width: 90px;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #8999b94a;
+  margin: 20px 0;
+}
+.num {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.3;
+}
+.pill {
+  border-radius: 24px;
+  background: #daf7e9;
+  color: #125d46;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 24px 0;
+}
+.blocks i {
+  background: #405bd9;
+  aspect-ratio: 1.45;
+  border-radius: 8px;
+  box-shadow: inset 0 -6px 0 #0001;
+}
+.blocks .off {
+  background: #e8ebf3;
+}
+pre {
+  font:
+    14px/1.6 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #0e1934;
+  padding: 16px;
+  border-radius: 14px;
+  color: #c5e6fd;
+}
+article pre {
+  background: #edf1ff;
+  color: #23429f;
+}
+.chart {
+  height: 110px;
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  margin-top: 20px;
+}
+.chart i {
+  background: #9cb5ff;
+  flex: 1;
+  border-radius: 6px 6px 0 0;
+}
+.chart i.hot {
+  background: #ffad6e;
+}
+.tile {
+  flex: 1;
+  min-width: 65px;
+  padding: 14px 5px;
+  border-radius: 14px;
+  background: #edf1ff;
+  color: #233f9c;
+  text-align: center;
+  font-weight: 700;
+}
+.tile.hit {
+  background: #b7f3dd;
+  color: #125942;
+}
+.tile.bad {
+  background: #ffe2ce;
+  color: #883215;
+}
+#message {
+  min-height: 54px;
+}
+label {
+  display: block;
+  margin: 15px 0 6px;
+  font-weight: 600;
+}
+#history {
+  max-height: 275px;
+  overflow: auto;
+}
+#history div {
+  padding: 10px 0;
+  border-top: 1px solid #ffffff30;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ee8541;
+}
+@media (max-width: 780px) {
+  section {
+    grid-template-columns: 1fr;
+  }
+  header {
+    margin-bottom: 22px;
+  }
+  button {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .line,
+  nav {
+    gap: 8px;
+  }
+  .blocks {
+    gap: 5px;
+  }
+  pre {
+    font-size: 13px;
+  }
+}
+body {
+  background: #10172d;
+  color: #fff;
+}
+header {
+  border-color: #394364;
+}
+a,
+#lead,
+#brand {
+  color: #c4caff;
+}
+article {
+  color: #192843;
+}
+aside {
+  background: #232e50;
+}
+nav button {
+  background: #263355;
+  color: #fff;
+  border: 1px solid #4a5880;
+}
+nav .active {
+  background: #c6fa87;
+  color: #182538;
+  border-color: #c6fa87;
+}
+.lane {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  justify-content: center;
+  margin: 20px 0;
+}
+.lane button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  background: #172342;
+  color: white;
+  border-radius: 17px;
+  padding: 13px 10px;
+}
+.lane i {
+  width: 100%;
+  height: 12px;
+  border-radius: 5px;
+  background: #324364;
+}
+.lane i.used {
+  background: #ac98ff;
+}
+.lane button:nth-child(2) i.used {
+  background: #67e3ce;
+}
+.lane button:nth-child(3) i.used {
+  background: #ffb565;
+}
+.lane b {
+  align-self: center;
+}
+.lane button:hover {
+  outline: 3px solid #4ac3ac;
+}
+.tile {
+  position: relative;
+}
+.tile.target {
+  outline: 3px dashed #3652b7;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 24px 2px;
+}
+.tiles .tile {
+  min-width: 0;
+  font-size: 15px;
+}
+.tile small {
+  display: block;
+  font-size: 12px;
+  color: inherit;
+}
+#message {
+  padding: 15px;
+  background: #16203d;
+  border-radius: 12px;
+}
+#next {
+  margin-top: 18px;
+}
+#score {
+  color: #c6fa87;
+}
+.tile:first-child.current {
+  color: #fff;
+  background: #405bd9;
+}
+.line select {
+  padding: 8px;
+}
+.tile.current {
+  transform: translateY(-5px);
+}
+@media (max-width: 490px) {
+  .tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
