@@ -53,8 +53,55 @@ function render() {
   document.documentElement.lang = tr ? "tr" : "en";
   for (const [element, en] of labels)
     element.textContent = tr ? element.dataset.tr : en;
-  document.getElementById("try").href =
-    "demo.html?project=mercek&lang=" + (tr ? "tr" : "en");
+  document.getElementById("try").href = "#work";
+  const labs = [
+    [
+      "Rota",
+      "Fleet replay",
+      "Araç takibi",
+      "Replay deliveries on a route diagram and query vehicle status with MCP.",
+      "Seferi oynat, rotayı incele ve MCP ile araç durumunu sorgula.",
+    ],
+    [
+      "Raf",
+      "Inventory count",
+      "Malzeme sayımı",
+      "Reconcile physical counts with stock, inspect differences and export CSV.",
+      "Fiziksel sayımı stokla karşılaştır, eksikleri bul ve CSV indir.",
+    ],
+    [
+      "Token",
+      "API costs",
+      "API maliyetleri",
+      "Compare three models as request volume and cache usage change.",
+      "İstek sayısı ve önbellek oranına göre üç modelin maliyetini hesapla.",
+    ],
+    [
+      "Orbit",
+      "Machine learning game",
+      "Makine öğrenmesi oyunu",
+      "Train a star classifier and inspect how its nearest neighbors vote.",
+      "Yıldızları sınıflandıran bir modeli eğit, en yakın komşuların oylarını gör.",
+    ],
+  ];
+  document.getElementById("labs").innerHTML = labs
+    .map(
+      ([name, en, tu, desc, td]) =>
+        '<a href="lab/?app=' +
+        name.toLowerCase() +
+        "&lang=" +
+        (tr ? "tr" : "en") +
+        '"><img loading="lazy" src="' +
+        name.toLowerCase() +
+        '.png" alt=""><div><small>' +
+        name +
+        "</small><h3>" +
+        (tr ? tu : en) +
+        " ↗</h3><p>" +
+        (tr ? td : desc) +
+        "</p></div></a>",
+    )
+    .join("");
   lang.textContent = tr ? "EN" : "TR";
   lang.setAttribute("aria-label", tr ? "English" : "Türkçe");
   document.getElementById("resume").href = tr
@@ -112,6 +159,7 @@ async function publicProjects() {
       repo.private ||
       repo.name === "navycoder70.github.io" ||
       repo.name === "navycoder70" ||
+      repo.name === "field-ai-lab" ||
       selected.some((row) => row[0] === repo.name)
     )
       continue;

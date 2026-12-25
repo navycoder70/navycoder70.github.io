@@ -306,3 +306,59 @@ footer {
     padding: 4px 0;
   }
 }
+.labhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 24px 0;
+  font-size: 14px;
+}
+#labs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+#labs a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  background: #fffef9;
+  transition: box-shadow 0.2s;
+}
+#labs a:hover {
+  text-decoration: none;
+  box-shadow: 0 9px 24px #14293a15;
+}
+#labs img {
+  width: 100%;
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+#labs a div {
+  padding: 22px;
+}
+#labs h3 {
+  font-size: 27px;
+  margin: 7px 0 10px;
+  line-height: 1.15;
+}
+#labs p {
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0;
+}
+@media (max-width: 720px) {
+  #labs {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  #labs,
+  .labhead {
+    display: none;
+  }
+}
