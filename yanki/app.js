@@ -1,9 +1,16 @@
 import { $, t, tr, download } from "./common.js";
 import { classify } from "./infer.js";
-const model = await (await fetch("intent.json")).json();
-const retail = await (await fetch("retail.json")).json();
-const docs = await (await fetch("knowledge.json")).json(),
-  local =
+const [model, retail, docs] = await Promise.all(
+  ["intent.json", "retail.json", "knowledge.json"].map(async file => {
+    const response = await fetch(file);
+    if (!response.ok) throw new Error(file);
+    return response.json();
+  })
+).catch(error => {
+  $("[role=status]").textContent = t("Could not load data. Refresh to retry.", "Veriler y?klenemedi. Sayfay? yenileyin.");
+  throw error;
+});
+const local =
     new URLSearchParams(location.search).has("server") &&
     ["localhost", "127.0.0.1"].includes(location.hostname);
 const extra = document.createElement("div");
@@ -475,3 +482,5 @@ $("#mic").onclick = async () => {
   }
 };
 idle();
+$("#prompt").disabled = false;
+$("form button").disabled = false;

@@ -32,7 +32,7 @@
               <path d="M6 15a10 10 0 0 0 20 0M16 25v5M10 30h12" />
             </svg>
           </button>
-          <p role="status"></p>
+          <p role="status" data-en="Loading?">Y?kleniyor?</p>
           <div class="tools">
             <button id="pause" data-en="Pause / resume">
               Duraklat / sürdür</button
@@ -40,11 +40,11 @@
           </div>
           <form class="row">
             <input
-              id="prompt"
+              id="prompt" disabled
               required
               maxlength="1500"
               aria-label="Message"
-            /><button class="primary" data-en="Send">Gönder</button>
+            /><button disabled class="primary" data-en="Send">Gönder</button>
           </form>
           <div class="tools" id="examples"></div>
           <small
