@@ -1,0 +1,128 @@
+{
+  "source": "https://doi.org/10.24432/C5BW33",
+  "products": 100,
+  "weeks": [
+    {
+      "week": 41,
+      "actual": 30229,
+      "errors": {
+        "last": 17534.0,
+        "mean4": 14322.0,
+        "lightgbm": 14690.011901269409
+      }
+    },
+    {
+      "week": 42,
+      "actual": 35763,
+      "errors": {
+        "last": 19798.0,
+        "mean4": 17164.0,
+        "lightgbm": 15890.003169121148
+      }
+    },
+    {
+      "week": 43,
+      "actual": 25608,
+      "errors": {
+        "last": 18871.0,
+        "mean4": 14192.0,
+        "lightgbm": 14858.488859437975
+      }
+    },
+    {
+      "week": 44,
+      "actual": 37565,
+      "errors": {
+        "last": 21967.0,
+        "mean4": 19895.25,
+        "lightgbm": 20366.40227368287
+      }
+    },
+    {
+      "week": 45,
+      "actual": 20606,
+      "errors": {
+        "last": 22509.0,
+        "mean4": 15068.75,
+        "lightgbm": 15293.856480077795
+      }
+    },
+    {
+      "week": 46,
+      "actual": 25716,
+      "errors": {
+        "last": 13932.0,
+        "mean4": 13764.5,
+        "lightgbm": 12399.824198155027
+      }
+    },
+    {
+      "week": 47,
+      "actual": 33517,
+      "errors": {
+        "last": 20101.0,
+        "mean4": 18773.25,
+        "lightgbm": 18602.313214509224
+      }
+    },
+    {
+      "week": 48,
+      "actual": 34132,
+      "errors": {
+        "last": 29797.0,
+        "mean4": 21721.0,
+        "lightgbm": 20311.78504253297
+      }
+    },
+    {
+      "week": 49,
+      "actual": 39120,
+      "errors": {
+        "last": 30496.0,
+        "mean4": 22928.75,
+        "lightgbm": 22574.77471187308
+      }
+    },
+    {
+      "week": 50,
+      "actual": 38000,
+      "errors": {
+        "last": 18628.0,
+        "mean4": 16333.25,
+        "lightgbm": 16737.822927409048
+      }
+    },
+    {
+      "week": 51,
+      "actual": 32163,
+      "errors": {
+        "last": 19425.0,
+        "mean4": 17187.25,
+        "lightgbm": 18082.59393980326
+      }
+    },
+    {
+      "week": 52,
+      "actual": 34066,
+      "errors": {
+        "last": 18955.0,
+        "mean4": 15184.75,
+        "lightgbm": 15548.358936110886
+      }
+    }
+  ],
+  "scores": {
+    "last": {
+      "mae": 210.011,
+      "wape": 65.21
+    },
+    "mean4": {
+      "mae": 172.112,
+      "wape": 53.44
+    },
+    "lightgbm": {
+      "mae": 171.13,
+      "wape": 53.13
+    }
+  }
+}

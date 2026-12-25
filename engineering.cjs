@@ -111,6 +111,14 @@ module.exports = function ({
       "Gri · eşit dağıtım / Yeşil · Denge",
     ) +
     "</p></div></section>";
+  const tags =
+    "Python,LightGBM,Machine Learning,Cloudflare,D1,Optimization,Retail,Forecasting,Allocation,Optimizasyon,Perakende,Tahmin,Dağıtım";
+  const feature = highlight
+    .replace(
+      'class="launch"',
+      'class="launch" data-project="Denge" data-tags="' + tags + '"',
+    )
+    .replace("<h2>Denge</h2>", "<h2>" + link(casePath, "Denge v2") + "</h2>");
   const matcher =
     '<section id="matcher"><small>' +
     t("For hiring teams", "İşe alım ekipleri için") +
@@ -118,8 +126,8 @@ module.exports = function ({
     t("Match a job description", "İlanı projelerle eşleştir") +
     "</h2><p>" +
     t(
-      "Keyword matching runs in this browser. Paste a description to find supporting code and gaps.",
-      "İş ilanını yapıştır. Anahtar sözcükler bu tarayıcıda karşılaştırılır. Her becerinin kanıtını veya eksik olduğunu gör.",
+      "Local matching uses rules and a limited MiniLM vocabulary. Confirm suggestions manually. Counts exclude suggestions and negated skills.",
+      "İlanı yapıştır. Tarayıcı kurallar ve sınırlı bir MiniLM sözlüğü kullanır. Öneriler ve gerekli olmayan beceriler sayıma girmez.",
     ) +
     '</p><textarea id="job" maxlength="16000" aria-label="' +
     t("Job description", "İş ilanı") +
@@ -184,6 +192,11 @@ module.exports = function ({
     link(
       gh + "retail-ai-engineering/commit/c9f1015",
       t("Retail experiments", "Perakende deneyleri"),
+    ) +
+    "</p><p>" +
+    t(
+      "These dates record public repository activity. Retail systems experience informed the later retrieval, evaluation and deployment work.",
+      "Bu tarihler depolardaki ilk kayıtları gösterir. Perakende sistemlerindeki deneyimi önce belge arama ve sonuç denetimine, ardından canlı serviste stok planlamaya taşıdım.",
     ) +
     "</p></section>";
   const answers =
@@ -346,6 +359,9 @@ module.exports = function ({
     title,
     title,
     highlight +
+      '<div id="study">' +
+      require("./study.cjs")(t, table, fmt, ev, link, live, gh) +
+      "</div>" +
       "<h1>" +
       title +
       "</h1><p>" +
@@ -377,6 +393,9 @@ module.exports = function ({
   );
   return {
     highlight,
+    feature,
+    tags,
+    gain,
     matcher,
     architecture,
     journey,

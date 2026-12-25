@@ -2,6 +2,13 @@
     {
         "repo":  "denge-allocation",
         "name":  "Model and service checks",
+        "url":  "https://github.com/navycoder70/denge-allocation/actions/runs/51864444828",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "denge-allocation",
+        "name":  "Model and service checks",
         "url":  "https://github.com/navycoder70/denge-allocation/actions/runs/51862097345",
         "date":  "2026-12-25",
         "result":  "success"
@@ -10,6 +17,13 @@
         "repo":  "denge-allocation",
         "name":  "Model and service checks",
         "url":  "https://github.com/navycoder70/denge-allocation/actions/runs/51861378452",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "enterprise-rag-assistant",
+        "name":  "verify",
+        "url":  "https://github.com/navycoder70/enterprise-rag-assistant/actions/runs/51864458324",
         "date":  "2026-12-25",
         "result":  "success"
     },
@@ -31,13 +45,6 @@
         "repo":  "enterprise-rag-assistant",
         "name":  "verify",
         "url":  "https://github.com/navycoder70/enterprise-rag-assistant/actions/runs/51808546392",
-        "date":  "2026-12-25",
-        "result":  "success"
-    },
-    {
-        "repo":  "enterprise-rag-assistant",
-        "name":  "verify",
-        "url":  "https://github.com/navycoder70/enterprise-rag-assistant/actions/runs/51782744375",
         "date":  "2026-12-25",
         "result":  "success"
     },
@@ -70,6 +77,76 @@
         "result":  "success"
     },
     {
+        "repo":  "intelligent-sql-assistant",
+        "name":  "checks",
+        "url":  "https://github.com/navycoder70/intelligent-sql-assistant/actions/runs/51864467244",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "intelligent-sql-assistant",
+        "name":  "checks",
+        "url":  "https://github.com/navycoder70/intelligent-sql-assistant/actions/runs/51808718868",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "intelligent-sql-assistant",
+        "name":  "checks",
+        "url":  "https://github.com/navycoder70/intelligent-sql-assistant/actions/runs/51808515770",
+        "date":  "2026-12-25",
+        "result":  "failure"
+    },
+    {
+        "repo":  "intelligent-sql-assistant",
+        "name":  "checks",
+        "url":  "https://github.com/navycoder70/intelligent-sql-assistant/actions/runs/51800751009",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "retail-demand-forecasting",
+        "name":  "Forecast validation",
+        "url":  "https://github.com/navycoder70/retail-demand-forecasting/actions/runs/51864451094",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "retail-demand-forecasting",
+        "name":  "Forecast validation",
+        "url":  "https://github.com/navycoder70/retail-demand-forecasting/actions/runs/51858006411",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "retail-demand-forecasting",
+        "name":  "Forecast validation",
+        "url":  "https://github.com/navycoder70/retail-demand-forecasting/actions/runs/51810229829",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "retail-demand-forecasting",
+        "name":  "Forecast validation",
+        "url":  "https://github.com/navycoder70/retail-demand-forecasting/actions/runs/51808251130",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "navycoder70.github.io",
+        "name":  "Portfolio checks",
+        "url":  "https://github.com/navycoder70/navycoder70.github.io/actions/runs/51862446098",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
+        "repo":  "navycoder70.github.io",
+        "name":  "pages build and deployment",
+        "url":  "https://github.com/navycoder70/navycoder70.github.io/actions/runs/51862445553",
+        "date":  "2026-12-25",
+        "result":  "success"
+    },
+    {
         "repo":  "navycoder70.github.io",
         "name":  "Portfolio checks",
         "url":  "https://github.com/navycoder70/navycoder70.github.io/actions/runs/51858405911",
@@ -80,20 +157,6 @@
         "repo":  "navycoder70.github.io",
         "name":  "pages build and deployment",
         "url":  "https://github.com/navycoder70/navycoder70.github.io/actions/runs/51858404202",
-        "date":  "2026-12-25",
-        "result":  "success"
-    },
-    {
-        "repo":  "navycoder70.github.io",
-        "name":  "Portfolio checks",
-        "url":  "https://github.com/navycoder70/navycoder70.github.io/actions/runs/51858253242",
-        "date":  "2026-12-25",
-        "result":  "success"
-    },
-    {
-        "repo":  "navycoder70.github.io",
-        "name":  "pages build and deployment",
-        "url":  "https://github.com/navycoder70/navycoder70.github.io/actions/runs/51858251918",
         "date":  "2026-12-25",
         "result":  "success"
     }

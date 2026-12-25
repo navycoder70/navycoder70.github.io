@@ -69,8 +69,47 @@ const { chromium } = require("playwright-core"),
         );
         await p.click("#example");
         assert((await p.innerText("#evidence")).includes("Kubernetes"));
-        assert.equal(await p.locator("#evidence a").count(), 8);
+        assert.equal(await p.locator("#evidence a").count(), 9);
+        await p.fill(
+          "#job",
+          "Python is not required. Golang, K8s, Azure OpenAI, 5 years of Machine Learning. Go to production.",
+        );
+        await p.click("#match");
+        const text = await p.innerText("#evidence");
+        for (const k of [
+          "Kubernetes",
+          "Go",
+          "Azure AI",
+          "5 ",
+          lang === "tr" ? "Gerekli değil" : "Not required",
+        ])
+          assert(text.includes(k), text);
+        assert.equal(await p.locator("#evidence a").count(), 2);
+        await p.fill("#job", "Go to production");
+        await p.click("#match");
+        assert(!(await p.innerText("#evidence")).includes("Go ·"));
+        await p.fill("#job", "semantic document search");
+        await p.click("#match");
+        assert(
+          (await p.innerText("#evidence")).includes("Atlas"),
+          await p.innerText("#evidence"),
+        );
         await p.click("#erase");
+        for (const q of [
+          "Python",
+          "LightGBM",
+          "Machine Learning",
+          "Cloudflare",
+          "D1",
+          "Optimization",
+          "Retail",
+          "Forecasting",
+          "Allocation",
+        ]) {
+          await p.fill("#finder", q);
+          assert(await p.isVisible('[data-project="Denge"]'), q);
+        }
+
         await p.fill("#finder", "motionlab");
         assert.equal(await p.locator("article:visible").count(), 1);
         await p.fill("#finder", "");
@@ -94,6 +133,16 @@ const { chromium } = require("playwright-core"),
         await p.waitForFunction(() =>
           document.querySelector("#timing").textContent.includes("200"),
         );
+        await go(base + "playground/");
+        await p.waitForSelector("#nxdata tbody tr");
+        assert.equal(await p.locator("#nxdata tbody tr").count(), 20);
+        await p.fill("#nxrate", "3");
+        await p.click("#nxrun");
+        assert((await p.innerText("#nxstate")).includes("SQLite"));
+        await p.fill("#nxq", "unknown");
+        await p.click("#nxrun");
+        assert(await p.isDisabled("#nxaccept"));
+        await go(base + "blog/atlas-reader/");
         await go(base + "blog/atlas/");
         assert.equal(
           JSON.parse(

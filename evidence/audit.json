@@ -1,0 +1,77 @@
+{
+  "before": {
+    "simple": [
+      30,
+      30
+    ],
+    "group": [
+      20,
+      30
+    ],
+    "calendar": [
+      20,
+      30
+    ],
+    "join": [
+      23,
+      30
+    ],
+    "comparison": [
+      25,
+      25
+    ],
+    "ambiguous": [
+      20,
+      20
+    ],
+    "context": [
+      20,
+      20
+    ],
+    "unsupported": [
+      15,
+      15
+    ]
+  },
+  "after": {
+    "simple": [
+      30,
+      30
+    ],
+    "group": [
+      20,
+      30
+    ],
+    "calendar": [
+      20,
+      30
+    ],
+    "join": [
+      30,
+      30
+    ],
+    "comparison": [
+      25,
+      25
+    ],
+    "ambiguous": [
+      20,
+      20
+    ],
+    "context": [
+      20,
+      20
+    ],
+    "unsupported": [
+      15,
+      15
+    ]
+  },
+  "reader": {
+    "correct": 22,
+    "abstained": 27,
+    "unknown_rejected": 1,
+    "input_tokens": 12609,
+    "p95_ms": 735.452
+  }
+}

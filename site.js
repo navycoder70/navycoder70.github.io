@@ -52,7 +52,7 @@ if ($("#demos")) {
       group.hidden = !group.querySelector("article:not([hidden])");
     $("#matches").innerHTML = cards
       .filter((c) => !c.hidden)
-      .map((c) => c.querySelector("h3").innerHTML)
+      .map((c) => c.querySelector("h3,h2").innerHTML)
       .join(" · ");
     $("#count").textContent =
       cards.filter((c) => !c.hidden).length + t(" results", " sonuç");
@@ -66,7 +66,7 @@ if ($("#demos")) {
   $("#finder").oninput = filterCards;
   const corpus = cards.map((c) => ({
     name: c.dataset.project,
-    href: c.querySelector("h3 a").href,
+    href: c.querySelector("h3 a,h2 a").href,
     tags: c.dataset.tags.split(","),
     body: c.querySelector("p").textContent,
   }));
@@ -451,7 +451,7 @@ if ($("#matcher")) {
   const code = "https://github.com/navycoder70/",
     local = tr ? "/tr/projeler/" : "/en/projects/";
   const skills = [
-    ["Python", /\bpython\b/i, "atlas", "mercek", "ongoru"],
+    ["Python", /\bpython\b/i, "atlas", "mercek", "ongoru", "denge"],
     ["SQL", /\bsql\b/i, "mercek"],
     ["SQL Server", /sql server|mssql/i, "mercek"],
     ["RAG", /\brag\b|retrieval.augmented/i, "atlas"],
@@ -484,6 +484,9 @@ if ($("#matcher")) {
       "Rust",
     ].map((k) => [k, new RegExp("\\b" + k + "\\b", "i")]),
   ];
+  skills.find((x) => x[0] === "Kubernetes")[1] = /\b(kubernetes|k8s)\b/i;
+  skills.find((x) => x[0] === "Go")[1] = /\b(golang|go)\b/i;
+  skills.find((x) => x[0] === "Azure AI")[1] = /azure (?:openai|ai)/i;
   const map = {
     atlas: ["Atlas", local + "atlas/"],
     mercek: ["Mercek", local + "mercek/"],
@@ -497,15 +500,103 @@ if ($("#matcher")) {
     ],
     damga: ["Damga", code + "retail-ai-engineering/blob/main/damga.py"],
   };
-  $("#match").onclick = () => {
-    const rows = skills.filter(([, pattern]) => pattern.test($("#job").value));
-    $("#evidence").innerHTML = rows.length
-      ? rows
-          .map(
-            ([label, regex, ...hits]) =>
-              "<p><b>" +
-              label +
-              "</b> · " +
+  function matchJob() {
+    const rows = new Map(),
+      text = $("#job").value;
+    const clauses = text.split(/[\n;.!?]+(?!\w)/).filter(Boolean);
+    for (const sentence of clauses) {
+      const parts = sentence.split(/,|\b(?:but|however|ama|fakat)\b/i);
+      const inherited = /^\s*(?:preferred|nice to have|tercih)/i.test(sentence);
+      for (const part of parts) {
+        const optional =
+          inherited ||
+          /preferred|nice.to.have|optional|plus\b|tercih|avantaj/i.test(part);
+        const negative =
+          /not (?:required|necessary|needed)|no (?:need|experience|knowledge)|gerek(?:li değil|miyor)|zorunlu değil|aranmıyor|şart değil|istenmiyor/i.test(
+            part,
+          );
+        const years = part.match(/(\d{1,2})\s*\+?\s*(?:years?|yrs?|yıl)/i)?.[1];
+        const add = (label, hits, semantic = false) => {
+          const state = negative
+            ? "skip"
+            : optional
+              ? "plus"
+              : /must|required|essential|zorunlu|gerekli|şart/i.test(part)
+                ? "must"
+                : "plain";
+          if (rows.get(label)?.semantic === false && semantic) return;
+          rows.set(label, { hits, state, years, semantic });
+        };
+        for (const [label, pattern, ...hits] of skills) {
+          if (
+            label === "Go" &&
+            /\bgo\s+(to|live|into|from|ahead|back|through)\b/i.test(part) &&
+            !/golang/i.test(part)
+          )
+            continue;
+          if (pattern.test(part)) add(label, hits);
+        }
+        if (typeof concepts !== "undefined") {
+          const tokens = [
+            ...new Set(part.toLowerCase().match(/\p{L}+/gu) || []),
+          ].filter((w) => Object.hasOwn(concepts.terms, w));
+          if (tokens.length < 2) continue;
+          const vector = concepts.terms[tokens[0]].map((_, i) =>
+            tokens.reduce((s, w) => s + concepts.terms[w][i], 0),
+          );
+          const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+          const scores = Object.entries(concepts.anchors)
+            .map(([key, vectors]) => [
+              key,
+              Math.max(
+                ...vectors.map(
+                  (v) =>
+                    dot(v, vector) / Math.sqrt(dot(v, v) * dot(vector, vector)),
+                ),
+              ),
+            ])
+            .sort((a, b) => b[1] - a[1]);
+          if (scores[0][1] > 0.56 && scores[0][1] - scores[1][1] > 0.06) {
+            const label = scores[0][0];
+            add(label, skills.find((x) => x[0] === label).slice(2), true);
+          }
+        }
+      }
+    }
+    let considered = 0,
+      covered = 0;
+    const output = [...rows]
+      .map(([label, { hits, state, years, semantic }]) => {
+        const skipped = state === "skip";
+        if (!skipped && !semantic) {
+          considered++;
+          covered += Number(hits.length > 0);
+        }
+        const priority = {
+          skip: t("Not required", "Gerekli değil"),
+          plus: t("Preferred", "Tercih"),
+          must: t("Required", "Zorunlu"),
+          plain: t("Mentioned", "İlanda geçiyor"),
+        }[state];
+        return (
+          "<p><b>" +
+          label +
+          "</b> · " +
+          priority +
+          (semantic
+            ? t(" · MiniLM suggestion, review", " · MiniLM önerisi, kontrol et")
+            : "") +
+          (years && !skipped
+            ? " · " +
+              years +
+              t(
+                " years requested, duration unverified",
+                " yıl isteniyor, süre doğrulanmadı",
+              )
+            : "") +
+          (skipped
+            ? ""
+            : " · " +
               (hits.length
                 ? hits
                     .map(
@@ -513,15 +604,27 @@ if ($("#matcher")) {
                         '<a href="' + map[k][1] + '">' + map[k][0] + "</a>",
                     )
                     .join(" / ")
-                : t("No verified project", "Doğrulanmış proje yok")) +
-              "</p>",
-          )
-          .join("")
-      : t(
-          "No skills from the supported list detected.",
-          "Desteklenen listeden bir beceri bulunamadı.",
+                : t("No verified project", "Doğrulanmış proje yok"))) +
+          "</p>"
         );
-  };
+      })
+      .join("");
+    $("#evidence").innerHTML = output
+      ? "<p>" +
+        t(
+          "Project evidence for explicit skills",
+          "Açıkça belirtilen beceriler için proje kanıtı",
+        ) +
+        " · " +
+        covered +
+        "/" +
+        considered +
+        "</p>" +
+        output
+      : t("No supported skills found.", "Desteklenen beceri bulunamadı.");
+  }
+  $("#match").onclick = matchJob;
+
   $("#example").onclick = () => {
     $("#job").value =
       "Python, SQL, RAG, Machine Learning, Observability, Kubernetes";

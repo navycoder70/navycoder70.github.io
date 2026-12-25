@@ -92,7 +92,7 @@ for (const lang of ["en", "tr"]) {
         : {
             "@type": route.endsWith("/blog/")
               ? "Blog"
-              : route.endsWith("/dashboard/")
+              : route.endsWith("/dashboard/") || route.endsWith("/playground/")
                 ? "CollectionPage"
                 : "TechArticle",
             name: title,
@@ -101,7 +101,7 @@ for (const lang of ["en", "tr"]) {
     const html = `<!DOCTYPE html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Mehmet Özlü</title>
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${host + route}"><link rel="alternate" hreflang="tr" href="${host + tu}"><link rel="alternate" hreflang="en" href="${host + en}">
 <meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + img(project?.[0] || "bosphorus")}"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css"><script defer src="/site.js"></script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route === root ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>
 <body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root + "#work", t("Projects", "Projeler"))}${link(root + "dashboard/", t("Dashboard", "Panel"))}${link(root + "#metrics", t("Metrics", "Ölçümler"))}${link(root + "blog/", t("Writing", "Yazılar"))}${link(root + "#experience", t("Experience", "Deneyim"))}${link(root + "#contact", t("Contact", "İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
 <main>${body}</main><footer id="contact"><h2>${t("Get in touch", "İletişim")}</h2><p>${t("Open to remote software engineering and applied AI roles.", "Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.")}</p><div class="actions">${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}${link(cv, t("View résumé", "Özgeçmişi gör"))}</div></footer></body></html>`;
     write(route, html);
@@ -122,6 +122,19 @@ for (const lang of ["en", "tr"]) {
     ev,
     list,
     page,
+  });
+  const deep = require("./deep.cjs")({
+    t,
+    root,
+    path,
+    gh,
+    link,
+    table,
+    ev,
+    fmt,
+    pct,
+    page,
+    ext,
   });
   const tags = (a) => a[3].split(",");
   function card(a) {
@@ -158,10 +171,15 @@ for (const lang of ["en", "tr"]) {
     "2019’dan bu yana kurumsal yazılım ve veri sistemleri geliştiriyorum. LC Waikiki’de perakende planlama uygulamaları üzerine çalışıyorum. Kişisel projelerimde RAG, yapay zekâ ajanları, doğal dilden SQL üretimi ve talep tahmini sistemleri tasarlıyor, geliştiriyor ve ölçüyorum.",
   );
   const experience = t(
-    "I work with retail teams on store capacity planning, bulk data processing, Excel integration, approval workflows and automated reporting. I migrate desktop workflows to Angular and DevExtreme, build C# REST APIs and tune SQL Server queries. I manage releases in Azure DevOps and help colleagues adopt GitHub Copilot and Cursor.",
-    "Mağaza kapasitesi, toplu veri işlemleri, Excel entegrasyonu, onay akışları ve otomatik raporlama üzerine çalışıyorum. Masaüstü süreçlerini Angular ve DevExtreme ile web’e taşıyorum. C# REST API’leri geliştiriyor, SQL Server sorgularını iyileştiriyorum. Azure DevOps üzerinden sürümleri yönetiyor, ekibin GitHub Copilot ve Cursor kullanımına destek oluyorum.",
+    "I build tools for retail teams to plan store capacity, process bulk Excel imports, manage approvals and automate reports. I migrate desktop workflows to Angular and DevExtreme, build C# REST APIs and tune SQL Server queries. I manage releases in Azure DevOps and help colleagues adopt GitHub Copilot and Cursor.",
+    "Perakende planlama ekipleri için mağaza kapasitesini izleyen uygulamalar geliştiriyorum. Excel’den gelen toplu verilerin işlenmesi, onay adımları ve otomatik raporlama üzerinde çalışıyorum. Masaüstü süreçlerini Angular ve DevExtreme ile web’e taşıyorum. C# REST API’leri geliştiriyor, SQL Server sorgularını iyileştiriyorum. Azure DevOps üzerinden sürümleri yönetiyor, ekibin GitHub Copilot ve Cursor kullanımına destek oluyorum.",
   );
   const categories = [
+    [
+      "Planning",
+      "Planlama",
+      "Cloudflare,D1,Optimization,Retail,Forecasting,Allocation",
+    ],
     ["Languages", "Diller", "C#,Python,SQL,JavaScript,TypeScript,C++"],
     ["Backend", "Sunucu", "ASP.NET Core,FastAPI,REST API,WebSocket"],
     [
@@ -211,7 +229,9 @@ for (const lang of ["en", "tr"]) {
         words
           .split(",")
           .filter(
-            (k) => !quick.includes(k) && list.some((a) => tags(a).includes(k)),
+            (k) =>
+              !quick.includes(k) &&
+              (ext.tags.includes(k) || list.some((a) => tags(a).includes(k))),
           )
           .map(
             (k) => '<button data-filter="' + k + '">' + label(k) + "</button>",
@@ -220,19 +240,29 @@ for (const lang of ["en", "tr"]) {
         "</div></div>",
     )
     .join("");
-  const home = `<div class="hero"><div><small>Software Engineer · Applied AI & Machine Learning</small><h1>Mehmet Özlü<span>.</span></h1><p>${summary}</p><div class="actions">${link(ext.live, t("Try Denge", "Denge’yi dene"), "primary")}${link("#demos", t("Live demos", "Canlı demolar"))}${link(gh, "GitHub ↗")}<a href="${cv}" download>${t("Résumé", "Özgeçmiş")} ↓</a>${link(linkedin, "LinkedIn ↗")}</div></div><img src="/bosphorus.png" width="1254" height="1254" alt=""></div>
+  const home = `<div class="hero"><div><small>Software Engineer · Applied AI & Machine Learning</small><h1>Mehmet Özlü<span>.</span></h1><p>${summary}</p><div class="actions">${link(ext.live, t("Try Denge", "Denge’yi dene"), "primary")}${link(deep.play, t("AI Playground", "AI atölyesi"))}${link(gh, "GitHub ↗")}<a href="${cv}" download>${t("Résumé", "Özgeçmiş")} ↓</a>${link(linkedin, "LinkedIn ↗")}</div></div><img src="/bosphorus.png" width="1254" height="1254" alt=""></div>
 <div class="stats">${[
     [years + "+", t("Years in software", "Yıl deneyim")],
+    [ext.gain, t("Denge · less unmet demand", "Denge · talep açığında azalma")],
     [pct(atlas.report["Hybrid + trigrams"].hits), "Atlas · Recall@3"],
     [pct(gain), t("Lower forecast MAE", "Tahmin hatasında azalma")],
-    [
-      sql.passed + "/" + sql.total,
-      t("SQL template checks", "SQL şablon kontrolü"),
-    ],
   ]
-    .map(([n, label]) => "<div><strong>" + n + "</strong>" + label + "</div>")
+    .map(
+      ([n, label], i) =>
+        "<div>" +
+        link(
+          [
+            "#experience",
+            ext.casePath + "#study",
+            path("atlas") + "#lab",
+            path("ongoru") + "#lab",
+          ][i],
+          "<strong>" + n + "</strong>" + label,
+        ) +
+        "</div>",
+    )
     .join("")}</div>
-<p class="fine">${t("Synthetic evaluation · 100 retrieval questions · LightGBM vs seasonal MAE over the last 12 weeks · 72 fixed SQL cases.", "Sentetik deneyler · 100 belge arama sorusu · Son 12 haftada mevsimsel referansa göre LightGBM hatası · 72 sabit SQL senaryosu")}</p><details id="demos"><summary>${t("All demos", "Tüm demolar")} ↗</summary><div class="actions">${list.map((a) => link(demo(a), a[1])).join("")}</div></details>
+<p class="fine">${t("Synthetic evaluation · 100 retrieval questions · LightGBM vs seasonal MAE over the last 12 weeks · Denge v2 · 52 simulated weeks.", "Sentetik deneyler · 100 belge arama sorusu · Son 12 haftada mevsimsel referansa göre LightGBM hatası · Denge v2 · 52 sentetik hafta")}</p><details id="demos"><summary>${t("All demos", "Tüm demolar")} ↗</summary><div class="actions">${link(ext.live, "Denge v2")}${link(deep.play, t("AI Playground", "Yapay zekâ atölyesi"))}${list.map((a) => link(demo(a), a[1])).join("")}</div></details>
 <div id="work"><label for="finder">${t("Search projects", "Proje ara")}<input id="finder" type="search" placeholder="Atlas, Angular, MCP…"></label><p id="count" role="status"></p><div class="actions"><button data-filter="All">${t("All", "Hepsi")}</button>${quick.map((k) => '<button data-filter="' + k + '">' + (k === "ASP.NET Core" ? ".NET" : label(k)) + "</button>").join("")}</div><details id="stack"><summary>${t("All technologies", "Tüm teknolojiler")}</summary>${buttons}<p>LC Waikiki · DevExtreme · Azure DevOps · Jira</p><div id="matches" aria-live="polite"></div></details>
 ${group("featured", t("Featured AI engineering", "Öne çıkan yapay zekâ projeleri"), groups[0])}
 <section id="ask"><small>${t("Ask Mehmet", "Mehmet’e sor")}</small><h2>${t("What would you like to know?", "Neyi merak ediyorsun?")}</h2><p>${t("Local answers with sources. History stays on this page.", "Kaynaklı yerel yanıtlar. Soru geçmişi bu sayfada tutulur.")}</p><form><input maxlength="180" aria-label="${t("Question", "Soru")}" required placeholder="${t("Which projects use Python?", "Hangi projelerde Python kullandın?")}"><button class="primary">${t("Ask", "Sor")}</button></form><div class="actions">${["Python", "RAG", "SQL Server", "MCP", "AI Engineer"].map((q) => '<button data-q="' + q + '">' + q + "</button>").join("")}</div><div id="answers" aria-live="polite"></div></section>
@@ -313,7 +343,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     "Software Engineer · Applied AI & Machine Learning",
     summary,
     front
-      .replace('<div id="work"', ext.highlight + '<div id="work"')
+      .replace('<div id="work"', ext.feature + '<div id="work"')
       .replace(
         '<section id="ask"',
         '<section id="retail"><small>' +
@@ -322,11 +352,11 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
           t("Retail AI laboratory", "Perakende yapay zekâ laboratuvarı") +
           "</h2><p>" +
           t(
-            "In the original single-SKU experiment, Denge reduced unmet demand from 24,371 to 4,503 units in one synthetic week with 500 stores and the same shipment volume.",
-            "İlk tek ürünlü deneyde Denge, 500 mağazalık sentetik bir haftada aynı sevkiyat miktarıyla karşılanamayan talebi 24.371 birimden 4.503 birime düşürdü.",
+            "Research archive · Denge v1 uses CP-SAT for one item in one week. The live v2 service tests eight variants over 52 weeks.",
+            "Araştırma arşivi · Denge v1 tek ürün ve tek hafta için CP-SAT kullanır. Canlı Denge v2 sekiz varyantı 52 haftada sınar.",
           ) +
           '</p><div class="actions">' +
-          ["Denge", "Gözcü", "Damga", "Görü", "Akış", "Terazi"]
+          ["Denge v1", "Gözcü", "Damga", "Görü", "Akış", "Terazi"]
             .map((name, i) =>
               link(
                 "/retail-ai-engineering/#" +
@@ -512,6 +542,8 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     "<h1>" +
       t("Engineering notes", "Mühendislik notları") +
       "</h1><ol><li>" +
+      link(root + "blog/atlas-reader/", deep.article) +
+      "</li><li>" +
       link(
         ext.casePath,
         t(
@@ -574,6 +606,10 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       "</h1>" +
       ext.monitor +
       ext.arena +
+      deep.study +
+      deep.forecast +
+      deep.sql +
+      deep.readerBlock +
       "<h2>" +
       t("Recorded experiments", "Kayıtlı deneyler") +
       "</h2>" +
@@ -812,7 +848,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       text(a, 6),
       `<div class="case"><small>${ext.label(i === 13 ? 2 : 1)} · ${tech.split(",").join(" · ")}</small><h1>${name}</h1><p>${text(a, 6)}</p><div class="actions">${link(demo(a), t("Try demo", "Demoyu dene"), "primary")}${link("#architecture", t("Architecture", "Mimari"))}${link(gh + repo, "GitHub ↗")}${i < 2 ? link("https://raw.githubusercontent.com/navycoder70/" + repo + "/main/docs/demo.mp4", "Video ↗") : ""}</div></div>
 <section><h2>${t("Problem & approach", "Problem ve yaklaşım")}</h2>${i < 4 ? "<p>" + text(a, 8) + "</p>" : ""}<p>${text(a, 10)}</p></section>
-<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${id === "atlas" ? ext.answers : ""}${decision}${id === "pusula" ? ext.recovery : ""}${liveSQL}${dialog}${extra}${i >= 12 ? "<section>" + link(gh + repo + (id === "ikibilet" ? "/blob/main/README.md" : "/blob/main/ENGINEERING_REVIEW.md"), t("Engineering review", "Teknik inceleme") + " ↗") + '<img loading="lazy" alt="' + name + '" src="/' + id + '.png"></section>' : ""}`,
+<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${id === "atlas" ? ext.answers : ""}${id === "ongoru" ? deep.forecast : id === "mercek" ? deep.sql : id === "atlas" ? deep.readerBlock : ""}${decision}${id === "pusula" ? ext.recovery : ""}${liveSQL}${dialog}${extra}${i >= 12 ? "<section>" + link(gh + repo + (id === "ikibilet" ? "/blob/main/README.md" : "/blob/main/ENGINEERING_REVIEW.md"), t("Engineering review", "Teknik inceleme") + " ↗") + '<img loading="lazy" alt="' + name + '" src="/' + id + '.png"></section>' : ""}`,
       a,
     );
   }
