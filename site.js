@@ -6,6 +6,8 @@ const selected = [
     "Ask a retail question in Turkish, inspect the SQL behind the chart and export the results to Excel. I used 780 synthetic observations to test the reporting workflow.",
     "Türkçe perakende sorularını SQL sorgularına, grafiklere ve Excel raporlarına dönüştürdüm. Raporlama akışını 780 sentetik gözlemle sınadım.",
     "mercek.png",
+    "https://raw.githubusercontent.com/navycoder70/intelligent-sql-assistant/main/docs/demo.mp4",
+    "Demo",
   ],
   [
     "enterprise-rag-assistant",
