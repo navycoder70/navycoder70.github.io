@@ -1,0 +1,32 @@
+[
+  {
+    "city": "Ankara",
+    "timeouts": 0,
+    "report_matches": true
+  },
+  {
+    "city": "Ankara",
+    "timeouts": 1,
+    "report_matches": true
+  },
+  {
+    "city": "Ankara",
+    "timeouts": 2,
+    "report_matches": false
+  },
+  {
+    "city": "İzmir",
+    "timeouts": 0,
+    "report_matches": true
+  },
+  {
+    "city": "İzmir",
+    "timeouts": 1,
+    "report_matches": true
+  },
+  {
+    "city": "İzmir",
+    "timeouts": 2,
+    "report_matches": false
+  }
+]

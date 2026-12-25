@@ -15,3 +15,12 @@ hits = sum(0 < rank <= 3 for rank in ranks)
 ## Çıkarım
 
 Toplam başarı oranıyla birlikte tek tek sıraları da inceliyorum. Sonraki deneyde belirsiz ve yanıtsız sorular ekleyip hangi durumlarda yanıt vermemek gerektiğini ölçeceğim.
+
+
+## Kaynak sırası ile yanıt kalitesini ayırmak
+
+Bir soru için ilk beş belgenin sırasını ve işlem süresini kaydettim. BM25 sıfır eşleşme üretebilir. MiniLM her durumda bir komşu verir. İlk sonucun varlığı tek başına kanıt değildir. Hibrit yöntemde skorları aynı ölçekte sanmamak için sözcük puanını sorgu içi en yüksek değere göre normalize ediyorum. İlk beş adayı karakter üçlülerinin Jaccard benzerliğiyle yeniden sıralıyorum.
+
+```python
+fused = dense + .2 * lexical / max(1., lexical.max())
+```

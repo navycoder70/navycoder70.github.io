@@ -41,7 +41,10 @@ if ($("#demos")) {
       b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
     for (const el of cards)
       el.hidden =
-        (filter !== "All" && !el.dataset.tags.split(",").includes(filter)) ||
+        (filter !== "All" &&
+          !(filter === "Machine Learning"
+            ? /LightGBM|scikit-learn|XGBoost|k-NN/.test(el.dataset.tags)
+            : el.dataset.tags.split(",").includes(filter))) ||
         !(el.innerText + " " + el.dataset.tags + " " + el.dataset.project)
           .toLocaleLowerCase(tr ? "tr" : "en")
           .includes(q);
@@ -80,6 +83,8 @@ if ($("#demos")) {
       .replaceAll("ı", "i");
   function ask(q) {
     const input = normalize(q);
+    const comparison =
+      /makine öğren|machine learning|model.*karş|tahmin|forecast/.test(input);
     const matches = corpus
       .map((doc) => {
         const tags = doc.tags.filter((x) =>
@@ -88,6 +93,9 @@ if ($("#demos")) {
           ),
         );
         let score = tags.reduce((sum, x) => sum + x.length, 0);
+        if (comparison && doc.name === "Öngörü") score += 35;
+        if (/python/.test(input) && doc.name === "Atlas") score += 5;
+        if (/sql server/.test(input) && doc.name === "LC Waikiki") score += 20;
         if (input.includes(normalize(doc.name))) score += 20;
         if (
           /ai engineer|yapay zeka|yapay zekâ|karmaşik|complex project/.test(
@@ -104,7 +112,45 @@ if ($("#demos")) {
       })
       .filter((m) => m.score > 0)
       .sort((a, b) => b.score - a.score);
-    $("#answers").replaceChildren();
+    const answers = $("#answers");
+    if (answers.textContent) {
+      const prev = document.createElement("details"),
+        tag = document.createElement("summary");
+      tag.textContent = answers.dataset.q;
+      prev.append(tag, ...answers.childNodes);
+      answers.after(prev);
+    }
+    answers.dataset.q = q;
+    answers.replaceChildren();
+    const reply = comparison
+      ? t(
+          "On the last synthetic window, XGBoost MAE was 4.559 and LightGBM 4.572 against a seasonal 8.323. Compare more folds before choosing a model.",
+          "Son sentetik dönemde MAE, XGBoost için 4,559 ve LightGBM için 4,572 oldu. Mevsimsel referans 8,323. Seçim için diğer dönemlere de bak.",
+        )
+      : /rag|atlas/.test(input)
+        ? t(
+            "Atlas recovered 92 of 100 expected passages in the top three with hybrid trigram reranking versus 58 for BM25. This evaluates retrieval only.",
+            "Atlas, 100 soruda beklenen kaynağı BM25 ile 58, hibrit üçlü karakter sıralamasıyla 92 kez ilk üçte buldu. Bu deney yalnızca aramayı ölçer.",
+          )
+        : /ai engineer|yapay zeka|yapay zekâ/.test(input)
+          ? t(
+              "The evidence combines retail software experience with evaluated retrieval, SQL checks, approval workflows and time-based forecast validation.",
+              "Perakende yazılım deneyimini belge arama deneyleri, SQL sonuç denetimi, onay akışları ve zamana göre sınanmış tahminlerle birleştiriyor.",
+            )
+          : "";
+    if (matches.length && reply) {
+      const summary = document.createElement("p");
+      answers.append(summary);
+      let i = 0;
+      const words = reply.split(" "),
+        id = setInterval(() => {
+          if (i >= words.length || !answers.contains(summary)) {
+            clearInterval(id);
+            return;
+          }
+          summary.textContent += words[i++] + " ";
+        }, 22);
+    }
     if (!matches.length)
       $("#answers").textContent = t(
         "No source found. Try a technology or project name.",
@@ -159,26 +205,45 @@ async function labs(id) {
       t("Inspect a question", "Bir soruyu incele"),
       qs,
     );
+    const runs = await (await fetch("/evidence/playground.json")).json();
     function draw() {
-      const traces = data.traces.filter(
-        (x) => x.query === qs[+$("#query").value],
-      );
+      const row = runs.traces[Number($("#query").value)];
       out.innerHTML =
         "<p>" +
-        t("Expected source", "Beklenen kaynak") +
+        t(
+          "Recorded CPU run · extractive answer, no LLM",
+          "Kayıtlı CPU deneyi · ilk kaynak doğrudan yanıt olarak gösterilir, LLM yok",
+        ) +
+        "</p><p>" +
+        t("Expected", "Beklenen") +
         " · " +
-        traces[0].expected +
+        runs.docs[row.label] +
         "</p>" +
-        traces
+        Object.entries(row.results)
           .map(
-            (row) =>
-              "<p><b>" +
-              row.mode +
+            ([name, result]) =>
+              "<details open><summary>" +
+              name +
               " · " +
-              (row.rank || "—") +
-              "</b> " +
-              (row.first || t("No match", "Eşleşme yok")) +
-              "</p>",
+              result.ms.toLocaleString(tr ? "tr" : "en") +
+              " ms · Recall@5 " +
+              result.top.some(([id]) => id === row.label) * 1 +
+              "</summary><p>" +
+              (runs.docs[result.top[0]?.[0]] || t("No match", "Eşleşme yok")) +
+              "</p>" +
+              result.top
+                .map(
+                  ([id, v]) =>
+                    "<p>#" +
+                    (id + 1) +
+                    " · " +
+                    v.toLocaleString(tr ? "tr" : "en") +
+                    " · " +
+                    runs.docs[id] +
+                    "</p>",
+                )
+                .join("") +
+              "</details>",
           )
           .join("");
     }
@@ -216,12 +281,12 @@ async function labs(id) {
             " · " +
             e.step +
             " · " +
-            e.elapsed_ms +
+            Number(e.elapsed_ms).toLocaleString(tr ? "tr" : "en") +
             " ms</summary><pre></pre></details>",
         )
         .join("");
       all("#output pre").forEach(
-        (el, i) => (el.textContent = JSON.stringify(events[i].result, null, 2)),
+        (el, i) => (el.textContent = JSON.stringify(events[i], null, 2)),
       );
       const pause = out.querySelectorAll("details")[5];
       pause.open = true;
@@ -361,3 +426,21 @@ if ($("[data-lab]"))
         "Veri yüklenemedi. Aşağıdaki ham sonuçları inceleyebilirsin.",
       )),
   );
+
+if ($("#probe"))
+  $("#probe").onclick = async () => {
+    const start = performance.now();
+    try {
+      const r = await fetch("/catalog.json", { cache: "no-store" });
+      if (!r.ok) throw Error();
+      await r.json();
+      $("#timing").textContent =
+        "GET /catalog.json · " +
+        r.status +
+        " · " +
+        Math.round(performance.now() - start) +
+        " ms";
+    } catch {
+      $("#timing").textContent = t("Unavailable", "Ulaşılamadı");
+    }
+  };

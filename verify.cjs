@@ -80,15 +80,41 @@ const { chromium } = require("playwright-core"),
         await p.press("form input", "Enter");
         assert.equal(await p.locator("#answers a").count(), 0);
         await p.click("#theme");
+        await go(base + "dashboard/");
+        await p.click("#probe");
+        await p.waitForFunction(() =>
+          document.querySelector("#timing").textContent.includes("200"),
+        );
+        await go(base + "blog/atlas/");
+        assert.equal(
+          JSON.parse(
+            await p.locator('script[type="application/ld+json"]').textContent(),
+          )["@type"],
+          "TechArticle",
+        );
         await go(base + "blog/");
         for (const [id] of require("./catalog.json")) {
           await go(prefix + id + "/");
+          assert.equal(
+            JSON.parse(
+              await p
+                .locator('script[type="application/ld+json"]')
+                .textContent(),
+            )["@type"],
+            id === "learning" ? "Course" : "SoftwareSourceCode",
+          );
           if (id === "atlas") {
             await p.waitForSelector("#query");
             await p.selectOption("#query", "1");
             assert((await p.innerText("#output")).includes("MiniLM"));
           }
           if (id === "mercek") {
+            await p.click("#sqlLive .primary");
+            await p.waitForSelector("#sqlLive meter");
+            assert.equal(await p.locator("#sqlLive meter").count(), 2);
+            await p.click("#sqlLive button[type=button]");
+            assert.equal(await p.locator("#sqlLive h3").count(), 1);
+            assert((await p.innerText("#sqlLive output")).includes("2025"));
             await p.locator("#dialog summary").last().click();
             assert((await p.innerText("#dialog")).includes("1284"));
             await p.selectOption("#query", "71");

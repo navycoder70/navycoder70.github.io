@@ -475,3 +475,5 @@ code b {
     animation: none !important;
   }
 }
+
+#sqlLive{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}#sqlLive input{width:100%;min-width:0}#sqlLive meter{width:52%}#sqlLive output{overflow-wrap:anywhere}#retail{border-top:1px solid currentColor}#retail .actions{gap:12px}

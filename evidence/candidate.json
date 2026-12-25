@@ -1,0 +1,16 @@
+{
+  "dataset": "synthetic-v1",
+  "origin": 144,
+  "psi": 0.017413655777629974,
+  "version": 1,
+  "metrics": {
+    "mae": 4.572,
+    "rmse": 5.853,
+    "wape": 14.53
+  },
+  "baseline": {
+    "mae": 8.323,
+    "rmse": 11.027,
+    "wape": 26.45
+  }
+}

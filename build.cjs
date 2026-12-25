@@ -10,12 +10,6 @@ const host = "https://navycoder70.github.io",
   gh = "https://github.com/navycoder70/",
   linkedin = "https://www.linkedin.com/in/mehmet-%C3%B6zl%C3%BC-88b704173/";
 const urls = [];
-const metrics = [
-  atlas.report["Hybrid + trigrams"].hits + "% Recall@3",
-  sql.passed + "/" + sql.total + " SQL",
-  ev("pusula").Ankara.length + " steps",
-  ml.folds.at(-1).LightGBM.mae + " MAE",
-];
 const img = (id) => "/" + (id === "ongoru" ? "bosphorus" : id) + ".png";
 const write = (path, str) => {
   fs.mkdirSync("." + path, { recursive: true });
@@ -46,6 +40,20 @@ for (const lang of ["en", "tr"]) {
     prefix = t("projects", "projeler"),
     path = (id) => root + prefix + "/" + id + "/",
     cv = "/Mehmet-Ozlu-AI-" + lang.toUpperCase() + ".pdf";
+  const fmt = (n) =>
+      Number(n).toLocaleString(lang, { maximumFractionDigits: 4 }),
+    pct = (n) => (tr ? "%" + fmt(n) : fmt(n) + "%"),
+    last = ml.folds.at(-1),
+    gain = Math.round(100 * (1 - last.LightGBM.mae / last.Seasonal.mae));
+  const metrics = [
+    pct(atlas.report["Hybrid + trigrams"].hits) + " Recall@3",
+    sql.passed + "/" + sql.total + t(" SQL checks", " SQL kontrolü"),
+    ev("recovery").filter((x) => x.timeouts && x.report_matches).length +
+      "/" +
+      ev("recovery").filter((x) => x.timeouts).length +
+      t(" injected failures recovered", " hatadan kurtarma"),
+    pct(gain) + t(" lower MAE", " MAE azalması"),
+  ];
   const text = (a, i) => a[i + Number(tr)],
     slug = (a) => a[0],
     demo = (a) => {
@@ -70,7 +78,7 @@ for (const lang of ["en", "tr"]) {
       tu = tr ? route : other;
     const schema = project
       ? {
-          "@type": "SoftwareSourceCode",
+          "@type": project[0] === "learning" ? "Course" : "SoftwareSourceCode",
           name: project[1],
           codeRepository: gh + project[2],
           url: host + route,
@@ -84,12 +92,20 @@ for (const lang of ["en", "tr"]) {
             url: host + route,
             sameAs: [gh.slice(0, -1), linkedin],
           }
-        : { "@type": "Blog", name: title, url: host + route };
+        : {
+            "@type": route.endsWith("/blog/")
+              ? "Blog"
+              : route.endsWith("/dashboard/")
+                ? "CollectionPage"
+                : "TechArticle",
+            name: title,
+            url: host + route,
+          };
     const html = `<!DOCTYPE html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Mehmet Özlü</title>
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${host + route}"><link rel="alternate" hreflang="tr" href="${host + tu}"><link rel="alternate" hreflang="en" href="${host + en}">
 <meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + img(project?.[0] || "bosphorus")}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css"><script defer src="/site.js"></script>
-<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root + "#work", t("Projects", "Projeler"))}${link(root + "#labs", "AI Lab")}${link(root + "#metrics", t("Metrics", "Ölçümler"))}${link(root + "blog/", t("Writing", "Yazılar"))}${link(root + "#experience", t("Experience", "Deneyim"))}${link(root + "#contact", t("Contact", "İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
+<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root + "#work", t("Projects", "Projeler"))}${link(root + "dashboard/", t("Dashboard", "Panel"))}${link(root + "#metrics", t("Metrics", "Ölçümler"))}${link(root + "blog/", t("Writing", "Yazılar"))}${link(root + "#experience", t("Experience", "Deneyim"))}${link(root + "#contact", t("Contact", "İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
 <main>${body}</main><footer id="contact"><h2>${t("Get in touch", "İletişim")}</h2><p>${t("Open to remote software engineering and applied AI roles.", "Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.")}</p><div class="actions">${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}${link(cv, t("View résumé", "Özgeçmişi gör"))}</div></footer></body></html>`;
     write(route, html);
     urls.push(host + route);
@@ -99,7 +115,7 @@ for (const lang of ["en", "tr"]) {
   function card(a) {
     const i = list.indexOf(a),
       [id, name, repo] = a;
-    return `<article data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${tags(a).slice(0, 4).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
+    return `<article data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${tags(a).slice(0, 4).map(label).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : id === "ikibilet" ? t("Browser storage", "Tarayıcı depolaması") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
   }
   function group(id, title, arr) {
     return (
@@ -113,8 +129,8 @@ for (const lang of ["en", "tr"]) {
     );
   }
   const groups = [
-    [...list.slice(0, 3), list[12]],
-    [list[3], list[13]],
+    [list[1], list[0], list[3], list[2]],
+    [list[12], list[13]],
     list.slice(4, 8),
     list.slice(8, 9),
     [...list.slice(9, 12), list[14]],
@@ -126,12 +142,12 @@ for (const lang of ["en", "tr"]) {
         12,
     );
   const summary = t(
-    "I build retail planning software at LC Waikiki with .NET, Angular and SQL Server. Across six years of engineering, I’ve worked on business applications and explored retrieval, AI agents and demand forecasting in independent projects.",
-    "Altı yılı aşkın yazılım deneyimim var. LC Waikiki’de .NET, Angular ve SQL Server ile perakende planlama uygulamaları geliştiriyorum. Kendi projelerimde belge arama, yapay zekâ ajanları ve talep tahmini üzerine çalışıyorum.",
+    "I’ve built enterprise software and data systems since 2019. At LC Waikiki, I develop retail planning applications. My independent projects explore retrieval, AI agents, text-to-SQL and demand forecasting through reproducible experiments.",
+    "2019’dan bu yana kurumsal yazılım ve veri sistemleri geliştiriyorum. LC Waikiki’de perakende planlama uygulamaları üzerine çalışıyorum. Kişisel projelerimde RAG, yapay zekâ ajanları, doğal dilden SQL üretimi ve talep tahmini sistemleri tasarlıyor, geliştiriyor ve ölçüyorum.",
   );
   const experience = t(
     "I work with retail teams on store capacity planning, bulk data processing, Excel integration, approval workflows and automated reporting. I migrate desktop workflows to Angular and DevExtreme, build C# REST APIs and tune SQL Server queries. I manage releases in Azure DevOps and help colleagues adopt GitHub Copilot and Cursor.",
-    "Mağaza kapasitesi, toplu veri işlemleri, Excel entegrasyonu, onay akışları ve otomatik raporlama üzerine çalışıyorum. masaüstü süreçlerini Angular ve DevExtreme ile web’e taşıyorum. C# REST API’leri geliştiriyor, SQL Server sorgularını iyileştiriyorum. Azure DevOps üzerinden sürümleri yönetiyor, ekibin GitHub Copilot ve Cursor kullanımına destek oluyorum.",
+    "Mağaza kapasitesi, toplu veri işlemleri, Excel entegrasyonu, onay akışları ve otomatik raporlama üzerine çalışıyorum. Masaüstü süreçlerini Angular ve DevExtreme ile web’e taşıyorum. C# REST API’leri geliştiriyor, SQL Server sorgularını iyileştiriyorum. Azure DevOps üzerinden sürümleri yönetiyor, ekibin GitHub Copilot ve Cursor kullanımına destek oluyorum.",
   );
   const categories = [
     ["Languages", "Diller", "C#,Python,SQL,JavaScript,TypeScript,C++"],
@@ -154,6 +170,26 @@ for (const lang of ["en", "tr"]) {
     ["DevOps", "Altyapı", "Docker,PlatformIO,ESP32"],
     ["Architecture", "Mimari", "Data Processing,Agent Workflows"],
   ];
+  const label = (k) =>
+    tr
+      ? {
+          "Agent Workflows": "Yapay zekâ ajanları",
+          "Data Processing": "Veri işleme",
+          "Machine Learning": "Makine öğrenmesi",
+        }[k] || k
+      : k === "Agent Workflows"
+        ? "AI Agents"
+        : k;
+  const quick = [
+    "Python",
+    "C#",
+    "ASP.NET Core",
+    "SQL",
+    "RAG",
+    "Agent Workflows",
+    "Machine Learning",
+    "Docker",
+  ];
   const buttons = categories
     .map(
       ([en, tu, words]) =>
@@ -162,32 +198,39 @@ for (const lang of ["en", "tr"]) {
         '</small><div class="actions">' +
         words
           .split(",")
-          .filter((k) => list.some((a) => tags(a).includes(k)))
-          .map((k) => '<button data-filter="' + k + '">' + k + "</button>")
+          .filter(
+            (k) => !quick.includes(k) && list.some((a) => tags(a).includes(k)),
+          )
+          .map(
+            (k) => '<button data-filter="' + k + '">' + label(k) + "</button>",
+          )
           .join("") +
         "</div></div>",
     )
     .join("");
-  const home = `<div class="hero"><div><small>Software Engineer · Applied AI & Data Systems</small><h1>Mehmet Özlü<span>.</span></h1><p>${summary}</p><div class="actions">${link("#work", t("Explore projects", "Projeleri keşfet"), "primary")}${link("#demos", t("Live demos", "Canlı demolar"))}${link(gh, "GitHub ↗")}<a href="${cv}" download>${t("Résumé", "Özgeçmiş")} ↓</a>${link(linkedin, "LinkedIn ↗")}</div></div><img src="/bosphorus.png" width="1254" height="1254" alt=""></div>
+  const home = `<div class="hero"><div><small>Software Engineer · Applied AI & Machine Learning</small><h1>Mehmet Özlü<span>.</span></h1><p>${summary}</p><div class="actions">${link("#work", t("Explore projects", "Projeleri keşfet"), "primary")}${link("#demos", t("Live demos", "Canlı demolar"))}${link(gh, "GitHub ↗")}<a href="${cv}" download>${t("Résumé", "Özgeçmiş")} ↓</a>${link(linkedin, "LinkedIn ↗")}</div></div><img src="/bosphorus.png" width="1254" height="1254" alt=""></div>
 <div class="stats">${[
     [years + "+", t("Years in software", "Yıl deneyim")],
-    [groups[0].length, t("Featured projects", "Öne çıkan proje")],
-    [groups[2].length, t("Interactive labs", "İnteraktif deney")],
-    [ev("lessons"), t("Turkish lessons", "Türkçe ders")],
+    [pct(atlas.report["Hybrid + trigrams"].hits), "Atlas · Recall@3"],
+    [pct(gain), t("Lower forecast MAE", "Tahmin hatasında azalma")],
+    [
+      sql.passed + "/" + sql.total,
+      t("SQL template checks", "SQL şablon kontrolü"),
+    ],
   ]
     .map(([n, label]) => "<div><strong>" + n + "</strong>" + label + "</div>")
     .join("")}</div>
-<details id="demos"><summary>${t("All demos", "Tüm demolar")} ↗</summary><div class="actions">${list.map((a) => link(demo(a), a[1])).join("")}</div></details>
-<div id="work"><label for="finder">${t("Search projects", "Proje ara")}<input id="finder" type="search" placeholder="Atlas, Angular, MCP…"></label><p id="count" role="status"></p><details id="stack"><summary>${t("Engineering stack · filter by technology", "Teknik yetkinlikler · teknolojiye göre filtrele")}</summary><div class="actions"><button data-filter="All">${t("All", "Hepsi")}</button></div>${buttons}<p>LC Waikiki · DevExtreme · Azure DevOps · Jira</p><div id="matches" aria-live="polite"></div></details>
+<p class="fine">${t("Synthetic evaluation · 100 retrieval questions · LightGBM vs seasonal MAE over the last 12 weeks · 72 fixed SQL cases.", "Sentetik deneyler · 100 belge arama sorusu · Son 12 haftada mevsimsel referansa göre LightGBM hatası · 72 sabit SQL senaryosu")}</p><details id="demos"><summary>${t("All demos", "Tüm demolar")} ↗</summary><div class="actions">${list.map((a) => link(demo(a), a[1])).join("")}</div></details>
+<div id="work"><label for="finder">${t("Search projects", "Proje ara")}<input id="finder" type="search" placeholder="Atlas, Angular, MCP…"></label><p id="count" role="status"></p><div class="actions"><button data-filter="All">${t("All", "Hepsi")}</button>${quick.map((k) => '<button data-filter="' + k + '">' + (k === "ASP.NET Core" ? ".NET" : label(k)) + "</button>").join("")}</div><details id="stack"><summary>${t("All technologies", "Tüm teknolojiler")}</summary>${buttons}<p>LC Waikiki · DevExtreme · Azure DevOps · Jira</p><div id="matches" aria-live="polite"></div></details>
 ${group("featured", t("Featured AI engineering", "Öne çıkan yapay zekâ projeleri"), groups[0])}
-<section id="ask"><small>Ask My Portfolio</small><h2>${t("What would you like to know?", "Neyi merak ediyorsun?")}</h2><p>${t("Local search with cited excerpts from this portfolio.", "Bu portföyden kaynak gösteren yerel metin araması.")}</p><form><input maxlength="180" aria-label="${t("Question", "Soru")}" required placeholder="${t("Which projects use Python?", "Hangi projelerde Python kullandın?")}"><button class="primary">${t("Ask", "Sor")}</button></form><div class="actions">${["Python", "RAG", "SQL Server", "MCP", "AI Engineer"].map((q) => '<button data-q="' + q + '">' + q + "</button>").join("")}</div><div id="answers" aria-live="polite"></div></section>
+<section id="ask"><small>${t("Ask Mehmet", "Mehmet’e sor")}</small><h2>${t("What would you like to know?", "Neyi merak ediyorsun?")}</h2><p>${t("Local answers with sources. History stays on this page.", "Kaynaklı yerel yanıtlar. Soru geçmişi bu sayfada tutulur.")}</p><form><input maxlength="180" aria-label="${t("Question", "Soru")}" required placeholder="${t("Which projects use Python?", "Hangi projelerde Python kullandın?")}"><button class="primary">${t("Ask", "Sor")}</button></form><div class="actions">${["Python", "RAG", "SQL Server", "MCP", "AI Engineer"].map((q) => '<button data-q="' + q + '">' + q + "</button>").join("")}</div><div id="answers" aria-live="polite"></div></section>
 ${group("ml", t("Machine learning & data science", "Makine öğrenmesi ve veri bilimi"), groups[1])}
 ${group("labs", t("Interactive laboratory", "İnteraktif laboratuvar"), groups[2])}
 <p>${t("Raf and Rota illustrate tool arguments. The Python MCP server runs locally.", "Raf ve Rota araç parametrelerini gösterir. Python MCP sunucusu yerelde çalışır.")} ${link(gh + "field-ai-lab#local-mcp", "MCP ↗")}</p>
 ${group("creative", t("Creative engineering", "Yaratıcı mühendislik"), groups[5])}
 ${group("education", t("Open tools & education", "Açık araçlar ve eğitim"), groups[3])}
 ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), groups[4])}</div>
-<section id="metrics"><small>Engineering metrics</small><h2>${t("Tests & builds", "Testler ve derlemeler")}</h2>${table(
+<section id="metrics"><small>${t("Engineering metrics", "Mühendislik sonuçları")}</small><h2>${t("Tests & builds", "Testler ve derlemeler")}</h2>${table(
     [
       t("Project", "Proje"),
       t("Local tests", "Yerel test"),
@@ -198,21 +241,93 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       .slice(0, 4)
       .map((a, i) => [
         link(path(a[0]) + "#lab", a[1]),
-        [3, 6, 4, 2][i],
+        [3, 6, 5, 2][i],
         metrics[i],
         link(
           builds[a[2]].url,
-          builds[a[2]].result + " · " + builds[a[2]].date.slice(0, 10),
+          t(builds[a[2]].result, "başarılı") +
+            " · " +
+            builds[a[2]].date.slice(0, 10),
         ),
       ]),
   )}<p>${t("Snapshots of successful runs. Each project links to the underlying data and measurement method.", "Başarılı çalıştırmaların kayıtları. Her projede ölçüm yöntemine ve ham verilere ulaşabilirsin.")}</p></section>
 <section id="experience"><small>2019 — ${t("Present", "Bugün")}</small><h2>${t("Experience", "Deneyim")}</h2><h3>LC Waikiki</h3><b>Application Development Engineer · 02/2021 — ${t("Present", "Bugün")}</b><p id="career">${experience}</p><h3>Sporzy</h3><b>Mobile Developer · 09/2019 — 11/2020</b><p>${t("Built and shipped an Ionic 5 and Firebase app connecting athletes with coaches.", "Sporcuları antrenörlerle buluşturan uygulamayı Ionic 5 ve Firebase ile geliştirip yayımladım.")}</p><h3>${t("Galatasaray University", "Galatasaray Üniversitesi")}</h3><p>${t("BSc Computer Engineering", "Bilgisayar Mühendisliği Lisans")} · 2016 — 2021</p><details><summary>${t("Résumé preview", "Özgeçmiş önizlemesi")}</summary><iframe loading="lazy" src="${cv}" title="CV"></iframe></details></section>`;
-  page(root, "Software Engineer · Applied AI & Data Systems", summary, home);
+  const cut = (start, end) =>
+    home.slice(home.indexOf(start), home.indexOf(end, home.indexOf(start)));
+  const dashboard = root + "dashboard/";
+  const front =
+    home.slice(0, home.indexOf('<section id="ask"')) +
+    cut('<section id="metrics"', '<section id="experience"') +
+    '<div class="actions">' +
+    link(
+      dashboard,
+      t("Engineering dashboard", "Mühendislik paneli"),
+      "primary",
+    ) +
+    link("/retail-ai-engineering/", "Denge · Gözcü ↗") +
+    "</div>" +
+    "<section><h2>" +
+    t("Try the demos", "Canlı deneyler") +
+    '</h2><div class="actions">' +
+    groups[0].map((a) => link(demo(a), a[1])).join("") +
+    "</div></section>" +
+    cut('<section id="ask"', '<section id="ml"') +
+    "<section><h2>" +
+    t("System architecture", "Sistem mimarileri") +
+    "</h2>" +
+    groups[0]
+      .map(
+        (a) =>
+          "<p>" +
+          link(path(a[0]) + "#architecture", a[1] + " ↗") +
+          " · " +
+          a[5].replaceAll("|", " → ") +
+          "</p>",
+      )
+      .join("") +
+    "</section>" +
+    home.slice(home.indexOf('<section id="experience"')) +
+    "<section><h2>" +
+    t("Technical skills", "Teknik yetkinlikler") +
+    "</h2><p>.NET · SQL Server · Angular · Python · FastAPI · LangGraph · LightGBM · Docker</p>" +
+    link(root + "blog/", t("Read engineering notes", "Teknik yazıları oku")) +
+    "</section>" +
+    cut('<section id="ml"', '<section id="metrics"');
+  page(
+    root,
+    "Software Engineer · Applied AI & Machine Learning",
+    summary,
+    front.replace(
+      '<section id="ask"',
+      '<section id="retail"><small>' +
+        t("New experiments", "Yeni deneyler") +
+        "</small><h2>" +
+        t("Retail AI laboratory", "Perakende yapay zekâ laboratuvarı") +
+        "</h2><p>" +
+        t(
+          "Denge reduced unmet demand from 24,371 to 4,503 units in one synthetic week with 500 stores and the same shipment volume.",
+          "Denge, 500 mağazalık sentetik bir haftada aynı sevkiyat miktarıyla karşılanamayan talebi 24.371 birimden 4.503 birime düşürdü.",
+        ) +
+        '</p><div class="actions">' +
+        ["Denge", "Gözcü", "Damga", "Görü", "Akış", "Terazi"]
+          .map((name, i) =>
+            link(
+              "/retail-ai-engineering/#" +
+                ["denge", "gozcu", "damga", "goru", "akis", "terazi"][i],
+              name + " ↗",
+            ),
+          )
+          .join("") +
+        '</div></section><section id="ask"',
+    ),
+  );
   const mlrows = ml.folds.flatMap((row) =>
     ["Seasonal", "LightGBM", "XGBoost"].map((model) => [
       row.origin + 1 + "–" + (row.origin + 12),
       model,
-      ...["mae", "rmse", "wape", "batch_ms"].map((k) => row[model][k] ?? "—"),
+      ...["mae", "rmse", "wape", "batch_ms"].map((k) =>
+        row[model][k] == null ? "—" : fmt(row[model][k]),
+      ),
     ]),
   );
   const panels = [
@@ -220,15 +335,15 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       [t("Method", "Yöntem"), "Recall@3", "MRR", "p95 ms", "API USD"],
       Object.entries(atlas.report).map(([k, r]) => [
         k,
-        r.hits + "%",
-        r.mrr,
-        r.p95,
+        pct(r.hits),
+        fmt(r.mrr),
+        fmt(r.p95),
         r.api_usd,
       ]),
     ),
     table(
       [t("Queries", "Sorgu"), t("Exact matches", "Tam eşleşme"), "p95 ms"],
-      [[sql.total, sql.passed, sql.p95]],
+      [[sql.total, sql.passed, fmt(sql.p95)]],
     ),
     table(
       [
@@ -239,7 +354,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       Object.entries(ev("pusula")).map(([k, log]) => [
         k,
         log.length,
-        log.at(-1).elapsed_ms,
+        fmt(log.at(-1).elapsed_ms),
       ]),
     ),
     table(
@@ -273,6 +388,22 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     ),
   ];
   const architecture = {
+    Microphone: t(
+      "Browser speech recognition produces a transcript with permission. Audio may go to the provider. Typing bypasses the microphone.",
+      "İzin verildiğinde tarayıcı konuşmayı yazıya çevirir. Ses sağlayıcıya gidebilir. Klavye girişi mikrofonu atlar.",
+    ),
+    "Intent routing": t(
+      "Character trigrams compare the query to four trained centroids. Out-of-domain requests need fallback handling.",
+      "Karakter üçlüleriyle soru dört sınıf merkezine göre puanlanır. Konu dışı sorularda ek doğrulama gerekir.",
+    ),
+    "Local tools": t(
+      "Read-only tools select a saved retail result. Live queries would need a scoped API.",
+      "Salt okunur araçlar örnek perakende sonuçlarını seçer. Canlı sorgular için yetkilendirilmiş bir API gerekir.",
+    ),
+    Speech: t(
+      "Speech synthesis reads the response using installed voices. Text remains available if a voice is missing.",
+      "Tarayıcı metni kurulu seslerle okur. Uygun ses yoksa kullanıcı yazılı yanıtı inceleyebilir.",
+    ),
     Qdrant: t(
       "Stores passage vectors and metadata. Filtering by workspace narrows search. BM25 is a lexical alternative.",
       "Metin vektörlerini ve üst veriyi saklar. Çalışma alanı filtresi aramayı daraltır. Sözcük tabanlı alternatif BM25’tir.",
@@ -365,7 +496,10 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       t("Engineering notes", "Mühendislik notları") +
       "</h1><ol>" +
       posts
-        .map(([title], i) => "<li>" + link("#" + list[i][0], title) + "</li>")
+        .map(
+          ([title], i) =>
+            "<li>" + link(root + "blog/" + list[i][0] + "/", title) + "</li>",
+        )
         .join("") +
       "</ol>" +
       posts
@@ -392,6 +526,83 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
         )
         .join(""),
   );
+  posts.forEach(([title, ...body], i) =>
+    page(
+      root + "blog/" + list[i][0] + "/",
+      title,
+      body[0],
+      "<h1>" +
+        esc(title) +
+        "</h1><p class=flow>" +
+        list[i][5].replaceAll("|", " → ") +
+        "</p>" +
+        article(body, list[i][0]) +
+        link(path(list[i][0]), list[i][1]),
+    ),
+  );
+  page(
+    dashboard,
+    t("Engineering dashboard", "Mühendislik paneli"),
+    summary,
+    "<h1>" +
+      t("Engineering dashboard", "Mühendislik paneli") +
+      "</h1><h2>" +
+      t("Recorded experiments", "Kayıtlı deneyler") +
+      "</h2>" +
+      table(
+        [
+          t("Project", "Proje"),
+          t("Scope", "Kapsam"),
+          "p95 ms",
+          t("Evidence", "Kanıt"),
+        ],
+        list.map((a, i) => [
+          link(path(a[0]), a[1]),
+          metrics[i] || a[3].split(",")[0],
+          i === 0
+            ? fmt(atlas.report["Hybrid + trigrams"].p95)
+            : i === 1
+              ? fmt(sql.p95)
+              : "—",
+          builds[a[2]]
+            ? link(
+                builds[a[2]].url,
+                builds[a[2]].date.slice(0, 10) +
+                  " · " +
+                  builds[a[2]].sha.slice(0, 7),
+              )
+            : link(gh + a[2], "GitHub"),
+        ]),
+      ) +
+      "<p>" +
+      t(
+        "Atlas CPU retrieval and Mercek SQLite API timings cover different tasks. No live API or token billing data.",
+        "Atlas CPU araması ve Mercek SQLite API süreleri farklı işlemleri ölçer. Canlı API ve token faturası verisi yoktur.",
+      ) +
+      "</p><h2>MLflow · " +
+      t("local candidate", "yerel aday") +
+      " v" +
+      ev("candidate").version +
+      "</h2><p>PSI " +
+      fmt(ev("candidate").psi) +
+      " · " +
+      link("/evidence/candidate.json", t("Registry snapshot", "Kayıt özeti")) +
+      "</p><h2>LightGBM · " +
+      ml.version +
+      "</h2>" +
+      panels[3] +
+      "<p>WAPE " +
+      pct(last.LightGBM.wape) +
+      " · " +
+      t("Interval coverage", "Aralık kapsaması") +
+      " " +
+      pct(ml.interval.test_coverage * 100) +
+      "</p><h2>" +
+      t("Live check", "Canlı kontrol") +
+      '</h2><button id="probe">' +
+      t("Measure portfolio response", "Portföy yanıtını ölç") +
+      '</button><p id="timing"></p>',
+  );
   for (const [i, a] of list.entries()) {
     const [id, name, repo, tech, file, diagram] = a,
       build = builds[repo],
@@ -400,22 +611,38 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       .split("|")
       .map((component, j) => {
         const filePath =
-          component === "ASP.NET Core"
-            ? "api/Program.cs"
-            : component === "FastAPI"
-              ? i === 3
-                ? "api.py"
-                : "ai/main.py"
-              : component === "Angular"
-                ? "web/main.ts"
-                : file;
+          id === "yanki"
+            ? j === 1
+              ? "web/infer.js"
+              : "web/app.js"
+            : component === "ASP.NET Core"
+              ? "api/Program.cs"
+              : component === "FastAPI"
+                ? i === 3
+                  ? "api.py"
+                  : "ai/main.py"
+                : component === "Angular"
+                  ? "web/main.ts"
+                  : file;
         return (
           "<details " +
           (j === 0 ? "open" : "") +
           "><summary>" +
           String(j + 1).padStart(2, "0") +
           " · " +
-          component +
+          (tr
+            ? {
+                Microphone: "Mikrofon",
+                "Intent routing": "Niyet sınıflandırma",
+                "Local tools": "Yerel araçlar",
+                Speech: "Seslendirme",
+                Evidence: "Kaynak",
+                Validation: "Doğrulama",
+                Report: "Rapor",
+                Checkpoint: "Kayıt noktası",
+                "Time split": "Zamana göre ayırma",
+              }[component] || component
+            : component) +
           "</summary><p>" +
           (architecture[component] || text(a, 10)) +
           "</p>" +
@@ -424,6 +651,69 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
         );
       })
       .join("");
+    const decisions = [
+      [
+        t(
+          "Combining lexical scores and embeddings recovers more sources, but encoding costs CPU. Batch document encoding before adding query workers.",
+          "Sözcük ve vektör skorlarını birlikte kullanmak daha çok kaynağı buluyor. Kodlama CPU tükettiği için sorgu çalışanlarını artırmadan önce belgeleri toplu kodlamak mümkün.",
+        ),
+        t(
+          "Recorded · BM25 missed the package arrival question. Even reranking leaves its source outside the first three.",
+          "Ölçüldü · BM25 paket varış sorusunda belge bulamadı. Yeniden sıralama da doğru kaynağı ilk üçe taşıyamadı.",
+        ),
+      ],
+      [
+        t(
+          "Bound parameters preserve a small decision space. Free SQL could express more queries. For larger panels index year, week and store.",
+          "Bağlı parametreler sorgu alanını sınırlar. Serbest SQL daha esnek olurdu. Daha büyük tablolarda yıl, hafta ve mağaza dizinleri incelenebilir.",
+        ),
+        t(
+          "Live test · omit the time window in a fresh session. The template asks for a period before execution.",
+          "Canlı test · Yeni oturumda dönem belirtme. Şablon sorgudan önce kaç hafta istendiğini sorar.",
+        ),
+      ],
+      [
+        t(
+          "Checkpoints let a reviewer pause parallel branches. In-memory state is cheap but a durable store is needed for restart recovery.",
+          "Kayıt noktası paralel işlerden sonra inceleme için durmayı sağlar. Bellek içi durum düşük maliyetlidir. Süreç yeniden başladığında devam etmek için kalıcı depo gerekir.",
+        ),
+        t(
+          "Injected SQL faults · one timeout recovered in both cities. Two consecutive timeouts halted both runs. No restart recovery test.",
+          "Yapay SQL hatası · İlk zaman aşımından sonra iki şehirde de rapor kurtarıldı. İki ardışık zaman aşımında iki akış da durdu. Süreci yeniden başlatma sınanmadı.",
+        ),
+      ],
+      [
+        t(
+          "Lagged features let trees learn seasonal effects. XGBoost has a slightly lower final MAE. Batched scoring limits per-series overhead.",
+          "Gecikmeli özelliklerle ağaçlar sezon etkisini öğrenir. XGBoost son dönemde biraz daha düşük MAE elde etti. Toplu tahmin seri başına işlem yükünü sınırlar.",
+        ),
+        t(
+          "Recorded · nominal 90% intervals covered ",
+          "Ölçüldü · Hedefi %90 olan aralığın kapsaması ",
+        ) +
+          pct(ml.interval.test_coverage * 100) +
+          t(
+            ". New items without history remain untested.",
+            ". Geçmişi olmayan ürünler henüz sınanmadı.",
+          ),
+      ],
+    ];
+    const decision =
+      i < 4
+        ? "<section><h2>" +
+          t("Engineering decisions", "Mühendislik kararları") +
+          "</h2><p>" +
+          decisions[i][0] +
+          "</p><h3>" +
+          t("Failure cases", "Hata senaryoları") +
+          "</h3><p>" +
+          decisions[i][1] +
+          "</p></section>"
+        : "";
+    const liveSQL =
+      i === 1
+        ? `<script defer src="/sql-asm.js"></script><script defer src="/sql-live.js"></script><section><small>SQLite · 312 ${t("synthetic rows", "sentetik satır")}</small><h2>${t("Live retail query", "Canlı mağaza sorgusu")}</h2><p>${t("A bounded template compares changes between the first and last week and sums period sales. Ask for 2–52 weeks.", "Sınırlı sorgu şablonu ilk ve son haftadaki değişimi karşılaştırır, dönem satışlarını toplar. 2–52 hafta seçebilirsin.")}</p><form id="sqlLive"><input aria-label="SQL" value="${t("Stores with rising capacity and falling sales in the last 12 weeks", "Son 12 haftada kapasitesi artmasına rağmen satışları düşen mağazaları getir")}"><button class="primary">${t("Run", "Çalıştır")}</button><button type="button">${t("Outlet + last year", "Outlet + geçen yıl")}</button><output aria-live="polite"></output></form></section>`
+        : "";
     const dialog =
       i === 1
         ? '<section id="dialog"><small>' +
@@ -481,8 +771,8 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
         : "";
     const extra =
       i < 4
-        ? `<section id="lab" data-lab="${id}"><small>${t("Recorded experiments", "Kayıtlı deneyler")}</small><h2>${[t("Retrieval comparison", "Belge arama karşılaştırması"), t("SQL result checks", "SQL sonuç kontrolleri"), t("Execution timeline", "Çalışma akışı"), t("Demand forecast", "Talep tahmini")][i]}</h2>${panels[i]}<p>${scope[i]}</p><div id="controls"></div><div id="output" aria-live="polite"></div>${link("/evidence/" + (i === 3 ? "forecast" : id) + ".json", t("Raw results", "Ham sonuçlar") + " ↗")}</section>
-<section><h2>${t("Engineering evidence", "Mühendislik kanıtları")}</h2><p>${[3, 6, 4, 2][i]} ${t("local tests passed", "yerel test geçti")} · ${link(build.url, "GitHub Actions · " + build.result + " · " + build.date.slice(0, 10), "ci")} · ${link(gh + repo + "/commit/" + build.sha, build.sha.slice(0, 7))}</p><p>${t("Local CPU run with no paid model calls. Hardware, hosting and maintenance costs are excluded.", "Yerel CPU deneyinde ücretli model çağrısı yok. Donanım, barındırma ve bakım giderleri hariç.")}</p><h3>${t("Lessons & next steps", "Çıkarımlar ve sonraki adımlar")}</h3><p>${text(a, 12)}</p>${link(root + "blog/#" + id, posts[i][0] + " →")}</section>`
+        ? `<section id="lab" data-lab="${id}"><small>${t("Recorded experiments", "Kayıtlı deneyler")}</small><h2>${[t("Retrieval comparison", "Belge arama karşılaştırması"), t("SQL result checks", "SQL sonuç kontrolleri"), t("Execution timeline", "Çalışma akışı"), t("Demand forecast", "Talep tahmini")][i]}</h2>${panels[i]}<p>${scope[i]}</p><div id="controls"></div><div id="output" aria-live="polite"></div>${link("/evidence/" + (i === 3 ? "forecast" : id) + ".json", t("Raw results", "Ham sonuçlar") + " ↗")}${i === 2 ? link("/evidence/recovery.json", t(" · Recovery results", " · Kurtarma testi")) : i === 0 ? link("/evidence/playground.json", t(" · Top 5", " · İlk 5")) : ""}</section>
+<section><h2>${t("Engineering evidence", "Mühendislik kanıtları")}</h2><p>${[3, 6, 5, 2][i]} ${t("local tests passed", "yerel test geçti")} · ${link(build.url, "GitHub Actions · " + t(build.result, "başarılı") + " · " + build.date.slice(0, 10), "ci")} · ${link(gh + repo + "/commit/" + build.sha, build.sha.slice(0, 7))}</p><p>${t("Local CPU run with no paid model calls. Hardware, hosting and maintenance costs are excluded.", "Yerel CPU deneyinde ücretli model çağrısı yok. Donanım, barındırma ve bakım giderleri hariç.")}</p><h3>${t("Lessons & next steps", "Çıkarımlar ve sonraki adımlar")}</h3><p>${text(a, 12)}</p>${link(root + "blog/#" + id, posts[i][0] + " →")}</section>`
         : "";
     page(
       path(id),
@@ -490,7 +780,8 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       text(a, 6),
       `<div class="case"><small>${tech.split(",").join(" · ")}</small><h1>${name}</h1><p>${text(a, 6)}</p><div class="actions">${link(demo(a), t("Try demo", "Demoyu dene"), "primary")}${link("#architecture", t("Architecture", "Mimari"))}${link(gh + repo, "GitHub ↗")}${i < 2 ? link("https://raw.githubusercontent.com/navycoder70/" + repo + "/main/docs/demo.mp4", "Video ↗") : ""}</div></div>
 <section><h2>${t("Problem & approach", "Problem ve yaklaşım")}</h2>${i < 4 ? "<p>" + text(a, 8) + "</p>" : ""}<p>${text(a, 10)}</p></section>
-<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${dialog}${extra}${i >= 12 ? "<section>" + link(gh + repo + (id === "ikibilet" ? "/blob/main/README.md" : "/blob/main/ENGINEERING_REVIEW.md"), t("Engineering review", "Teknik inceleme") + " ↗") + '<img loading="lazy" alt="' + name + '" src="/' + id + '.png"></section>' : ""}`,
+<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${decision}${liveSQL}${dialog}${extra}${i >= 12 ? "<section>" + link(gh + repo + (id === "ikibilet" ? "/blob/main/README.md" : "/blob/main/ENGINEERING_REVIEW.md"), t("Engineering review", "Teknik inceleme") + " ↗") + '<img loading="lazy" alt="' + name + '" src="/' + id + '.png"></section>' : ""}`,
+      a,
     );
   }
 }

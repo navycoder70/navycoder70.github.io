@@ -15,3 +15,12 @@ hits = sum(0 < rank <= 3 for rank in ranks)
 ## Takeaway
 
 Inspect a single rank before celebrating aggregate recall. My next test would add ambiguous and unanswerable queries, then measure when the system should abstain.
+
+
+## Separating rank from answer quality
+
+I recorded the top five IDs, scores and elapsed time per query. BM25 may return nothing while a nearest neighbor always exists. Hybrid retrieval normalizes lexical scores within a query before adding the semantic score. Trigram Jaccard overlap reorders the first five. This can change Recall@3 even when Recall@5 stays fixed.
+
+```python
+fused = dense + .2 * lexical / max(1., lexical.max())
+```
