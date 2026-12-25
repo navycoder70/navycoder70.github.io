@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Yankı · Mehmet Özlü</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <a href="https://navycoder70.github.io/tr/#work">MÖ<span>.</span></a
+      ><b>Yankı</b>
+      <div>
+        <button id="lang">EN</button>
+        <button id="theme" aria-label="Theme">◐</button>
+      </div>
+    </header>
+    <main>
+      <div class="grid">
+        <section id="voice">
+          <small id="mode"></small>
+          <h1 data-en="How can I help?">Nasıl yardımcı olayım?</h1>
+          <canvas width="650" height="115"></canvas
+          ><button id="mic" aria-label="Microphone">
+            <svg
+              viewBox="0 0 32 32"
+              width="48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="11" y="3" width="10" height="17" rx="5" />
+              <path d="M6 15a10 10 0 0 0 20 0M16 25v5M10 30h12" />
+            </svg>
+          </button>
+          <p role="status"></p>
+          <div class="tools">
+            <button id="pause" data-en="Pause / resume">
+              Duraklat / sürdür</button
+            ><button id="stop" data-en="Stop">Durdur</button>
+          </div>
+          <form class="row">
+            <input
+              id="prompt"
+              required
+              maxlength="1500"
+              aria-label="Message"
+            /><button class="primary" data-en="Send">Gönder</button>
+          </form>
+          <div class="tools" id="examples"></div>
+          <small
+            data-en="Speech recognition may use your browser’s cloud provider. No audio is saved by this app."
+            >Ses tanıma tarayıcı sağlayıcısının bulutunu kullanabilir. Uygulama
+            ses dosyası saklamaz.</small
+          >
+        </section>
+        <aside>
+          <div class="row">
+            <h2 data-en="Transcript">Konuşma</h2>
+            <button id="new" data-en="New">Yeni</button>
+          </div>
+          <div id="log" aria-live="polite"></div>
+          <div class="tools">
+            <button id="save" data-en="Export">İndir</button
+            ><button id="clear" data-en="Delete history">Geçmişi sil</button
+            ><button id="summary" data-en="Recap">Özet</button>
+          </div>
+          <details open>
+            <summary data-en="Measured latency">Ölçülen gecikme</summary>
+            <pre id="stats">—</pre>
+          </details>
+          <details>
+            <summary data-en="Voice & memory">Ses ve hafıza</summary>
+            <label
+              ><span data-en="Read aloud">Sesli oku</span
+              ><input id="read" type="checkbox" /></label
+            ><label
+              ><span data-en="Voice">Ses</span
+              ><select id="speaker"></select></label
+            ><label
+              ><span data-en="Speed">Hız</span
+              ><input
+                id="rate"
+                type="range"
+                min=".5"
+                max="1.8"
+                step=".1"
+                value="1" /></label
+            ><label
+              ><span data-en="Keep history locally"
+                >Geçmişi yerelde hatırla</span
+              ><input id="remember" type="checkbox"
+            /></label>
+            <div id="server"></div>
+          </details>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="https://github.com/navycoder70/ai-voice-assistant">GitHub ↗</a>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

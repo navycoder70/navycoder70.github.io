@@ -98,7 +98,7 @@ for (const lang of ["en", "tr"]) {
   function card(a) {
     const i = list.indexOf(a),
       [id, name, repo] = a;
-    return `<article data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${tags(a).slice(0, 4).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
+    return `<article data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${tags(a).slice(0, 4).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
   }
   function group(id, title, arr) {
     return (
@@ -112,11 +112,12 @@ for (const lang of ["en", "tr"]) {
     );
   }
   const groups = [
-    list.slice(0, 3),
-    list.slice(3, 4),
+    [...list.slice(0, 3), list[12]],
+    [list[3], list[13]],
     list.slice(4, 8),
     list.slice(8, 9),
-    list.slice(9),
+    [...list.slice(9, 12), list[14]],
+    list.slice(15),
   ];
   const today = new Date(),
     years = Math.floor(
@@ -124,14 +125,49 @@ for (const lang of ["en", "tr"]) {
         12,
     );
   const summary = t(
-    "I build retail applications at LC Waikiki with .NET, Angular and SQL Server. My own projects explore retrieval, AI workflows and demand forecasting.",
-    "LC Waikiki’de .NET, Angular ve SQL Server ile perakende uygulamaları geliştiriyorum. Kendi projelerimde belge arama, yapay zekâ iş akışları ve talep tahmini üzerine çalışıyorum.",
+    "I build retail planning software at LC Waikiki with .NET, Angular and SQL Server. Across six years of engineering, I’ve worked on business applications and explored retrieval, AI agents and demand forecasting in independent projects.",
+    "Altı yılı aşkın yazılım deneyimim var. LC Waikiki’de .NET, Angular ve SQL Server ile perakende planlama uygulamaları geliştiriyorum. Kendi projelerimde belge arama, yapay zekâ ajanları ve talep tahmini üzerine çalışıyorum.",
   );
   const experience = t(
-    "I work with retail teams on requirements, migrate desktop workflows to Angular and DevExtreme, build C# REST APIs and tune SQL Server queries. I manage releases in Azure DevOps and help colleagues adopt GitHub Copilot and Cursor.",
-    "Perakende ekipleriyle ihtiyaçları belirliyor, masaüstü süreçlerini Angular ve DevExtreme ile web’e taşıyorum. C# REST API’leri geliştiriyor, SQL Server sorgularını iyileştiriyorum. Azure DevOps üzerinden sürümleri yönetiyor, ekibin GitHub Copilot ve Cursor kullanımına destek oluyorum.",
+    "I work with retail teams on store capacity planning, bulk data processing, Excel integration, approval workflows and automated reporting. I migrate desktop workflows to Angular and DevExtreme, build C# REST APIs and tune SQL Server queries. I manage releases in Azure DevOps and help colleagues adopt GitHub Copilot and Cursor.",
+    "Mağaza kapasitesi, toplu veri işlemleri, Excel entegrasyonu, onay akışları ve otomatik raporlama üzerine çalışıyorum. masaüstü süreçlerini Angular ve DevExtreme ile web’e taşıyorum. C# REST API’leri geliştiriyor, SQL Server sorgularını iyileştiriyorum. Azure DevOps üzerinden sürümleri yönetiyor, ekibin GitHub Copilot ve Cursor kullanımına destek oluyorum.",
   );
-  const home = `<div class="hero"><div><small>Software Engineer · Applied AI & Data Systems</small><h1>Mehmet Özlü<span>.</span></h1><p>${summary}</p><div class="actions">${link("#work", t("Explore projects", "Projeleri keşfet"), "primary")}${link("#demos", t("Live demos", "Canlı demolar"))}${link(gh, "GitHub ↗")}${link(cv, t("Résumé", "Özgeçmiş"))}</div></div><img src="/bosphorus.png" width="1254" height="1254" alt=""></div>
+  const categories = [
+    ["Languages", "Diller", "C#,Python,SQL,JavaScript,TypeScript,C++"],
+    ["Backend", "Sunucu", "ASP.NET Core,FastAPI,REST API,WebSocket"],
+    [
+      "Frontend",
+      "Arayüz",
+      "Angular,ECharts,Tailwind,SVG,CSS,Web Animations API",
+    ],
+    [
+      "AI Engineering",
+      "Yapay zekâ",
+      "RAG,Ollama,LangGraph,MCP,NLP,LightGBM,XGBoost,TreeSHAP,k-NN,scikit-learn",
+    ],
+    [
+      "Data",
+      "Veri",
+      "Pandas,Plotly,Streamlit,NumPy,SQLite,PostgreSQL,Redis,SQL Server,DuckDB,Qdrant",
+    ],
+    ["DevOps", "Altyapı", "Docker,PlatformIO,ESP32"],
+    ["Architecture", "Mimari", "Data Processing,Agent Workflows"],
+  ];
+  const buttons = categories
+    .map(
+      ([en, tu, words]) =>
+        "<div><small>" +
+        t(en, tu) +
+        '</small><div class="actions">' +
+        words
+          .split(",")
+          .filter((k) => list.some((a) => tags(a).includes(k)))
+          .map((k) => '<button data-filter="' + k + '">' + k + "</button>")
+          .join("") +
+        "</div></div>",
+    )
+    .join("");
+  const home = `<div class="hero"><div><small>Software Engineer · Applied AI & Data Systems</small><h1>Mehmet Özlü<span>.</span></h1><p>${summary}</p><div class="actions">${link("#work", t("Explore projects", "Projeleri keşfet"), "primary")}${link("#demos", t("Live demos", "Canlı demolar"))}${link(gh, "GitHub ↗")}<a href="${cv}" download>${t("Résumé", "Özgeçmiş")} ↓</a>${link(linkedin, "LinkedIn ↗")}</div></div><img src="/bosphorus.png" width="1254" height="1254" alt=""></div>
 <div class="stats">${[
     [years + "+", t("Years in software", "Yıl deneyim")],
     [groups[0].length, t("Featured projects", "Öne çıkan proje")],
@@ -141,12 +177,14 @@ for (const lang of ["en", "tr"]) {
     .map(([n, label]) => "<div><strong>" + n + "</strong>" + label + "</div>")
     .join("")}</div>
 <details id="demos"><summary>${t("All demos", "Tüm demolar")} ↗</summary><div class="actions">${list.map((a) => link(demo(a), a[1])).join("")}</div></details>
-<div id="work"><details id="stack"><summary>${t("Engineering stack · filter by technology", "Teknik yetkinlikler · teknolojiye göre filtrele")}</summary><div class="actions">${["All", ...new Set(list.flatMap(tags))].map((x) => '<button data-filter="' + x + '">' + (x === "All" ? t("All", "Hepsi") : x) + "</button>").join("")}</div><p>LC Waikiki · DevExtreme · Azure DevOps · Jira</p><div id="matches" aria-live="polite"></div></details>
-${group("featured", t("Featured engineering projects", "Öne çıkan projeler"), groups[0])}
+<div id="work"><label for="finder">${t("Search projects", "Proje ara")}<input id="finder" type="search" placeholder="Atlas, Angular, MCP…"></label><p id="count" role="status"></p><details id="stack"><summary>${t("Engineering stack · filter by technology", "Teknik yetkinlikler · teknolojiye göre filtrele")}</summary><div class="actions"><button data-filter="All">${t("All", "Hepsi")}</button></div>${buttons}<p>LC Waikiki · DevExtreme · Azure DevOps · Jira</p><div id="matches" aria-live="polite"></div></details>
+${group("featured", t("Featured AI engineering", "Öne çıkan yapay zekâ projeleri"), groups[0])}
 <section id="ask"><small>Ask My Portfolio</small><h2>${t("What would you like to know?", "Neyi merak ediyorsun?")}</h2><p>${t("Local search with cited excerpts from this portfolio.", "Bu portföyden kaynak gösteren yerel metin araması.")}</p><form><input maxlength="180" aria-label="${t("Question", "Soru")}" required placeholder="${t("Which projects use Python?", "Hangi projelerde Python kullandın?")}"><button class="primary">${t("Ask", "Sor")}</button></form><div class="actions">${["Python", "RAG", "SQL Server", "MCP", "AI Engineer"].map((q) => '<button data-q="' + q + '">' + q + "</button>").join("")}</div><div id="answers" aria-live="polite"></div></section>
-${group("ml", t("Machine learning", "Makine öğrenmesi"), groups[1])}
+${group("ml", t("Machine learning & data science", "Makine öğrenmesi ve veri bilimi"), groups[1])}
 ${group("labs", t("Interactive laboratory", "İnteraktif laboratuvar"), groups[2])}
-${group("education", t("Education & tools", "Eğitim ve araçlar"), groups[3])}
+<p>${t("Raf and Rota illustrate tool arguments. The Python MCP server runs locally.", "Raf ve Rota araç parametrelerini gösterir. Python MCP sunucusu yerelde çalışır.")} ${link(gh + "field-ai-lab#local-mcp", "MCP ↗")}</p>
+${group("creative", t("Creative engineering", "Yaratıcı mühendislik"), groups[5])}
+${group("education", t("Open tools & education", "Açık araçlar ve eğitim"), groups[3])}
 ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), groups[4])}</div>
 <section id="metrics"><small>Engineering metrics</small><h2>${t("Tests & builds", "Testler ve derlemeler")}</h2>${table(
     [
@@ -295,81 +333,40 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       "Varsayılan mod kaynak metni döndürür. Ollama ile üretim isteğe bağlıdır.",
     ),
   };
-  const posts = [
-    [
-      t(
-        "Why two shipping questions failed",
-        "İki kargo sorusu neden başarısız oldu?",
-      ),
-      t(
-        "In the initial 12-question Atlas check, both “Paket varış tarihi?” and “Sevkiyatlar kaç günde ulaşır?” returned no sources. The passage said “Standart kargo teslimat süresi 3 iş günüdür.” The questions express the same need without the key shipping terms.",
-        "Atlas’ın ilk 12 soruluk testinde “Paket varış tarihi?” ve “Sevkiyatlar kaç günde ulaşır?” için kaynak dönmedi. Belgede “Standart kargo teslimat süresi 3 iş günüdür.” yazıyordu. Sorular aynı ihtiyacı farklı kelimelerle anlatıyordu.",
-      ),
-      t(
-        "I ran a separate 100-query comparison. BM25 found neither passage. MiniLM ranked the relevant document fifth and second respectively. Hybrid reranking preserved those two ranks. At a cutoff of three, one of the failures remains.",
-        "Ayrı 100 soruluk karşılaştırmada BM25 iki soruda da belgeyi bulamadı. MiniLM doğru kaynağı sırasıyla beşinci ve ikinci sıraya aldı. Hibrit yeniden sıralama bu iki sırayı değiştirmedi. İlk üç ölçütünde bir hata hâlâ sürüyor.",
-      ),
-      t(
-        "Inspect a single rank before celebrating aggregate recall. My next test would add ambiguous and unanswerable queries, then measure when the system should abstain.",
-        "Toplam başarı oranıyla birlikte tek tek sıraları da inceliyorum. Sonraki deneyde belirsiz ve yanıtsız sorular ekleyip hangi durumlarda yanıt vermemek gerektiğini ölçeceğim.",
-      ),
-    ],
-    [
-      t(
-        "Testing Turkish text-to-SQL by its results",
-        "Türkçe SQL üretimini sonuçlarıyla sınamak",
-      ),
-      t(
-        "A query can run and still sum the wrong stores. I used three measures, six windows, two grouping rules and two store scopes to generate 72 questions.",
-        "Çalışan bir sorgu yanlış mağazaların toplamını verebilir. Üç ölçü, altı dönem, iki kırılım ve iki mağaza kapsamından 72 soru ürettim.",
-      ),
-      t(
-        "I grouped the same raw records in Python, outside the generated SQL. The check compares group names, first and last weeks, differences and sales totals. All 72 matched.",
-        "Aynı ham kayıtları üretilen SQL’den bağımsız biçimde Python’da grupladım. Grup adları, ilk ve son hafta, farklar ve satış toplamları 72 örnekte de eşleşti.",
-      ),
-      t(
-        "This catches aggregation regressions. Testing paraphrases and ambiguous requests needs an independent question set.",
-        "Bu deney toplama hatalarını yakalıyor. Farklı ifadeler ve belirsiz sorular için bağımsız bir soru seti gerekiyor.",
-      ),
-    ],
-    [
-      t("Approval without rerunning SQL", "SQL’i tekrarlamadan onay almak"),
-      t(
-        "A graph interrupt can restart the interrupted node. I moved the decision into its own node after the join so a second SQL read is unnecessary.",
-        "Grafik kesintisi duraklatılan düğümü baştan çalıştırabilir. İkinci SQL okumasını önlemek için kararı birleşim sonrasında ayrı bir düğüme aldım.",
-      ),
-      t(
-        "A reviewer callback returns a Boolean and the graph resumes. I tested both responses and counted SQL events. Rejection produces no report.",
-        "Onay işlevi mantıksal bir değer döndürüyor ve grafik devam ediyor. İki yanıtı da deneyip SQL olaylarını saydım. Ret halinde rapor üretilmedi.",
-      ),
-      t(
-        "The memory store makes tests reproducible. A real review queue would require durable state and an audit record of reviewer identity.",
-        "Bellek tabanlı kayıt deneyleri tekrarlanabilir kılıyor. Gerçek bir onay kuyruğu için kalıcı durum ve onaycı kimliğini içeren denetim kaydı gerekiyor.",
-      ),
-    ],
-    [
-      t("A 12-week retail backtest", "12 haftalık talep tahminini sınamak"),
-      t(
-        "I froze training at three dates and compared each forecast to demand observed over the next 12 weeks. The reference simply repeated last year’s week.",
-        "Üç tarihte eğitimi durdurup tahmini izleyen 12 haftanın talebiyle karşılaştırdım. Referans, geçen yılın aynı haftasını tekrarladı.",
-      ),
-      t(
-        "On the last window, seasonal MAE was 8.323 units. XGBoost reached 4.559 and LightGBM 4.572. I expose the latter’s additive contributions so a visitor can inspect a single prediction.",
-        "Son dönemde mevsimsel MAE 8,323 adet oldu. XGBoost 4,559 ve LightGBM 4,572 elde etti. Tek tahmini incelemek için LightGBM’in toplamsal katkılarını gösterdim.",
-      ),
-      t(
-        "The first two folds supplied a residual radius of 9.26 units. The final coverage of 88.92% fell short of 90%. A synthetic calendar makes this a modeling exercise, not a replenishment policy.",
-        "İlk iki dönemden 9,26 adetlik hata yarıçapı elde ettim. Son kapsama %88,92 ile %90 hedefinin altında kaldı. Takvim sentetik olduğu için gerçek sipariş kararları öncesi yeniden doğrulama gerekiyor.",
-      ),
-    ],
-  ];
+  const posts = list.slice(0, 4).map(([id]) => {
+    const [head, ...paras] = fs
+      .readFileSync("writing/" + id + "." + lang + ".md", "utf8")
+      .trim()
+      .replaceAll("\r", "")
+      .split(/\n\n+/);
+    return [head.slice(2), ...paras];
+  });
+  const article = (blocks, id) =>
+    blocks
+      .map((line) =>
+        line.startsWith("## ")
+          ? "<h3>" + esc(line.slice(3)) + "</h3>"
+          : line.startsWith("```")
+            ? "<pre><code>" +
+              esc(line.split("\n").slice(1, -1).join("\n")).replace(
+                /\b(SELECT|SUM|FROM|GROUP BY|for|in|assert|interrupt)\b/g,
+                "<b>$1</b>",
+              ) +
+              "</code></pre>"
+            : "<p>" + esc(line) + "</p>",
+      )
+      .join("");
   page(
     root + "blog/",
     t("Engineering notes", "Mühendislik notları"),
     summary,
     "<h1>" +
       t("Engineering notes", "Mühendislik notları") +
-      "</h1>" +
+      "</h1><ol>" +
+      posts
+        .map(([title], i) => "<li>" + link("#" + list[i][0], title) + "</li>")
+        .join("") +
+      "</ol>" +
       posts
         .map(
           ([title, ...paras], i) =>
@@ -377,10 +374,15 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
             list[i][0] +
             '"><small>' +
             list[i][1] +
+            " · " +
+            Math.ceil(paras.join(" ").split(/\s+/).length / 180) +
+            t(" min read", " dk okuma") +
             "</small><h2>" +
-            title +
-            "</h2>" +
-            paras.map((x) => "<p>" + x + "</p>").join("") +
+            esc(title) +
+            '</h2><p class="flow">' +
+            list[i][5].replaceAll("|", " → ") +
+            "</p>" +
+            article(paras, list[i][0]) +
             link(
               path(list[i][0]),
               t("See the evidence", "Ölçümleri incele") + " →",
@@ -487,7 +489,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       text(a, 6),
       `<div class="case"><small>${tech.split(",").join(" · ")}</small><h1>${name}</h1><p>${text(a, 6)}</p><div class="actions">${link(demo(a), t("Try demo", "Demoyu dene"), "primary")}${link("#architecture", t("Architecture", "Mimari"))}${link(gh + repo, "GitHub ↗")}${i < 2 ? link("https://raw.githubusercontent.com/navycoder70/" + repo + "/main/docs/demo.mp4", "Video ↗") : ""}</div></div>
 <section><h2>${t("Problem & approach", "Problem ve yaklaşım")}</h2>${i < 4 ? "<p>" + text(a, 8) + "</p>" : ""}<p>${text(a, 10)}</p></section>
-<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${dialog}${extra}`,
+<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${dialog}${extra}${i >= 12 ? "<section>" + link(gh + repo + "/blob/main/ENGINEERING_REVIEW.md", t("Engineering review", "Teknik inceleme") + " ↗") + '<img loading="lazy" alt="' + name + '" src="/' + id + '.png"></section>' : ""}`,
     );
   }
 }

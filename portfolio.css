@@ -434,3 +434,44 @@ th {
     width: 100%;
   }
 }
+#featured .cards,
+#creative .cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#finder {
+  max-width: 620px;
+}
+#stack .actions {
+  gap: 8px;
+}
+#stack button {
+  padding: 6px 12px;
+}
+code b {
+  color: var(--blue);
+}
+#ml article + article {
+  margin-top: 20px;
+}
+.case + section img {
+  border-radius: 16px;
+}
+#creative article img {
+  object-position: top;
+}
+#architecture details[open] {
+  border-left: 3px solid var(--orange);
+  padding-left: 1em;
+}
+@media (max-width: 720px) {
+  #featured .cards,
+  #creative .cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

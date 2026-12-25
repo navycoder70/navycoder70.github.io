@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>MotionLab · Mehmet Özlü</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <a href="https://navycoder70.github.io/tr/#work">MÖ<span>.</span></a
+      ><b>MotionLab</b>
+      <div>
+        <button id="lang">EN</button>
+        <button id="theme" aria-label="Theme">◐</button>
+      </div>
+    </header>
+    <main>
+      <div class="panel">
+        <aside>
+          <h2 data-en="Library">Kütüphane</h2>
+          <div class="tools">
+            <button id="fav">☆</button
+            ><button id="saved" data-en="Favorites">Favoriler</button>
+          </div>
+          <div id="library"></div>
+        </aside>
+        <div>
+          <section>
+            <div class="row">
+              <b id="name"></b
+              ><select id="character" aria-label="Subject"></select>
+            </div>
+            <div id="stage"></div>
+            <div class="tools">
+              <button id="play" class="primary">▶ / Ⅱ</button
+              ><button id="restart">↻</button><button id="reverse">⇆</button
+              ><button id="prev">−1f</button><button id="next">+1f</button
+              ><select id="speed" aria-label="Speed">
+                <option>0.25</option>
+                <option>0.5</option>
+                <option selected>1</option>
+                <option>1.5</option>
+                <option>2</option>
+              </select>
+            </div>
+            <input
+              aria-label="Timeline"
+              type="range"
+              id="time"
+              min="0"
+              max="1000"
+            /><small data-en="Space · play / pause    ← → · frame"
+              >Boşluk · oynat / duraklat　← → · kare</small
+            >
+          </section>
+          <section>
+            <div class="tools">
+              <button id="copy">CSS ⧉</button><button id="markup">HTML ⧉</button
+              ><button id="keyframes">@keyframes ↓</button
+              ><button id="export">HTML ↓</button
+              ><button id="share">URL ⧉</button>
+            </div>
+            <pre></pre>
+            <p role="status"></p>
+          </section>
+        </div>
+        <aside>
+          <h2 data-en="Inspector">Özellikler</h2>
+          <div id="fields"></div>
+          <select id="ease" aria-label="Easing">
+            <option>ease-in-out</option>
+            <option>linear</option>
+            <option>ease-in</option>
+            <option>ease-out</option>
+            <option>overshoot</option></select
+          ><svg id="curve" viewBox="-10 -50 220 300">
+            <path
+              id="path"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <circle r="9" fill="#7b92ff" />
+            <circle r="9" fill="#ec8650" />
+          </svg>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="https://github.com/navycoder70/css-motion-lab">GitHub ↗</a>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

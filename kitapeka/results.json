@@ -1,0 +1,414 @@
+{
+  "quality": {
+    "missing": {
+      "Name": 0,
+      "Author": 0,
+      "User Rating": 0,
+      "Reviews": 0,
+      "Price": 0,
+      "Year": 0,
+      "Genre": 0
+    },
+    "invalid": 0,
+    "duplicate": 3,
+    "outliers": 31
+  },
+  "count": 547,
+  "unique": 350,
+  "eda": {
+    "authors": [
+      [
+        "Jeff Kinney",
+        12,
+        11
+      ],
+      [
+        "Gary Chapman",
+        11,
+        11
+      ],
+      [
+        "Rick Riordan",
+        11,
+        6
+      ],
+      [
+        "Suzanne Collins",
+        11,
+        3
+      ],
+      [
+        "American Psychological Association",
+        10,
+        10
+      ],
+      [
+        "Dr. Seuss",
+        9,
+        8
+      ],
+      [
+        "Gallup",
+        9,
+        9
+      ],
+      [
+        "Rob Elliott",
+        8,
+        5
+      ],
+      [
+        "Bill O'Reilly",
+        7,
+        6
+      ],
+      [
+        "Dav Pilkey",
+        7,
+        3
+      ]
+    ],
+    "returning": [
+      [
+        "Publication Manual of the American Psychological Association, 6th Edition",
+        "American Psychological Association",
+        10
+      ],
+      [
+        "StrengthsFinder 2.0",
+        "Gallup",
+        9
+      ],
+      [
+        "Oh, the Places You'll Go!",
+        "Dr. Seuss",
+        8
+      ],
+      [
+        "The 7 Habits of Highly Effective People: Powerful Lessons in Personal Change",
+        "Stephen R. Covey",
+        7
+      ],
+      [
+        "The Very Hungry Caterpillar",
+        "Eric Carle",
+        7
+      ],
+      [
+        "Jesus Calling: Enjoying Peace in His Presence (with Scripture References)",
+        "Sarah Young",
+        6
+      ],
+      [
+        "The Four Agreements: A Practical Guide to Personal Freedom (A Toltec Wisdom Book)",
+        "Don Miguel Ruiz",
+        6
+      ],
+      [
+        "First 100 Words",
+        "Roger Priddy",
+        5
+      ],
+      [
+        "Giraffes Can't Dance",
+        "Giles Andreae",
+        5
+      ],
+      [
+        "How to Win Friends & Influence People",
+        "Dale Carnegie",
+        5
+      ]
+    ],
+    "annual": [
+      [
+        2009,
+        15.4
+      ],
+      [
+        2010,
+        13.48
+      ],
+      [
+        2011,
+        15.27
+      ],
+      [
+        2012,
+        15.3
+      ],
+      [
+        2013,
+        14.6
+      ],
+      [
+        2014,
+        14.65
+      ],
+      [
+        2015,
+        10.42
+      ],
+      [
+        2016,
+        13.18
+      ],
+      [
+        2017,
+        11.38
+      ],
+      [
+        2018,
+        10.52
+      ],
+      [
+        2019,
+        10.08
+      ]
+    ],
+    "genres": [
+      [
+        "Fiction",
+        238,
+        10.86
+      ],
+      [
+        "Non Fiction",
+        309,
+        14.84
+      ]
+    ],
+    "most_reviewed": [
+      [
+        "Where the Crawdads Sing",
+        87841
+      ],
+      [
+        "The Girl on the Train",
+        79446
+      ],
+      [
+        "Becoming",
+        61133
+      ],
+      [
+        "Gone Girl",
+        57271
+      ],
+      [
+        "The Fault in Our Stars",
+        50482
+      ]
+    ],
+    "correlation": {
+      "User Rating": {
+        "User Rating": 1.0,
+        "Reviews": -0.0064,
+        "Price": -0.1329,
+        "Year": 0.2443
+      },
+      "Reviews": {
+        "User Rating": -0.0064,
+        "Reviews": 1.0,
+        "Price": -0.1111,
+        "Year": 0.2673
+      },
+      "Price": {
+        "User Rating": -0.1329,
+        "Reviews": -0.1111,
+        "Price": 1.0,
+        "Year": -0.1551
+      },
+      "Year": {
+        "User Rating": 0.2443,
+        "Reviews": 0.2673,
+        "Price": -0.1551,
+        "Year": 1.0
+      }
+    }
+  },
+  "similar": [
+    "Shred: The Revolutionary Diet: 6 Weeks 4 Inches 2 Sizes",
+    "Instant Pot Pressure Cooker Cookbook: 500 Everyday Recipes for Beginners and Advanced Users. Try Easy and Healthy…",
+    "Looking for Alaska",
+    "The Wonky Donkey",
+    "The Fault in Our Stars"
+  ],
+  "price": {
+    "train": 440,
+    "test": 107,
+    "scores": {
+      "DummyRegressor": {
+        "mae": 7.3911,
+        "rmse": 11.9943,
+        "r2": -0.0001
+      },
+      "LinearRegression": {
+        "mae": 6.8416,
+        "rmse": 11.3879,
+        "r2": 0.0985
+      },
+      "RandomForestRegressor": {
+        "mae": 8.1728,
+        "rmse": 12.4819,
+        "r2": -0.083
+      },
+      "GradientBoostingRegressor": {
+        "mae": 8.1227,
+        "rmse": 12.8666,
+        "r2": -0.1508
+      }
+    },
+    "gradient_importance": {
+      "Genre": -0.14284,
+      "Year": -0.16201,
+      "Reviews": -0.21574,
+      "User Rating": -0.35604
+    },
+    "example": {
+      "name": "A Higher Loyalty: Truth, Lies, and Leadership",
+      "estimate": 9.633669650660666,
+      "change_vs_reference": {
+        "Genre": 0.0,
+        "Year": -3.4117,
+        "Reviews": -11.7427,
+        "User Rating": 0.0
+      }
+    },
+    "largest_errors": [
+      [
+        "The Book of Basketball: The NBA According to The Sports Guy",
+        53.0,
+        15.736594020453454
+      ],
+      [
+        "Hamilton: The Revolution",
+        54.0,
+        10.991314361634682
+      ],
+      [
+        "The Twilight Saga Collection",
+        82.0,
+        14.660128994888858
+      ]
+    ]
+  },
+  "rating": {
+    "train": 440,
+    "test": 107,
+    "scores": {
+      "DummyRegressor": {
+        "mae": 0.1588,
+        "rmse": 0.1977,
+        "r2": -0.0207
+      },
+      "LinearRegression": {
+        "mae": 0.143,
+        "rmse": 0.1868,
+        "r2": 0.0883
+      },
+      "RandomForestRegressor": {
+        "mae": 0.1857,
+        "rmse": 0.2575,
+        "r2": -0.7313
+      },
+      "GradientBoostingRegressor": {
+        "mae": 0.1689,
+        "rmse": 0.2404,
+        "r2": -0.509
+      }
+    },
+    "gradient_importance": {
+      "Genre": 0.00361,
+      "Year": 0.01318,
+      "Reviews": 0.00299,
+      "Price": 0.01292
+    },
+    "example": {
+      "name": "A Higher Loyalty: Truth, Lies, and Leadership",
+      "estimate": 4.558856149718558,
+      "change_vs_reference": {
+        "Genre": 0.0,
+        "Year": -0.0064,
+        "Reviews": -0.007,
+        "Price": -0.0652
+      }
+    },
+    "largest_errors": [
+      [
+        "Allegiant",
+        3.9,
+        4.604105044993564
+      ],
+      [
+        "The Fault in Our Stars",
+        4.7,
+        3.8630918691788847
+      ],
+      [
+        "The Fault in Our Stars",
+        4.7,
+        3.85898771905195
+      ]
+    ]
+  },
+  "temporal": {
+    "train": 447,
+    "test": 67,
+    "scores": {
+      "DummyRegressor": {
+        "mae": 4.8768,
+        "rmse": 5.8203,
+        "r2": -0.4377
+      },
+      "LinearRegression": {
+        "mae": 4.287,
+        "rmse": 5.2995,
+        "r2": -0.1919
+      },
+      "RandomForestRegressor": {
+        "mae": 5.3205,
+        "rmse": 6.7352,
+        "r2": -0.9252
+      },
+      "GradientBoostingRegressor": {
+        "mae": 6.259,
+        "rmse": 9.4596,
+        "r2": -2.7976
+      }
+    },
+    "gradient_importance": {
+      "Genre": 0.22159,
+      "Year": 0.0,
+      "Reviews": -0.62504,
+      "User Rating": -0.01155
+    },
+    "example": {
+      "name": "12 Rules for Life: An Antidote to Chaos",
+      "estimate": 6.871694928151595,
+      "change_vs_reference": {
+        "Genre": 0.0,
+        "Year": -1.314,
+        "Reviews": -1.789,
+        "User Rating": -0.2351
+      }
+    },
+    "largest_errors": [
+      [
+        "The Complete Ketogenic Diet for Beginners: Your Essential Guide to Living the Keto Lifestyle",
+        6.0,
+        24.045584486573187
+      ],
+      [
+        "The Complete Ketogenic Diet for Beginners: Your Essential Guide to Living the Keto Lifestyle",
+        6.0,
+        24.045584486573187
+      ],
+      [
+        "Whose Boat Is This Boat?: Comments That Don't Help in the Aftermath of a Hurricane",
+        12.0,
+        65.08452442528194
+      ]
+    ]
+  }
+}

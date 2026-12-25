@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Kitapeka · Mehmet Özlü</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <a href="https://navycoder70.github.io/tr/#work">MÖ<span>.</span></a
+      ><b>Kitapeka</b>
+      <div>
+        <button id="lang">EN</button>
+        <button id="theme" aria-label="Theme">◐</button>
+      </div>
+    </header>
+    <main>
+      <small>AMAZON · 2009 – 2019 · CC0</small>
+      <h1 data-en="A decade on the shelf">Çok satanların izinde</h1>
+      <p data-en="Annual top 50 · Reviews are not sales">
+        Yıllık ilk 50 · Yorum sayısı satış adedi değildir
+      </p>
+      <div class="tools">
+        <select id="year" aria-label="Year"></select
+        ><select id="genre" aria-label="Genre"></select
+        ><input id="search" aria-label="Search" /><button
+          id="csv"
+          class="primary"
+        >
+          CSV ↓
+        </button>
+      </div>
+      <div class="grid" id="cards"></div>
+      <div class="grid">
+        <section>
+          <h2 data-en="Mean price by year · USD">
+            Yıllık ortalama fiyat · USD
+          </h2>
+          <div id="bars"></div>
+        </section>
+        <section>
+          <h2 data-en="Author appearances">Yazarların listeye girişleri</h2>
+          <div id="authors"></div>
+        </section>
+      </div>
+      <section>
+        <h2 data-en="Most reviewed books">En çok yorum alan kitaplar</h2>
+        <div id="top"></div>
+      </section>
+      <section>
+        <h2 data-en="Model evaluation · full dataset">
+          Model değerlendirmesi · tüm veri
+        </h2>
+        <select id="model" aria-label="Model"></select>
+        <div id="scores"></div>
+        <p
+          data-en="Lower MAE is better. Evaluation holds out complete book identities."
+        >
+          Düşük MAE daha iyi. Test kitapları eğitimde yer almaz.
+        </p>
+        <a href="results.json">JSON ↗</a>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/navycoder70/amazon-books-analytics"
+        >GitHub ↗</a
+      >
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

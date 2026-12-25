@@ -32,21 +32,35 @@ if ($("#demos")) {
   expand();
   window.addEventListener("hashchange", expand);
   const cards = all("[data-project]");
-  for (const btn of all("[data-filter]"))
-    btn.onclick = () => {
-      for (const b of all("[data-filter]"))
-        b.setAttribute("aria-pressed", String(b === btn));
-      for (const el of cards)
-        el.hidden =
-          btn.dataset.filter !== "All" &&
-          !el.dataset.tags.split(",").includes(btn.dataset.filter);
-      for (const group of all(".group"))
-        group.hidden = !group.querySelector("article:not([hidden])");
-      $("#matches").innerHTML = cards
-        .filter((c) => !c.hidden)
-        .map((c) => c.querySelector("h3").innerHTML)
-        .join(" · ");
+  let filter = "All";
+  function filterCards() {
+    const q = $("#finder")
+      .value.trim()
+      .toLocaleLowerCase(tr ? "tr" : "en");
+    for (const b of all("[data-filter]"))
+      b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
+    for (const el of cards)
+      el.hidden =
+        (filter !== "All" && !el.dataset.tags.split(",").includes(filter)) ||
+        !(el.innerText + " " + el.dataset.tags + " " + el.dataset.project)
+          .toLocaleLowerCase(tr ? "tr" : "en")
+          .includes(q);
+    for (const group of all(".group"))
+      group.hidden = !group.querySelector("article:not([hidden])");
+    $("#matches").innerHTML = cards
+      .filter((c) => !c.hidden)
+      .map((c) => c.querySelector("h3").innerHTML)
+      .join(" · ");
+    $("#count").textContent =
+      cards.filter((c) => !c.hidden).length + t(" results", " sonuç");
+  }
+  for (const b of all("[data-filter]"))
+    b.onclick = () => {
+      filter = b.dataset.filter;
+      if (filter === "All") $("#finder").value = "";
+      filterCards();
     };
+  $("#finder").oninput = filterCards;
   const corpus = cards.map((c) => ({
     name: c.dataset.project,
     href: c.querySelector("h3 a").href,
@@ -107,11 +121,11 @@ if ($("#demos")) {
   }
   $("form").onsubmit = (e) => {
     e.preventDefault();
-    ask($("input").value);
+    ask($("#ask input").value);
   };
   for (const b of all("[data-q]"))
     b.onclick = () => {
-      $("input").value = b.textContent;
+      $("#ask input").value = b.textContent;
       ask(b.textContent);
     };
 }

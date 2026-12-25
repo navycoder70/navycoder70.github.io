@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Pulse · Mehmet Özlü</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <a href="https://navycoder70.github.io/tr/#work">MÖ<span>.</span></a
+      ><b>Pulse</b>
+      <div>
+        <button id="lang">EN</button>
+        <button id="theme" aria-label="Theme">◐</button>
+      </div>
+    </header>
+    <main>
+      <small>ESP32 / SSD1306 · 128 × 64</small>
+      <h1 data-en="Pocket visualizer">Cep görselleştiricisi</h1>
+      <div class="grid">
+        <section>
+          <div class="display"><canvas width="128" height="64"></canvas></div>
+          <div class="tools">
+            <button id="next" data-en="Next mode">Sonraki mod</button
+            ><button id="play">Ⅱ</button><button id="auto">Auto</button
+            ><button id="mic" data-en="Microphone">Mikrofon</button>
+          </div>
+          <p id="status" role="status"></p>
+        </section>
+        <aside>
+          <h2 data-en="Signal lab">Sinyal laboratuvarı</h2>
+          <select id="mode" aria-label="Mode"></select>
+          <div id="knobs"></div>
+          <p
+            data-en="Browser simulation · sample signal until microphone is enabled. No audio is stored."
+          >
+            Tarayıcı simülasyonu · mikrofon açılana kadar örnek sinyal. Ses
+            kaydı tutulmaz.
+          </p>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="https://github.com/navycoder70/arduino-pocket-rave">GitHub ↗</a>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
