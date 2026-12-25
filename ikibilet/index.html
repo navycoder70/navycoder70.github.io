@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>İki Bilet • Kültür günlüğü</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="./" class="brand"><i>Ⅱ</i> İki Bilet</a>
+      <div>
+        <span id="identity">Örnek günlük</span>
+        <button id="login">Giriş yap ↗</button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <svg viewBox="0 0 640 270" aria-hidden="true">
+          <defs>
+            <pattern
+              id="sky"
+              width="93"
+              height="63"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="19" cy="20" r="1" fill="#ffc89b" />
+              <circle cx="59" cy="40" r=".6" fill="white" />
+            </pattern>
+            <linearGradient id="sun" x2="0" y2="1">
+              <stop stop-color="#ffde99" />
+              <stop offset="1" stop-color="#fa7757" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#sky)" d="M0 0H640V270H0Z" />
+          <circle cx="416" cy="147" r="106" fill="url(#sun)" />
+          <path
+            fill="#bf6558"
+            d="M120 270L258 140 294 162 346 113 449 186 537 128 640 169V270"
+          />
+          <path
+            fill="#723e53"
+            d="M0 270L185 191 229 200 288 155 463 229 610 110 640 143V270"
+          />
+          <path
+            fill="#372b42"
+            d="M0 270L230 206 304 236 455 191 515 202 640 132V270"
+          />
+          <path fill="#151d29" d="M0 270Q284 184 416 237L640 165V270" />
+          <g id="trees" fill="#151d29"></g>
+          <path
+            stroke="#462737"
+            stroke-width="3"
+            fill="none"
+            d="M393 91q10 -2 14 5q4 -10 15 -10m11 -12q7 0 10 4q4 -6 11 -6"
+          />
+        </svg>
+        <div>
+          <small>İKİ BİLET &nbsp; / &nbsp; KÜLTÜR GÜNLÜĞÜ</small>
+          <h1>Birlikte, biriktirdik.</h1>
+          <p id="intro">
+            İzlediğimiz filmler, çevirdiğimiz sayfalar ve sinema akşamları.
+          </p>
+          <button id="add">＋ Aktivite ekle</button>
+        </div>
+      </section>
+      <nav id="types"></nav>
+      <section class="bar">
+        <h2>Günlük</h2>
+        <input
+          type="search"
+          id="q"
+          placeholder="Başlık, salon, not ara…"
+          aria-label="Ara"
+        /><select id="status" aria-label="Durum">
+          <option value="">Tüm durumlar</option>
+          <option>Planlandı</option>
+          <option>Devam ediyor</option>
+          <option>Tamamlandı</option></select
+        ><select id="sort" aria-label="Sıralama">
+          <option>En yeni</option>
+          <option>En eski</option>
+          <option>En yüksek puan</option>
+        </select>
+      </section>
+      <div id="cards"></div>
+      <footer id="notice"></footer>
+    </main>
+    <dialog id="auth">
+      <form id="credentials">
+        <h2>Ortak günlüğe giriş</h2>
+        <p id="hint"></p>
+        <div id="fields">
+          <label
+            >Kullanıcı adı<input
+              required
+              name="user"
+              autocomplete="username" /></label
+          ><label
+            >Şifre<input
+              required
+              type="password"
+              name="password"
+              autocomplete="current-password"
+          /></label>
+        </div>
+        <p role="alert"></p>
+        <div class="row">
+          <button type="button" data-close>Kapat</button
+          ><button id="submit">Giriş yap</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="editor">
+      <form id="entry">
+        <h2></h2>
+        <label>Başlık<input name="title" required maxlength="90" /></label>
+        <div class="row">
+          <label>Tür<select name="kind"></select></label
+          ><label>Durum<select name="state"></select></label>
+        </div>
+        <div class="row">
+          <label>Tarih<input type="date" name="date" required /></label
+          ><label>Katılanlar<select name="who"></select></label>
+        </div>
+        <label id="detail"
+          ><span></span><input name="info" maxlength="100"
+        /></label>
+        <label
+          >Puan<select name="score">
+            <option value="0">Henüz puan yok</option>
+            <option value="5">★★★★★</option>
+            <option value="4">★★★★</option>
+            <option value="3">★★★</option>
+            <option value="2">★★</option>
+            <option value="1">★</option>
+          </select></label
+        >
+        <label
+          >Notlar<textarea name="note" rows="3" maxlength="1200"></textarea>
+        </label>
+        <p role="alert"></p>
+        <div class="row">
+          <button type="button" data-close>Kapat</button
+          ><button type="button" id="remove">Sil</button
+          ><button id="save">Kaydet</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

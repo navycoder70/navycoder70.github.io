@@ -244,5 +244,19 @@
     "Önizleme ve CSS çıktısı aynı kareleri kullanır. Hareketi değiştirmek için eğri noktalarını sürükle.",
     "Tests check unique animations and ordered offsets. Editing is limited to the middle frame.",
     "Testler benzersiz hareketleri ve sıralı kareleri kontrol ediyor. Özel düzenleme orta kareyle sınırlı."
+  ],
+  [
+    "ikibilet",
+    "?ki Bilet",
+    "navycoder70.github.io",
+    "Node.js,JavaScript,CSS",
+    "ikibilet/server.cjs",
+    "Browser|Session|Validation|Journal",
+    "A shared reading and movie diary for two.",
+    "?ki ki?ilik film, dizi, sinema ve kitap g?nl???.",
+    "Filter sample entries by category and status. A separate local server handles private changes.",
+    "?rnekleri t?r ve duruma g?re filtrele. Ki?isel kay?tlar ayr? bir yerel sunucuda tutulur.",
+    "Two accounts share one journal. A version check prevents stale edits. The public preview has no private data.",
+    "?ki hesap tek g?nl?k kullan?r. S?r?m kontrol? eski bir d?zenlemenin yeni veriyi ezmesini ?nler. Tan?t?m sayfas?nda ?zel veri bulunmaz."
   ]
 ]
