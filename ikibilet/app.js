@@ -1,3 +1,4 @@
+if (location.hostname === "navycoder70.github.io") location.replace("/iki-bilet/");
 const $ = (s) => document.querySelector(s),
   f = $("#entry"),
   el = (n) => f.elements.namedItem(n);

@@ -247,16 +247,16 @@
   ],
   [
     "ikibilet",
-    "?ki Bilet",
-    "navycoder70.github.io",
-    "Node.js,JavaScript,CSS",
-    "ikibilet/server.cjs",
-    "Browser|Session|Validation|Journal",
+    "İki Bilet",
+    "iki-bilet",
+    "JavaScript,Web Crypto,CSS",
+    "app.js",
+    "Profiles|Web Crypto|Browser storage|Encrypted backup",
     "A shared reading and movie diary for two.",
-    "?ki ki?ilik film, dizi, sinema ve kitap g?nl???.",
-    "Filter sample entries by category and status. A separate local server handles private changes.",
-    "?rnekleri t?r ve duruma g?re filtrele. Ki?isel kay?tlar ayr? bir yerel sunucuda tutulur.",
-    "Two accounts share one journal. A version check prevents stale edits. The public preview has no private data.",
-    "?ki hesap tek g?nl?k kullan?r. S?r?m kontrol? eski bir d?zenlemenin yeni veriyi ezmesini ?nler. Tan?t?m sayfas?nda ?zel veri bulunmaz."
+    "İki kişilik film, dizi, sinema ve kitap günlüğü.",
+    "Explore sample entries or create two profiles in the browser.",
+    "Örnek kayıtları incele veya tarayıcıda iki profil oluştur.",
+    "Each profile opens the same local journal. Transfer encrypted backups manually between devices.",
+    "İki profil aynı tarayıcıdaki günlüğü açar. Başka bir cihaza geçmek için şifreli yedeği elle taşı."
   ]
 ]
