@@ -1,0 +1,2830 @@
+{
+  "report": {
+    "BM25": {
+      "hits": 58,
+      "mrr": 0.5617,
+      "p95": 0.564,
+      "api_usd": 0
+    },
+    "MiniLM": {
+      "hits": 87,
+      "mrr": 0.8248,
+      "p95": 11.949,
+      "api_usd": 0
+    },
+    "Hybrid": {
+      "hits": 90,
+      "mrr": 0.8634,
+      "p95": 12.498,
+      "api_usd": 0
+    },
+    "Hybrid + trigrams": {
+      "hits": 92,
+      "mrr": 0.8689,
+      "p95": 12.242,
+      "api_usd": 0
+    }
+  },
+  "traces": [
+    {
+      "mode": "BM25",
+      "query": "Paket varış tarihi?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Sevkiyatlar kaç günde ulaşır?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Standart kargo ne zaman gelir?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 1,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "BM25",
+      "query": "Siparişim adresime kaç günde ulaşır?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Kargo teslim süresi nedir?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 1,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "BM25",
+      "query": "İade kodu kaç gün çalışır?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Geri gönderme şifresi ne zaman biter?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "İade için aldığım kod geçerli mi?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Ürünü geri yollamak için kod süresi?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 0,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "BM25",
+      "query": "İade numarası kaç saat geçerli?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Envanter sayımı ne zaman?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 1,
+      "first": "Mağaza stok sayımı her pazartesi yapılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Stokları haftanın hangi günü sayıyoruz?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 0,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Raftaki ürünler ne zaman sayılır?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 0,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Mağazada sayım günü hangisi?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 0,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Haftalık stok kontrolü ne zaman?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 1,
+      "first": "Mağaza stok sayımı her pazartesi yapılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Parola yenileme bağlantısı?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Şifre sıfırlama süresi nedir?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Unuttuğum parolayı değiştirme linki kaç dakika açık?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Şifre yenileme linki ne zaman kapanır?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Hesap parolası sıfırlama süresi?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 0,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "BM25",
+      "query": "Depo kaçta açılır?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Depoya giriş saati nedir?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Sabah ambar kapısı ne zaman açılıyor?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Depo giriş kapısı kaçta açılır?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Mal kabul binasına sabah kaçta girerim?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Fatura vadesi nedir?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "BM25",
+      "query": "Ödeme için kaç günüm var?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "BM25",
+      "query": "Tedarikçi faturasını ne zaman öderiz?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Borç kapatma süresi?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 0,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "BM25",
+      "query": "Faturada son ödeme ne zaman?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "BM25",
+      "query": "Eğitim başvurusu ne zaman bitiyor?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kursa yazılmak için son gün?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 0,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Eğitim kaydı hangi gün kapanır?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Seminer kayıtları ne zaman bitiyor?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Eğitime katılmak için son tarih?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 0,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Ürün transferini kim onaylar?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Mağazalar arası sevk için kimin izni gerekli?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Transfer yetkilisi kim?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Ürünü başka şubeye taşımayı kim onaylar?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Transfer onayı kimden alınır?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kasiyer kaç saat çalışır?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 1,
+      "first": "Kasiyer vardiyası yedi saat sürer."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kasa personelinin mesai süresi?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 0,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Vardiya süresi kaç saat?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 3,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kasada çalışanların vardiyası ne kadar?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 1,
+      "first": "Kasiyer vardiyası yedi saat sürer."
+    },
+    {
+      "mode": "BM25",
+      "query": "Ödeme noktasında çalışma süresi ne?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 0,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kırılan ürünleri nereye koyarım?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Hasarlı parçalar hangi rafta?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Kırık ürünlerin yeri?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Karantina rafına ne konur?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Zarar gören malı nereye ayırayım?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Etiket ne zaman değiştirilir?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Fiyat etiketi güncelleme zamanı?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Zam etiketi ne zaman takılır?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Fiyat değişikliğini ne zaman gösteririm?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Satıştan önce etiket yenilenir mi?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 0,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Cumartesi ne kadar indirim var?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "BM25",
+      "query": "Hafta sonu kampanyası yüzde kaç?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "BM25",
+      "query": "Pazar günü fiyat avantajı nedir?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 0,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Hafta sonu indirimi nedir?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "BM25",
+      "query": "İndirim oranı kaç?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "BM25",
+      "query": "Soğuk zincir bozulursa kime iletirim?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Isınan sevkiyatı kime bildiririm?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Sıcaklık ihlalinin muhatabı kim?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Soğutma sorunu hangi ekibe gider?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Zincir ihlalinde kim haberdar edilir?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Bulduğum kartı nereye götüreyim?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Kayıp kartları kim topluyor?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Yerde bulunan personel kartını kime veririm?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Güvenliğe hangi kayıp eşya teslim edilir?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kayıp kart teslim yeri?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kapanış raporu kime gider?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Gün sonu raporu hangi kanaldan iletilir?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Akşam raporunu nereye yollayayım?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Gün sonu verisini kim alır?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kapanış dökümü nasıl paylaşılır?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 0,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Tatil başvurusu ne kadar önce yapılmalı?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Yıllık izin ne zaman istenir?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "İzne çıkmadan kaç gün önce talep açmalıyım?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "İzin için bildirim süresi?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 3,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "BM25",
+      "query": "Yıllık izin başvuru zamanı?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kasa açarken kaç imza gerekli?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kasa açılış prosedürü nedir?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Tek kişi kasayı açabilir mi?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Sabah kasayı kimler imzalar?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Kasa için imza sayısı nedir?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kabine kaç ürün sokulur?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 0,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Deneme sınırı nedir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Soyunma odasına kaç giysi alırım?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Kabin parça limiti nedir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Aynı anda kaç parça denenebilir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Hediye çeki ne zaman biter?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Kuponun kullanım ömrü ne?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Hediye kartının son tarihi?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Çek geçerlilik süresi?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 0,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "BM25",
+      "query": "Armağan kuponunu kaç ay kullanabilirim?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "BM25",
+      "query": "Şube kaçta kapanır?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 0,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Mağaza akşam kaça kadar açık?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 2,
+      "first": "Mağaza stok sayımı her pazartesi yapılır."
+    },
+    {
+      "mode": "BM25",
+      "query": "Son müşteri saat kaçta çıkar?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 0,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Mağaza kapanış saati nedir?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "BM25",
+      "query": "Dükkan ne zaman kapanıyor?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 0,
+      "first": null
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Paket varış tarihi?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 5,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Sevkiyatlar kaç günde ulaşır?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 2,
+      "first": "Kasiyer vardiyası yedi saat sürer."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Standart kargo ne zaman gelir?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 1,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Siparişim adresime kaç günde ulaşır?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 4,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kargo teslim süresi nedir?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 1,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "İade kodu kaç gün çalışır?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Geri gönderme şifresi ne zaman biter?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 9,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "İade için aldığım kod geçerli mi?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Ürünü geri yollamak için kod süresi?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 3,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "İade numarası kaç saat geçerli?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Envanter sayımı ne zaman?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 14,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Stokları haftanın hangi günü sayıyoruz?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 4,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Raftaki ürünler ne zaman sayılır?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 4,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Mağazada sayım günü hangisi?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 2,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Haftalık stok kontrolü ne zaman?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 1,
+      "first": "Mağaza stok sayımı her pazartesi yapılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Parola yenileme bağlantısı?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 2,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Şifre sıfırlama süresi nedir?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Unuttuğum parolayı değiştirme linki kaç dakika açık?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Şifre yenileme linki ne zaman kapanır?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 2,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Hesap parolası sıfırlama süresi?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Depo kaçta açılır?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Depoya giriş saati nedir?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Sabah ambar kapısı ne zaman açılıyor?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Depo giriş kapısı kaçta açılır?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Mal kabul binasına sabah kaçta girerim?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Fatura vadesi nedir?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 7,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Ödeme için kaç günüm var?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 2,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Tedarikçi faturasını ne zaman öderiz?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Borç kapatma süresi?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Faturada son ödeme ne zaman?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Eğitim başvurusu ne zaman bitiyor?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kursa yazılmak için son gün?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 2,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Eğitim kaydı hangi gün kapanır?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Seminer kayıtları ne zaman bitiyor?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 3,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Eğitime katılmak için son tarih?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Ürün transferini kim onaylar?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Mağazalar arası sevk için kimin izni gerekli?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Transfer yetkilisi kim?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Ürünü başka şubeye taşımayı kim onaylar?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Transfer onayı kimden alınır?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kasiyer kaç saat çalışır?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 1,
+      "first": "Kasiyer vardiyası yedi saat sürer."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kasa personelinin mesai süresi?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 4,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Vardiya süresi kaç saat?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 6,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kasada çalışanların vardiyası ne kadar?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 4,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Ödeme noktasında çalışma süresi ne?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 4,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kırılan ürünleri nereye koyarım?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Hasarlı parçalar hangi rafta?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kırık ürünlerin yeri?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Karantina rafına ne konur?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Zarar gören malı nereye ayırayım?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Etiket ne zaman değiştirilir?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Fiyat etiketi güncelleme zamanı?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Zam etiketi ne zaman takılır?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Fiyat değişikliğini ne zaman gösteririm?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Satıştan önce etiket yenilenir mi?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Cumartesi ne kadar indirim var?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Hafta sonu kampanyası yüzde kaç?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Pazar günü fiyat avantajı nedir?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Hafta sonu indirimi nedir?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "İndirim oranı kaç?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Soğuk zincir bozulursa kime iletirim?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Isınan sevkiyatı kime bildiririm?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 11,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Sıcaklık ihlalinin muhatabı kim?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Soğutma sorunu hangi ekibe gider?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Zincir ihlalinde kim haberdar edilir?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 5,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Bulduğum kartı nereye götüreyim?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kayıp kartları kim topluyor?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Yerde bulunan personel kartını kime veririm?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Güvenliğe hangi kayıp eşya teslim edilir?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 2,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kayıp kart teslim yeri?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kapanış raporu kime gider?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Gün sonu raporu hangi kanaldan iletilir?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Akşam raporunu nereye yollayayım?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Gün sonu verisini kim alır?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kapanış dökümü nasıl paylaşılır?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 2,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Tatil başvurusu ne kadar önce yapılmalı?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Yıllık izin ne zaman istenir?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "İzne çıkmadan kaç gün önce talep açmalıyım?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "İzin için bildirim süresi?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Yıllık izin başvuru zamanı?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kasa açarken kaç imza gerekli?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kasa açılış prosedürü nedir?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 2,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Tek kişi kasayı açabilir mi?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Sabah kasayı kimler imzalar?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kasa için imza sayısı nedir?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kabine kaç ürün sokulur?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Deneme sınırı nedir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Soyunma odasına kaç giysi alırım?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kabin parça limiti nedir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Aynı anda kaç parça denenebilir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Hediye çeki ne zaman biter?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Kuponun kullanım ömrü ne?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 2,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Hediye kartının son tarihi?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Çek geçerlilik süresi?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 3,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Armağan kuponunu kaç ay kullanabilirim?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Şube kaçta kapanır?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Mağaza akşam kaça kadar açık?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Son müşteri saat kaçta çıkar?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Mağaza kapanış saati nedir?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "MiniLM",
+      "query": "Dükkan ne zaman kapanıyor?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Paket varış tarihi?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 5,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Sevkiyatlar kaç günde ulaşır?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 2,
+      "first": "Kasiyer vardiyası yedi saat sürer."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Standart kargo ne zaman gelir?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 1,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Siparişim adresime kaç günde ulaşır?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 4,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kargo teslim süresi nedir?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 1,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "İade kodu kaç gün çalışır?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Geri gönderme şifresi ne zaman biter?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 9,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "İade için aldığım kod geçerli mi?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Ürünü geri yollamak için kod süresi?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 5,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "İade numarası kaç saat geçerli?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Envanter sayımı ne zaman?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 1,
+      "first": "Mağaza stok sayımı her pazartesi yapılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Stokları haftanın hangi günü sayıyoruz?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 4,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Raftaki ürünler ne zaman sayılır?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 5,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Mağazada sayım günü hangisi?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 2,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Haftalık stok kontrolü ne zaman?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 1,
+      "first": "Mağaza stok sayımı her pazartesi yapılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Parola yenileme bağlantısı?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Şifre sıfırlama süresi nedir?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Unuttuğum parolayı değiştirme linki kaç dakika açık?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Şifre yenileme linki ne zaman kapanır?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Hesap parolası sıfırlama süresi?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Depo kaçta açılır?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Depoya giriş saati nedir?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Sabah ambar kapısı ne zaman açılıyor?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Depo giriş kapısı kaçta açılır?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Mal kabul binasına sabah kaçta girerim?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Fatura vadesi nedir?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Ödeme için kaç günüm var?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Tedarikçi faturasını ne zaman öderiz?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Borç kapatma süresi?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Faturada son ödeme ne zaman?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Eğitim başvurusu ne zaman bitiyor?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kursa yazılmak için son gün?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 3,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Eğitim kaydı hangi gün kapanır?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Seminer kayıtları ne zaman bitiyor?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 3,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Eğitime katılmak için son tarih?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Ürün transferini kim onaylar?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Mağazalar arası sevk için kimin izni gerekli?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Transfer yetkilisi kim?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Ürünü başka şubeye taşımayı kim onaylar?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Transfer onayı kimden alınır?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kasiyer kaç saat çalışır?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 1,
+      "first": "Kasiyer vardiyası yedi saat sürer."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kasa personelinin mesai süresi?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 5,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Vardiya süresi kaç saat?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 3,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kasada çalışanların vardiyası ne kadar?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 1,
+      "first": "Kasiyer vardiyası yedi saat sürer."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Ödeme noktasında çalışma süresi ne?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 4,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kırılan ürünleri nereye koyarım?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Hasarlı parçalar hangi rafta?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kırık ürünlerin yeri?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Karantina rafına ne konur?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Zarar gören malı nereye ayırayım?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Etiket ne zaman değiştirilir?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Fiyat etiketi güncelleme zamanı?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Zam etiketi ne zaman takılır?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Fiyat değişikliğini ne zaman gösteririm?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Satıştan önce etiket yenilenir mi?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Cumartesi ne kadar indirim var?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Hafta sonu kampanyası yüzde kaç?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Pazar günü fiyat avantajı nedir?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 2,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Hafta sonu indirimi nedir?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "İndirim oranı kaç?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Soğuk zincir bozulursa kime iletirim?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Isınan sevkiyatı kime bildiririm?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 11,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Sıcaklık ihlalinin muhatabı kim?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Soğutma sorunu hangi ekibe gider?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Zincir ihlalinde kim haberdar edilir?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 2,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Bulduğum kartı nereye götüreyim?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kayıp kartları kim topluyor?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Yerde bulunan personel kartını kime veririm?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Güvenliğe hangi kayıp eşya teslim edilir?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kayıp kart teslim yeri?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kapanış raporu kime gider?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Gün sonu raporu hangi kanaldan iletilir?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Akşam raporunu nereye yollayayım?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Gün sonu verisini kim alır?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kapanış dökümü nasıl paylaşılır?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 3,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Tatil başvurusu ne kadar önce yapılmalı?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Yıllık izin ne zaman istenir?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "İzne çıkmadan kaç gün önce talep açmalıyım?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "İzin için bildirim süresi?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Yıllık izin başvuru zamanı?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kasa açarken kaç imza gerekli?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kasa açılış prosedürü nedir?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Tek kişi kasayı açabilir mi?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Sabah kasayı kimler imzalar?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kasa için imza sayısı nedir?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kabine kaç ürün sokulur?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Deneme sınırı nedir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Soyunma odasına kaç giysi alırım?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kabin parça limiti nedir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Aynı anda kaç parça denenebilir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Hediye çeki ne zaman biter?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Kuponun kullanım ömrü ne?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 2,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Hediye kartının son tarihi?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Çek geçerlilik süresi?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 4,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Armağan kuponunu kaç ay kullanabilirim?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Şube kaçta kapanır?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 2,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Mağaza akşam kaça kadar açık?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Son müşteri saat kaçta çıkar?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Mağaza kapanış saati nedir?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid",
+      "query": "Dükkan ne zaman kapanıyor?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Paket varış tarihi?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 5,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Sevkiyatlar kaç günde ulaşır?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 2,
+      "first": "Kasiyer vardiyası yedi saat sürer."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Standart kargo ne zaman gelir?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 1,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Siparişim adresime kaç günde ulaşır?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 3,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kargo teslim süresi nedir?",
+      "expected": "Standart kargo teslimat süresi 3 iş günüdür.",
+      "rank": 1,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "İade kodu kaç gün çalışır?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Geri gönderme şifresi ne zaman biter?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 9,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "İade için aldığım kod geçerli mi?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Ürünü geri yollamak için kod süresi?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 4,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "İade numarası kaç saat geçerli?",
+      "expected": "İade kodu 48 saat geçerlidir.",
+      "rank": 1,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Envanter sayımı ne zaman?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 1,
+      "first": "Mağaza stok sayımı her pazartesi yapılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Stokları haftanın hangi günü sayıyoruz?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 4,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Raftaki ürünler ne zaman sayılır?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 5,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Mağazada sayım günü hangisi?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 2,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Haftalık stok kontrolü ne zaman?",
+      "expected": "Mağaza stok sayımı her pazartesi yapılır.",
+      "rank": 1,
+      "first": "Mağaza stok sayımı her pazartesi yapılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Parola yenileme bağlantısı?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Şifre sıfırlama süresi nedir?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Unuttuğum parolayı değiştirme linki kaç dakika açık?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Şifre yenileme linki ne zaman kapanır?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Hesap parolası sıfırlama süresi?",
+      "expected": "Şifre yenileme bağlantısı 15 dakika geçerlidir.",
+      "rank": 1,
+      "first": "Şifre yenileme bağlantısı 15 dakika geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Depo kaçta açılır?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Depoya giriş saati nedir?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Sabah ambar kapısı ne zaman açılıyor?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Depo giriş kapısı kaçta açılır?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Mal kabul binasına sabah kaçta girerim?",
+      "expected": "Depo giriş kapısı 08.00 itibarıyla açılır.",
+      "rank": 1,
+      "first": "Depo giriş kapısı 08.00 itibarıyla açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Fatura vadesi nedir?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Ödeme için kaç günüm var?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Tedarikçi faturasını ne zaman öderiz?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Borç kapatma süresi?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Faturada son ödeme ne zaman?",
+      "expected": "Fatura ödeme vadesi 30 gündür.",
+      "rank": 1,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Eğitim başvurusu ne zaman bitiyor?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kursa yazılmak için son gün?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 3,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Eğitim kaydı hangi gün kapanır?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Seminer kayıtları ne zaman bitiyor?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 2,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Eğitime katılmak için son tarih?",
+      "expected": "Eğitim kaydı cuma günü kapanır.",
+      "rank": 1,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Ürün transferini kim onaylar?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Mağazalar arası sevk için kimin izni gerekli?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Transfer yetkilisi kim?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Ürünü başka şubeye taşımayı kim onaylar?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Transfer onayı kimden alınır?",
+      "expected": "Ürün transferi için bölge yöneticisi onayı gerekir.",
+      "rank": 1,
+      "first": "Ürün transferi için bölge yöneticisi onayı gerekir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kasiyer kaç saat çalışır?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 1,
+      "first": "Kasiyer vardiyası yedi saat sürer."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kasa personelinin mesai süresi?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 5,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Vardiya süresi kaç saat?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 3,
+      "first": "İade kodu 48 saat geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kasada çalışanların vardiyası ne kadar?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 1,
+      "first": "Kasiyer vardiyası yedi saat sürer."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Ödeme noktasında çalışma süresi ne?",
+      "expected": "Kasiyer vardiyası yedi saat sürer.",
+      "rank": 3,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kırılan ürünleri nereye koyarım?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Hasarlı parçalar hangi rafta?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kırık ürünlerin yeri?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Karantina rafına ne konur?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Zarar gören malı nereye ayırayım?",
+      "expected": "Kırık ürünler karantina rafına ayrılır.",
+      "rank": 1,
+      "first": "Kırık ürünler karantina rafına ayrılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Etiket ne zaman değiştirilir?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Fiyat etiketi güncelleme zamanı?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Zam etiketi ne zaman takılır?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Fiyat değişikliğini ne zaman gösteririm?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Satıştan önce etiket yenilenir mi?",
+      "expected": "Fiyat etiketi değişikliği satış öncesi yapılır.",
+      "rank": 1,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Cumartesi ne kadar indirim var?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Hafta sonu kampanyası yüzde kaç?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Pazar günü fiyat avantajı nedir?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 2,
+      "first": "Fiyat etiketi değişikliği satış öncesi yapılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Hafta sonu indirimi nedir?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "İndirim oranı kaç?",
+      "expected": "Hafta sonu indirim oranı yüzde ondur.",
+      "rank": 1,
+      "first": "Hafta sonu indirim oranı yüzde ondur."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Soğuk zincir bozulursa kime iletirim?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Isınan sevkiyatı kime bildiririm?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 11,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Sıcaklık ihlalinin muhatabı kim?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Soğutma sorunu hangi ekibe gider?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 1,
+      "first": "Soğuk zincir ihlali kalite ekibine bildirilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Zincir ihlalinde kim haberdar edilir?",
+      "expected": "Soğuk zincir ihlali kalite ekibine bildirilir.",
+      "rank": 2,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Bulduğum kartı nereye götüreyim?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kayıp kartları kim topluyor?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Yerde bulunan personel kartını kime veririm?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Güvenliğe hangi kayıp eşya teslim edilir?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kayıp kart teslim yeri?",
+      "expected": "Kayıp kart güvenlik masasına teslim edilir.",
+      "rank": 1,
+      "first": "Kayıp kart güvenlik masasına teslim edilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kapanış raporu kime gider?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Gün sonu raporu hangi kanaldan iletilir?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Akşam raporunu nereye yollayayım?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Gün sonu verisini kim alır?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 1,
+      "first": "Gün sonu raporu müdüre eposta ile gönderilir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kapanış dökümü nasıl paylaşılır?",
+      "expected": "Gün sonu raporu müdüre eposta ile gönderilir.",
+      "rank": 4,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Tatil başvurusu ne kadar önce yapılmalı?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Yıllık izin ne zaman istenir?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "İzne çıkmadan kaç gün önce talep açmalıyım?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "İzin için bildirim süresi?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Yıllık izin başvuru zamanı?",
+      "expected": "Yıllık izin talebi iki hafta önce açılır.",
+      "rank": 1,
+      "first": "Yıllık izin talebi iki hafta önce açılır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kasa açarken kaç imza gerekli?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kasa açılış prosedürü nedir?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Tek kişi kasayı açabilir mi?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Sabah kasayı kimler imzalar?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kasa için imza sayısı nedir?",
+      "expected": "Kasa açılışı çift imza gerektirir.",
+      "rank": 1,
+      "first": "Kasa açılışı çift imza gerektirir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kabine kaç ürün sokulur?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Deneme sınırı nedir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Soyunma odasına kaç giysi alırım?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kabin parça limiti nedir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Aynı anda kaç parça denenebilir?",
+      "expected": "Deneme kabinine en fazla beş parça alınır.",
+      "rank": 1,
+      "first": "Deneme kabinine en fazla beş parça alınır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Hediye çeki ne zaman biter?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Kuponun kullanım ömrü ne?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 2,
+      "first": "Fatura ödeme vadesi 30 gündür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Hediye kartının son tarihi?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Çek geçerlilik süresi?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 2,
+      "first": "Standart kargo teslimat süresi 3 iş günüdür."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Armağan kuponunu kaç ay kullanabilirim?",
+      "expected": "Hediye çeki bir yıl geçerlidir.",
+      "rank": 1,
+      "first": "Hediye çeki bir yıl geçerlidir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Şube kaçta kapanır?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 2,
+      "first": "Eğitim kaydı cuma günü kapanır."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Mağaza akşam kaça kadar açık?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Son müşteri saat kaçta çıkar?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Mağaza kapanış saati nedir?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    },
+    {
+      "mode": "Hybrid + trigrams",
+      "query": "Dükkan ne zaman kapanıyor?",
+      "expected": "Mağaza kapanış saati 22.00 olarak belirlenmiştir.",
+      "rank": 1,
+      "first": "Mağaza kapanış saati 22.00 olarak belirlenmiştir."
+    }
+  ]
+}

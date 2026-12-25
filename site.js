@@ -1,235 +1,349 @@
-const selected = [
-  [
-    "intelligent-sql-assistant",
-    "Mercek",
-    "Angular · .NET · SQL · ECharts",
-    "Ask a retail question in Turkish, inspect the SQL behind the chart and export the results to Excel. I used 780 synthetic observations to test the reporting workflow.",
-    "Türkçe perakende sorularını SQL sorgularına, grafiklere ve Excel raporlarına dönüştürdüm. Raporlama akışını 780 sentetik gözlemle sınadım.",
-    "mercek.png",
-    "https://raw.githubusercontent.com/navycoder70/intelligent-sql-assistant/main/docs/demo.mp4",
-    "Video",
-  ],
-  [
-    "enterprise-rag-assistant",
-    "Atlas",
-    "Angular · .NET · FastAPI · Qdrant",
-    "I built a document assistant that shows the passage behind each answer. On 12 synthetic questions, the expected source appeared in the first three results 10 times.",
-    "Atlas her yanıtın dayandığı bölümü gösteriyor. 12 sentetik sorunun 10’unda beklenen kaynak ilk üç sonuç arasına girdi.",
-    "atlas.png",
-    "https://raw.githubusercontent.com/navycoder70/enterprise-rag-assistant/main/docs/demo.mp4",
-    "Video",
-  ],
-  [
-    "multi-agent-business-intelligence",
-    "Pusula",
-    "Python · LangGraph · FastAPI · SQLite",
-    "Compare two quarters of sales, identify the category losing volume and approve a forecast report. I used LangGraph to validate the totals before release.",
-    "İki çeyreğin satışlarını karşılaştır, düşüşteki kategoriyi bul ve tahmin raporunu onayla. Toplamları rapor öncesinde LangGraph ile doğruladım.",
-    "pusula.png",
-    null,
-    null,
-  ],
-  [
-    "learning-ai",
-    "Learning AI",
-    "JavaScript · Python · MCP",
-    "A free Turkish learning platform with 40 lessons. Change a dataset, compare regression models, or run Python in the browser.",
-    "40 derslik ücretsiz Türkçe eğitim platformu. Veri setini değiştir, regresyon modellerini karşılaştır veya tarayıcıda Python çalıştır.",
-    "learning.png",
-    "https://navycoder70.github.io/learning-ai/",
-    "Live ↗",
-    "Site ↗",
-  ],
-];
-const base = "https://github.com/navycoder70/";
-const lang = document.getElementById("language");
-const labels = Array.from(document.querySelectorAll("[data-tr]"), (el) => [
-  el,
-  el.textContent,
-]);
-const local = new URLSearchParams(location.search).get("lang");
-let tr = local === "tr" || (!local && navigator.language.startsWith("tr"));
-function render() {
-  document.documentElement.lang = tr ? "tr" : "en";
-  for (const [element, en] of labels)
-    element.textContent = tr ? element.dataset.tr : en;
-  document.getElementById("try").href = "#work";
-  const trio = [
-    [
-      "orderflow",
-      "Orderflow",
-      "C# · ASP.NET Core · REST",
-      "Retry a retail order without deducting inventory twice. Inspect conflicts and see how I tested concurrent reservations.",
-      "Bir siparişi stoktan iki kez düşmeden tekrar gönder. Çakışmaları ve eşzamanlı rezervasyon testlerini incele.",
-    ],
-    [
-      "signal",
-      "Signal",
-      "Python · SQLite · ETL",
-      "Clean a CSV batch, quarantine bad records and flag unusual sales with a robust statistical rule.",
-      "CSV dosyasındaki hatalı kayıtları ayır. Olağan dışı satışları medyan tabanlı bir kuralla incele.",
-    ],
-    [
-      "arcade",
-      "Dev Arcade",
-      "JavaScript · SQL · ML",
-      "Play nine puzzles about load balancing, SQL filters and the cost of AI decisions.",
-      "Yük dengeleme, SQL filtreleri ve yapay zekâ kararları üzerine dokuz bulmacayı çöz.",
-    ],
-  ];
-  document.getElementById("trio").innerHTML = trio
-    .map(
-      ([slug, title, stack, en, tu], i) =>
-        '<div><img src="' +
-        slug +
-        '.png" alt=""><div class="body"><small>' +
-        stack +
-        "</small><h3>" +
-        title +
-        "</h3><p>" +
-        (tr ? tu : en) +
-        '</p><div class="links"><a class="cta" href="' +
-        slug +
-        "/?lang=" +
-        (tr ? "tr" : "en") +
-        '">' +
-        (i === 2 ? (tr ? "Oyna" : "Play") : tr ? "Demoyu dene" : "Try demo") +
-        ' →</a><a href="' +
-        base +
-        ["orderflow-dotnet", "signal-data-pipeline", "developer-arcade"][i] +
-        '">GitHub ↗</a></div></div></div>',
-    )
-    .join("");
-  const labs = [
-    [
-      "Rota",
-      "Fleet replay",
-      "Araç takibi",
-      "Replay deliveries on a route diagram and query vehicle status with MCP.",
-      "Seferi oynat, rotayı incele ve MCP ile araç durumunu sorgula.",
-    ],
-    [
-      "Raf",
-      "Inventory count",
-      "Malzeme sayımı",
-      "Reconcile physical counts with stock, inspect differences and export CSV.",
-      "Fiziksel sayımı stokla karşılaştır, eksikleri bul ve CSV indir.",
-    ],
-    [
-      "Token",
-      "API costs",
-      "API maliyetleri",
-      "Compare three models as request volume and cache usage change.",
-      "İstek sayısı ve önbellek oranına göre üç modelin maliyetini hesapla.",
-    ],
-    [
-      "Orbit",
-      "Machine learning game",
-      "Makine öğrenmesi oyunu",
-      "Train a star classifier and inspect how its nearest neighbors vote.",
-      "Yıldızları sınıflandıran bir modeli eğit, en yakın komşuların oylarını gör.",
-    ],
-  ];
-  document.getElementById("labs").innerHTML = labs
-    .map(
-      ([name, en, tu, desc, td]) =>
-        '<a href="lab/?app=' +
-        name.toLowerCase() +
-        "&lang=" +
-        (tr ? "tr" : "en") +
-        '"><img loading="lazy" src="' +
-        name.toLowerCase() +
-        '.png" alt=""><div><small>' +
-        name +
-        "</small><h3>" +
-        (tr ? tu : en) +
-        " ↗</h3><p>" +
-        (tr ? td : desc) +
-        "</p></div></a>",
-    )
-    .join("");
-  lang.textContent = tr ? "EN" : "TR";
-  lang.setAttribute("aria-label", tr ? "English" : "Türkçe");
-  document.getElementById("resume").href = tr
-    ? "Mehmet-Ozlu-TR.pdf"
-    : "Mehmet-Ozlu-EN.pdf";
-  document.getElementById("selected").innerHTML = selected
-    .map(
-      ([repo, name, stack, en, turkish, img, link, label, other]) =>
-        "<article><div><small>" +
-        stack +
-        "</small><h3>" +
-        name +
-        "</h3><p>" +
-        (tr ? turkish : en) +
-        '</p><div class="links">' +
-        (repo === "learning-ai"
-          ? ""
-          : '<a class="cta" href="demo.html?project=' +
-            name.toLowerCase() +
-            "&lang=" +
-            (tr ? "tr" : "en") +
-            '">' +
-            (tr ? "Demoyu dene" : "Try demo") +
-            " →</a>") +
-        '<a href="' +
-        base +
-        repo +
-        '">GitHub ↗</a>' +
-        (link
-          ? '<a href="' + link + '">' + (tr && other ? other : label) + "</a>"
-          : "") +
-        '</div></div><img loading="lazy" alt="' +
-        name +
-        '" src="' +
-        img +
-        '"></article>',
-    )
-    .join("");
-}
-lang.onclick = () => {
-  tr = !tr;
-  history.replaceState(null, "", "?lang=" + (tr ? "tr" : "en") + location.hash);
-  render();
-};
-render();
-async function publicProjects() {
-  const response = await fetch(
-    "https://api.github.com/users/navycoder70/repos?type=owner&sort=created&per_page=100",
+const $ = (s) => document.querySelector(s),
+  all = (s) => [...document.querySelectorAll(s)],
+  tr = document.documentElement.lang === "tr",
+  t = (a, b) => (tr ? b : a);
+if (location.pathname === "/" || location.pathname === "/index.html") {
+  const lang = new URLSearchParams(location.search).get("lang");
+  location.replace(
+    "/" +
+      (["tr", "en"].includes(lang)
+        ? lang
+        : navigator.language.startsWith("tr")
+          ? "tr"
+          : "en") +
+      "/" +
+      location.hash,
   );
-  if (!response.ok) return;
-  for (const repo of await response.json()) {
-    if (
-      repo.fork ||
-      repo.archived ||
-      repo.private ||
-      repo.name === "navycoder70.github.io" ||
-      repo.name === "navycoder70" ||
-      repo.name === "field-ai-lab" ||
-      ["orderflow-dotnet", "signal-data-pipeline", "developer-arcade"].includes(
-        repo.name,
-      ) ||
-      selected.some((row) => row[0] === repo.name)
-    )
-      continue;
-    if (
-      repo.created_at.slice(0, 10) < "2026-12-25" &&
-      !repo.topics?.includes("portfolio-project")
-    )
-      continue;
-    if (!repo.size) {
-      const commits = await fetch(
-        "https://api.github.com/repos/navycoder70/" +
-          encodeURIComponent(repo.name) +
-          "/commits?per_page=1",
+}
+try {
+  document.documentElement.dataset.theme = localStorage.theme || "light";
+} catch {}
+$("#theme").onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    localStorage.theme = root.dataset.theme;
+  } catch {}
+};
+if ($("#demos")) {
+  const expand = () => {
+    if (location.hash === "#demos") $("#demos").open = true;
+  };
+  expand();
+  window.addEventListener("hashchange", expand);
+  const cards = all("[data-project]");
+  for (const btn of all("[data-filter]"))
+    btn.onclick = () => {
+      for (const b of all("[data-filter]"))
+        b.setAttribute("aria-pressed", String(b === btn));
+      for (const el of cards)
+        el.hidden =
+          btn.dataset.filter !== "All" &&
+          !el.dataset.tags.split(",").includes(btn.dataset.filter);
+      for (const group of all(".group"))
+        group.hidden = !group.querySelector("article:not([hidden])");
+      $("#matches").innerHTML = cards
+        .filter((c) => !c.hidden)
+        .map((c) => c.querySelector("h3").innerHTML)
+        .join(" · ");
+    };
+  const corpus = cards.map((c) => ({
+    name: c.dataset.project,
+    href: c.querySelector("h3 a").href,
+    tags: c.dataset.tags.split(","),
+    body: c.querySelector("p").textContent,
+  }));
+  corpus.push({
+    name: "LC Waikiki",
+    tags: ["SQL Server", "Angular", "C#", "Azure DevOps", "DevExtreme", ".NET"],
+    body: $("#career").textContent,
+    href: "#experience",
+  });
+  const normalize = (x) =>
+    x
+      .toLowerCase()
+      .replace(/\u0307/g, "")
+      .replaceAll("ı", "i");
+  function ask(q) {
+    const input = normalize(q);
+    const matches = corpus
+      .map((doc) => {
+        const tags = doc.tags.filter((x) =>
+          (" " + input.replace(/[?.,!']/g, " ") + " ").includes(
+            " " + normalize(x) + " ",
+          ),
+        );
+        let score = tags.reduce((sum, x) => sum + x.length, 0);
+        if (input.includes(normalize(doc.name))) score += 20;
+        if (
+          /ai engineer|yapay zeka|yapay zekâ|karmaşik|complex project/.test(
+            input,
+          ) &&
+          ["Atlas", "Mercek", "Öngörü", "Pusula"].includes(doc.name)
+        )
+          score += 10;
+        if (/tahmin|forecast/.test(input) && doc.name === "Öngörü") score += 10;
+        if (/belge|retrieval/.test(input) && doc.name === "Atlas") score += 10;
+        if (input.includes("sql server") && !doc.tags.includes("SQL Server"))
+          score = 0;
+        return { doc, score };
+      })
+      .filter((m) => m.score > 0)
+      .sort((a, b) => b.score - a.score);
+    $("#answers").replaceChildren();
+    if (!matches.length)
+      $("#answers").textContent = t(
+        "No source found. Try a technology or project name.",
+        "Kaynak bulunamadı. Bir teknoloji veya proje adı dene.",
       );
-      if (!commits.ok) continue;
+    for (const { doc } of matches) {
+      const p = document.createElement("p"),
+        a = document.createElement("a");
+      a.href = doc.href;
+      a.textContent = doc.name + " ↗";
+      p.append(a, " · " + doc.body + " (" + doc.tags.join(", ") + ")");
+      $("#answers").append(p);
     }
-    const link = document.createElement("a");
-    link.href = base + encodeURIComponent(repo.name);
-    link.textContent =
-      repo.name + " ↗" + (repo.description ? " · " + repo.description : "");
-    document.getElementById("more").append(link);
+  }
+  $("form").onsubmit = (e) => {
+    e.preventDefault();
+    ask($("input").value);
+  };
+  for (const b of all("[data-q]"))
+    b.onclick = () => {
+      $("input").value = b.textContent;
+      ask(b.textContent);
+    };
+}
+const select = (id, label, values) =>
+  "<label>" +
+  label +
+  '<select id="' +
+  id +
+  '">' +
+  values
+    .map((v, i) => '<option value="' + i + '">' + v + "</option>")
+    .join("") +
+  "</select></label>";
+const pre = (obj) => {
+  const el = document.createElement("pre");
+  el.textContent = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
+  $("#output").append(el);
+};
+async function labs(id) {
+  const r = await fetch(
+    "/evidence/" + (id === "ongoru" ? "forecast" : id) + ".json",
+  );
+  if (!r.ok) throw Error("data");
+  const data = await r.json(),
+    out = $("#output"),
+    controls = $("#controls");
+  if (id === "atlas") {
+    const qs = data.traces.slice(0, 100).map((x) => x.query);
+    controls.innerHTML = select(
+      "query",
+      t("Inspect a question", "Bir soruyu incele"),
+      qs,
+    );
+    function draw() {
+      const traces = data.traces.filter(
+        (x) => x.query === qs[+$("#query").value],
+      );
+      out.innerHTML =
+        "<p>" +
+        t("Expected source", "Beklenen kaynak") +
+        " · " +
+        traces[0].expected +
+        "</p>" +
+        traces
+          .map(
+            (row) =>
+              "<p><b>" +
+              row.mode +
+              " · " +
+              (row.rank || "—") +
+              "</b> " +
+              (row.first || t("No match", "Eşleşme yok")) +
+              "</p>",
+          )
+          .join("");
+    }
+    controls.onchange = draw;
+    draw();
+  }
+  if (id === "mercek") {
+    controls.innerHTML = select(
+      "query",
+      t("Inspect SQL", "SQL sorgusunu incele"),
+      data.traces.map((x) => x.question),
+    );
+    function draw() {
+      out.replaceChildren();
+      const q = data.traces[+$("#query").value];
+      pre(q.sql);
+      pre({ parameters: q.params, rows: q.rows, ms: q.ms });
+    }
+    controls.onchange = draw;
+    draw();
+  }
+  if (id === "pusula") {
+    controls.innerHTML = select(
+      "city",
+      t("Replay", "Kaydı izle"),
+      Object.keys(data),
+    );
+    function draw() {
+      const events = data[Object.keys(data)[+$("#city").value]];
+      out.innerHTML = events
+        .map(
+          (e, i) =>
+            "<details><summary>" +
+            (i + 1) +
+            " · " +
+            e.step +
+            " · " +
+            e.elapsed_ms +
+            " ms</summary><pre></pre></details>",
+        )
+        .join("");
+      all("#output pre").forEach(
+        (el, i) => (el.textContent = JSON.stringify(events[i].result, null, 2)),
+      );
+      const pause = out.querySelectorAll("details")[5];
+      pause.open = true;
+    }
+    controls.onchange = draw;
+    draw();
+  }
+  if (id === "ongoru") {
+    const [{ predict }, model, buffer] = await Promise.all([
+      import("/predict.js"),
+      fetch("/evidence/trees.json").then((x) => x.json()),
+      fetch("/evidence/lags.bin").then((x) => x.arrayBuffer()),
+    ]);
+    if (data.version !== model.version) throw Error("model version");
+    const lags = new Uint8Array(buffer);
+    const skus = Array.from({ length: 500 }, (_, i) => i + 1);
+    controls.innerHTML =
+      '<div class="actions">' +
+      select(
+        "store",
+        t("Store", "Mağaza"),
+        Array.from({ length: 100 }, (_, i) => i + 1),
+      ) +
+      select("sku", t("Product", "Ürün"), skus) +
+      select("offer", t("Campaign", "Kampanya"), [
+        t("Scheduled", "Planlı"),
+        t("None", "Yok"),
+        "10%",
+        "15%",
+        "20%",
+        "25%",
+      ]) +
+      "<label>" +
+      t("Stock", "Stok") +
+      '<input id="stock" type="number" min="0" max="100000" required></label></div>';
+    function item() {
+      const index = +$("#store").value * 500 + Number($("#sku").value);
+      const offer = [null, 0, 10, 15, 20, 25][+$("#offer").value];
+      const saved =
+        data.examples[+$("#store").value + 1 + "-" + skus[+$("#sku").value]];
+      const start = performance.now(),
+        forecast = predict(model, lags, index, offer),
+        ms = performance.now() - start;
+      return {
+        forecast: forecast.map((v) => Number(v.toFixed(1))),
+        stock: 210 + (index % 210),
+        shap: offer === null ? saved?.shap : null,
+        ms,
+      };
+    }
+    function draw() {
+      const row = item(),
+        input = $("#stock");
+      if (!input.checkValidity()) {
+        out.textContent = t(
+          "Use a whole number from 0 to 100000.",
+          "0 ile 100000 arasında tam sayı gir.",
+        );
+        return;
+      }
+      let left = +input.value,
+        week = 0;
+      const bars = row.forecast
+        .map((v, i) => {
+          left -= v;
+          if (left < 0 && !week) week = i + 1;
+          return (
+            "<div><b>" +
+            v +
+            '</b><i style="height:' +
+            (v / Math.max(...row.forecast)) * 70 +
+            "%;background:" +
+            (left < 0 ? "var(--orange)" : "var(--blue)") +
+            '"></i>' +
+            (i + 1) +
+            "</div>"
+          );
+        })
+        .join("");
+      out.innerHTML =
+        "<h3>" +
+        t("First shortage", "İlk stok açığı") +
+        " · " +
+        (week
+          ? t("Week ", "Hafta ") + week
+          : t("None in 12 weeks", "12 haftada yok")) +
+        "</h3><p>LightGBM · " +
+        t(
+          "Weekly units, no replenishment. Orange indicates insufficient stock.",
+          "Haftalık adet, ikmal yok. Turuncu stok açığını gösterir.",
+        ) +
+        '</p><div class="chart">' +
+        bars +
+        "</div><p>" +
+        t("Weekly empirical band", "Haftalık deneysel aralık") +
+        " ±" +
+        data.interval.radius +
+        " · " +
+        t("Scheduled plan only", "Yalnızca planlı senaryo") +
+        "</p><p>" +
+        model.trees.length +
+        t(" trees · Browser inference ", " ağaç · Tarayıcı tahmini ") +
+        row.ms.toFixed(2) +
+        " ms</p><p>" +
+        (row.shap
+          ? t("Week 1 feature contributions", "1. hafta değişken katkıları") +
+            " · TreeSHAP"
+          : t(
+              "TreeSHAP available under Scheduled for SKUs 1, 12, 43, 164 and 500. Scenario changes are sensitivity checks.",
+              "TreeSHAP planlı senaryoda 1, 12, 43, 164 ve 500 numaralı ürünlerde mevcut. Kampanya değişimi bir duyarlılık deneyi.",
+            )) +
+        "</p>";
+      if (!row.shap) return;
+      pre(
+        Object.entries(row.shap)
+          .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+          .map(([k, v]) => k.padEnd(14) + (v > 0 ? "+" : "") + v)
+          .join("\n"),
+      );
+    }
+    function reset() {
+      $("#stock").value = item().stock;
+      draw();
+    }
+    $("#offer").onchange = draw;
+    $("#sku").onchange = reset;
+    $("#store").onchange = reset;
+    $("#stock").oninput = draw;
+    reset();
   }
 }
-publicProjects().catch(() => {});
+if ($("[data-lab]"))
+  labs($("[data-lab]").dataset.lab).catch(
+    () =>
+      ($("#output").textContent = t(
+        "Unable to load interactive data. See raw results below.",
+        "Veri yüklenemedi. Aşağıdaki ham sonuçları inceleyebilirsin.",
+      )),
+  );

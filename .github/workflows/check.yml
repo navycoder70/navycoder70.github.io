@@ -1,0 +1,29 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '45 7 * * 1'
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.cjs
+      - run: git diff --exit-code -- index.html en tr sitemap.xml
+      - run: npm install --no-save --no-package-lock playwright-core@1.56.1
+      - run: node verify.cjs
+        env:
+          BROWSER: chrome
+      - if: github.event_name != 'push'
+        run: node refresh.cjs && node build.cjs
+      - if: github.event_name != 'push'
+        run: node verify.cjs https://navycoder70.github.io
+        env:
+          BROWSER: chrome

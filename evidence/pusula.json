@@ -1,0 +1,232 @@
+{
+  "Ankara": [
+    {
+      "step": "sql",
+      "elapsed_ms": 21.073,
+      "result": {
+        "series": {
+          "Basic": [
+            310,
+            306,
+            315,
+            320,
+            318,
+            321
+          ],
+          "Denim": [
+            420,
+            410,
+            400,
+            380,
+            330,
+            280
+          ],
+          "Outdoor": [
+            195,
+            204,
+            221,
+            235,
+            248,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "step": "analysis",
+      "elapsed_ms": 23.452,
+      "result": {
+        "changes": {
+          "Basic": 28,
+          "Denim": -240,
+          "Outdoor": 133
+        }
+      }
+    },
+    {
+      "step": "chart",
+      "elapsed_ms": 24.703,
+      "result": {
+        "bars": [
+          925,
+          920,
+          936,
+          935,
+          896,
+          871
+        ]
+      }
+    },
+    {
+      "step": "forecast",
+      "elapsed_ms": 25.14,
+      "result": {
+        "forecasts": {
+          "Basic": 320,
+          "Denim": 330,
+          "Outdoor": 251
+        }
+      }
+    },
+    {
+      "step": "validate",
+      "elapsed_ms": 26.758,
+      "result": {
+        "valid": true
+      }
+    },
+    {
+      "step": "pause",
+      "elapsed_ms": 32.94,
+      "result": {
+        "city": "Ankara",
+        "changes": {
+          "Basic": 28,
+          "Denim": -240,
+          "Outdoor": 133
+        },
+        "forecast": {
+          "Basic": 320,
+          "Denim": 330,
+          "Outdoor": 251
+        }
+      }
+    },
+    {
+      "step": "approval",
+      "elapsed_ms": 36.116,
+      "result": {
+        "approve": true
+      }
+    },
+    {
+      "step": "report",
+      "elapsed_ms": 38.117,
+      "result": {
+        "report": {
+          "city": "Ankara",
+          "q2_units": 2702,
+          "declining": [
+            "Denim"
+          ],
+          "july_estimate": 901
+        }
+      }
+    }
+  ],
+  "İzmir": [
+    {
+      "step": "sql",
+      "elapsed_ms": 9.619,
+      "result": {
+        "series": {
+          "Basic": [
+            200,
+            210,
+            214,
+            225,
+            236,
+            240
+          ],
+          "Denim": [
+            300,
+            310,
+            316,
+            320,
+            335,
+            347
+          ],
+          "Outdoor": [
+            265,
+            263,
+            250,
+            240,
+            210,
+            185
+          ]
+        }
+      }
+    },
+    {
+      "step": "analysis",
+      "elapsed_ms": 12.339,
+      "result": {
+        "changes": {
+          "Basic": 77,
+          "Denim": 76,
+          "Outdoor": -143
+        }
+      }
+    },
+    {
+      "step": "chart",
+      "elapsed_ms": 13.642,
+      "result": {
+        "bars": [
+          765,
+          783,
+          780,
+          785,
+          781,
+          772
+        ]
+      }
+    },
+    {
+      "step": "forecast",
+      "elapsed_ms": 14.077,
+      "result": {
+        "forecasts": {
+          "Basic": 234,
+          "Denim": 334,
+          "Outdoor": 212
+        }
+      }
+    },
+    {
+      "step": "validate",
+      "elapsed_ms": 15.753,
+      "result": {
+        "valid": true
+      }
+    },
+    {
+      "step": "pause",
+      "elapsed_ms": 18.856,
+      "result": {
+        "city": "İzmir",
+        "changes": {
+          "Basic": 77,
+          "Denim": 76,
+          "Outdoor": -143
+        },
+        "forecast": {
+          "Basic": 234,
+          "Denim": 334,
+          "Outdoor": 212
+        }
+      }
+    },
+    {
+      "step": "approval",
+      "elapsed_ms": 21.254,
+      "result": {
+        "approve": true
+      }
+    },
+    {
+      "step": "report",
+      "elapsed_ms": 23.399,
+      "result": {
+        "report": {
+          "city": "İzmir",
+          "q2_units": 2338,
+          "declining": [
+            "Outdoor"
+          ],
+          "july_estimate": 780
+        }
+      }
+    }
+  ]
+}

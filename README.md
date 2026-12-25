@@ -1,5 +1,30 @@
-# Mehmet Özlü · Portfolio
+# Mehmet Özlü · Applied AI & Data Systems
 
-English and Turkish portfolio hosted at https://navycoder70.github.io/. The selected work section is curated in site.js. Other original, non-empty public repositories created from 25 December 2026 appear via GitHub's public API on page load. Mark older work with the portfolio-project topic to include it. Forks, archived projects, profile and website repositories are excluded. If the API is rate-limited, selected projects remain available.
+[English](https://navycoder70.github.io/en/) · [Türkçe](https://navycoder70.github.io/tr/) · [Engineering notes](https://navycoder70.github.io/en/blog/)
 
-The illustrated cover was generated for this site. Project images show the working interfaces. Font licensing is in inter-LICENSE.txt.
+Static HTML with progressive enhancement. The 12 entries in catalog.json are a curated allowlist. New repositories are never listed automatically. The root defaults to English without JavaScript. With scripts enabled it honors legacy ?lang=tr and ?lang=en links and fragment anchors.
+
+## Build and verify
+
+Use Node 20 or later and Edge, or set BROWSER=chrome for Chrome.
+
+```sh
+node build.cjs
+npm install --no-save --no-package-lock playwright-core@1.56.1
+node verify.cjs
+node verify.cjs https://navycoder70.github.io
+```
+
+Edit the catalog and build script, then regenerate and commit index.html, en/, tr/ and sitemap.xml. GitHub Pages serves the static tree. A scheduled workflow checks rendering, compares evidence with successful CI revisions and probes the live routes. It never commits on behalf of the owner. Original project screenshots and the generated Bosphorus cover are retained. Font licensing is in inter-LICENSE.txt.
+
+## Evidence
+
+- Atlas · ai/retrieval-results.json, retrieval benchmark only
+- Mercek · ai/sql-results.json, SQLite template checks
+- Pusula · timeline.json, deterministic local graph execution
+- Öngörü · metrics.json, trees.json, lags.bin and the JavaScript reader from predict.mjs. Inference is local to the browser.
+- lessons.json counts the complete Learning AI catalog including catalog.js extensions. Years include Sporzy and LC Waikiki and exclude the interval between roles.
+
+Run `node refresh.cjs` to verify the pinned evidence against successful GitHub Actions builds. Changed results require reviewing the numbers and accompanying prose before committing regenerated pages. Timings are from recorded runs and do not represent service guarantees. No private CV fields or API keys are needed.
+
+Portfolio search returns source-linked excerpts from public cards and work experience. It does not send questions to a remote model. Browser demonstrations are separate from the full Python and .NET applications.

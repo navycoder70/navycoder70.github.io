@@ -1,0 +1,116 @@
+const { chromium } = require("playwright-core"),
+  assert = require("node:assert/strict"),
+  http = require("http"),
+  fs = require("fs"),
+  path = require("path");
+(async () => {
+  const root = process.argv[2] || "http://127.0.0.1:8934",
+    b = await chromium.launch({
+      channel: process.env.BROWSER || "msedge",
+      headless: true,
+    });
+  let server;
+  try {
+    if (!process.argv[2])
+      server = http
+        .createServer((req, res) => {
+          let loc = new URL(req.url, root).pathname;
+          if (loc.endsWith("/")) loc += "index.html";
+          if (
+            !/^\/[a-zA-Z0-9.\-_/]+$/.test(loc) ||
+            loc.includes("..") ||
+            !fs.existsSync("." + loc) ||
+            !fs.statSync("." + loc).isFile()
+          )
+            return res.writeHead(404).end();
+          res.setHeader(
+            "Content-Type",
+            {
+              html: "text/html; charset=utf-8",
+              css: "text/css",
+              js: "text/javascript",
+              json: "application/json",
+              png: "image/png",
+              pdf: "application/pdf",
+              woff2: "font/woff2",
+            }[loc.split(".").at(-1)] || "application/octet-stream",
+          );
+          res.end(fs.readFileSync("." + loc));
+        })
+        .listen(8934, "127.0.0.1");
+    const p = await b.newPage(),
+      errors = [];
+    p.setDefaultTimeout(6000);
+    p.on("pageerror", (e) => errors.push(e.message));
+    p.on("response", (res) => {
+      if (res.status() >= 400) errors.push(res.url() + " " + res.status());
+    });
+    const go = async (loc) => {
+      const res = await p.goto(root + loc);
+      assert(res.ok(), loc + " " + res.status());
+      await p.evaluate(() => document.fonts.ready);
+      assert(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+        loc + " horizontal overflow",
+      );
+    };
+    for (const width of [360, 1280]) {
+      await p.setViewportSize({ width, height: 860 });
+      for (const lang of ["tr", "en"]) {
+        const base = "/" + lang + "/",
+          prefix = base + (lang === "tr" ? "projeler" : "projects") + "/";
+        await go(base);
+        assert.equal(await p.locator("article").count(), 12);
+        await p.click("#stack summary");
+        await p.click('[data-filter="Python"]');
+        assert.equal(await p.locator("article:visible").count(), 8);
+        await p.click('[data-filter="All"]');
+        await p.click('[data-q="MCP"]');
+        assert.equal(await p.locator("#answers a").count(), 3);
+        await p.fill("form input", "Unknownxyz");
+        await p.press("form input", "Enter");
+        assert.equal(await p.locator("#answers a").count(), 0);
+        await p.click("#theme");
+        await go(base + "blog/");
+        for (const [id] of require("./catalog.json")) {
+          await go(prefix + id + "/");
+          if (id === "atlas") {
+            await p.waitForSelector("#query");
+            await p.selectOption("#query", "1");
+            assert((await p.innerText("#output")).includes("MiniLM"));
+          }
+          if (id === "mercek") {
+            await p.selectOption("#query", "71");
+            assert((await p.innerText("#output")).includes("SELECT"));
+          }
+          if (id === "pusula") {
+            await p.selectOption("#city", "1");
+            assert.equal(await p.locator("#output details").count(), 8);
+          }
+          if (id === "ongoru") {
+            await p.selectOption("#store", "99");
+            await p.selectOption("#sku", "499");
+            assert((await p.innerText("#output")).includes("TreeSHAP"));
+            const old = await p.innerText(".chart");
+            await p.selectOption("#offer", "3");
+            assert.notEqual(old, await p.innerText(".chart"));
+            await p.fill("#stock", "0");
+            assert.equal(await p.locator(".chart i").count(), 12);
+          }
+        }
+        console.log(width, lang, "OK");
+      }
+    }
+    const nojs = await b.newPage({ javaScriptEnabled: false });
+    await nojs.goto(root + "/tr/");
+    assert.equal(await nojs.locator("article").count(), 12);
+    await p.goto(root + "/?lang=tr#work", { waitUntil: "commit" });
+    await p.waitForURL("**/tr/#work");
+    assert.deepEqual(errors, []);
+  } finally {
+    await b.close();
+    if (server) server.close();
+  }
+})();
