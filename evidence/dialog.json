@@ -1,0 +1,69 @@
+[
+  {
+    "message": "Son 12 haftada kapasitesi artmasına rağmen satışları düşen mağazaları getir.",
+    "rows": [
+      [
+        "Ankara",
+        11,
+        -22,
+        1404,
+        null
+      ],
+      [
+        "Bursa",
+        11,
+        -33,
+        846,
+        null
+      ]
+    ],
+    "outlet": false,
+    "history": false,
+    "sql": "WITH delta AS (\n        SELECT store,year,\n        SUM(CASE week WHEN 52 THEN capacity ELSE -capacity END) AS growth,\n        SUM(CASE week WHEN 52 THEN sales ELSE -sales END) AS change,\n        SUM(sales) AS endpoints\n        FROM series WHERE week IN (41,52) AND (?=0 OR format='Outlet')\n        GROUP BY store,year)\n        SELECT d.store,d.growth,d.change,\n        (SELECT SUM(sales) FROM series WHERE store=d.store AND year=2026 AND week>=41),\n        CASE WHEN ? THEN (SELECT SUM(sales) FROM series WHERE store=d.store AND year=2025 AND week>=41) END\n        FROM delta d WHERE d.year=2026 AND d.growth>0 AND d.change<0 ORDER BY d.store",
+    "period": [
+      41,
+      52
+    ],
+    "chart": "bar"
+  },
+  {
+    "message": "Sadece outlet mağazalarını göster.",
+    "rows": [
+      [
+        "Ankara",
+        11,
+        -22,
+        1404,
+        null
+      ]
+    ],
+    "outlet": true,
+    "history": false,
+    "sql": "WITH delta AS (\n        SELECT store,year,\n        SUM(CASE week WHEN 52 THEN capacity ELSE -capacity END) AS growth,\n        SUM(CASE week WHEN 52 THEN sales ELSE -sales END) AS change,\n        SUM(sales) AS endpoints\n        FROM series WHERE week IN (41,52) AND (?=0 OR format='Outlet')\n        GROUP BY store,year)\n        SELECT d.store,d.growth,d.change,\n        (SELECT SUM(sales) FROM series WHERE store=d.store AND year=2026 AND week>=41),\n        CASE WHEN ? THEN (SELECT SUM(sales) FROM series WHERE store=d.store AND year=2025 AND week>=41) END\n        FROM delta d WHERE d.year=2026 AND d.growth>0 AND d.change<0 ORDER BY d.store",
+    "period": [
+      41,
+      52
+    ],
+    "chart": "bar"
+  },
+  {
+    "message": "Bunları geçen yılın aynı dönemiyle karşılaştır.",
+    "rows": [
+      [
+        "Ankara",
+        11,
+        -22,
+        1404,
+        1284
+      ]
+    ],
+    "outlet": true,
+    "history": true,
+    "sql": "WITH delta AS (\n        SELECT store,year,\n        SUM(CASE week WHEN 52 THEN capacity ELSE -capacity END) AS growth,\n        SUM(CASE week WHEN 52 THEN sales ELSE -sales END) AS change,\n        SUM(sales) AS endpoints\n        FROM series WHERE week IN (41,52) AND (?=0 OR format='Outlet')\n        GROUP BY store,year)\n        SELECT d.store,d.growth,d.change,\n        (SELECT SUM(sales) FROM series WHERE store=d.store AND year=2026 AND week>=41),\n        CASE WHEN ? THEN (SELECT SUM(sales) FROM series WHERE store=d.store AND year=2025 AND week>=41) END\n        FROM delta d WHERE d.year=2026 AND d.growth>0 AND d.change<0 ORDER BY d.store",
+    "period": [
+      41,
+      52
+    ],
+    "chart": "bar"
+  }
+]

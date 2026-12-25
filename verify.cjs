@@ -63,6 +63,10 @@ const { chromium } = require("playwright-core"),
           prefix = base + (lang === "tr" ? "projeler" : "projects") + "/";
         await go(base);
         assert.equal(await p.locator("article").count(), 12);
+        assert.equal(await p.locator("#metrics tbody tr").count(), 4);
+        assert(
+          (await p.getAttribute("iframe", "src")).includes("Mehmet-Ozlu-AI-"),
+        );
         await p.click("#stack summary");
         await p.click('[data-filter="Python"]');
         assert.equal(await p.locator("article:visible").count(), 8);
@@ -82,6 +86,8 @@ const { chromium } = require("playwright-core"),
             assert((await p.innerText("#output")).includes("MiniLM"));
           }
           if (id === "mercek") {
+            await p.locator("#dialog summary").last().click();
+            assert((await p.innerText("#dialog")).includes("1284"));
             await p.selectOption("#query", "71");
             assert((await p.innerText("#output")).includes("SELECT"));
           }

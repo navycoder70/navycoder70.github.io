@@ -45,7 +45,7 @@ for (const lang of ["en", "tr"]) {
     root = "/" + lang + "/",
     prefix = t("projects", "projeler"),
     path = (id) => root + prefix + "/" + id + "/",
-    cv = "/Mehmet-Ozlu-" + lang.toUpperCase() + ".pdf";
+    cv = "/Mehmet-Ozlu-AI-" + lang.toUpperCase() + ".pdf";
   const text = (a, i) => a[i + Number(tr)],
     slug = (a) => a[0],
     demo = (a) => {
@@ -88,7 +88,7 @@ for (const lang of ["en", "tr"]) {
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${host + route}"><link rel="alternate" hreflang="tr" href="${host + tu}"><link rel="alternate" hreflang="en" href="${host + en}">
 <meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + img(project?.[0] || "bosphorus")}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css"><script defer src="/site.js"></script>
-<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root + "#work", t("Projects", "Projeler"))}${link(root + "#labs", "AI Lab")}${link(root + "blog/", t("Writing", "Yazılar"))}${link(root + "#experience", t("Experience", "Deneyim"))}${link(root + "#contact", t("Contact", "İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
+<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root + "#work", t("Projects", "Projeler"))}${link(root + "#labs", "AI Lab")}${link(root + "#metrics", t("Metrics", "Ölçümler"))}${link(root + "blog/", t("Writing", "Yazılar"))}${link(root + "#experience", t("Experience", "Deneyim"))}${link(root + "#contact", t("Contact", "İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
 <main>${body}</main><footer id="contact"><h2>${t("Get in touch", "İletişim")}</h2><p>${t("Open to remote software engineering and applied AI roles.", "Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.")}</p><div class="actions">${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}${link(cv, t("View résumé", "Özgeçmişi gör"))}</div></footer></body></html>`;
     write(route, html);
     urls.push(host + route);
@@ -148,6 +148,25 @@ ${group("ml", t("Machine learning", "Makine öğrenmesi"), groups[1])}
 ${group("labs", t("Interactive laboratory", "İnteraktif laboratuvar"), groups[2])}
 ${group("education", t("Education & tools", "Eğitim ve araçlar"), groups[3])}
 ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), groups[4])}</div>
+<section id="metrics"><small>Engineering metrics</small><h2>${t("Tests & builds", "Testler ve derlemeler")}</h2>${table(
+    [
+      t("Project", "Proje"),
+      t("Local tests", "Yerel test"),
+      t("Measurement", "Ölçüm"),
+      "GitHub Actions",
+    ],
+    list
+      .slice(0, 4)
+      .map((a, i) => [
+        link(path(a[0]) + "#lab", a[1]),
+        [3, 6, 4, 2][i],
+        metrics[i],
+        link(
+          builds[a[2]].url,
+          builds[a[2]].result + " · " + builds[a[2]].date.slice(0, 10),
+        ),
+      ]),
+  )}<p>${t("Snapshots of successful runs. Each project links to the underlying data and measurement method.", "Başarılı çalıştırmaların kayıtları. Her projede ölçüm yöntemine ve ham verilere ulaşabilirsin.")}</p></section>
 <section id="experience"><small>2019 — ${t("Present", "Bugün")}</small><h2>${t("Experience", "Deneyim")}</h2><h3>LC Waikiki</h3><b>Application Development Engineer · 02/2021 — ${t("Present", "Bugün")}</b><p id="career">${experience}</p><h3>Sporzy</h3><b>Mobile Developer · 09/2019 — 11/2020</b><p>${t("Built and shipped an Ionic 5 and Firebase app connecting athletes with coaches.", "Sporcuları antrenörlerle buluşturan uygulamayı Ionic 5 ve Firebase ile geliştirip yayımladım.")}</p><h3>${t("Galatasaray University", "Galatasaray Üniversitesi")}</h3><p>${t("BSc Computer Engineering", "Bilgisayar Mühendisliği Lisans")} · 2016 — 2021</p><details><summary>${t("Résumé preview", "Özgeçmiş önizlemesi")}</summary><iframe loading="lazy" src="${cv}" title="CV"></iframe></details></section>`;
   page(root, "Software Engineer · Applied AI & Data Systems", summary, home);
   const mlrows = ml.folds.flatMap((row) =>
@@ -402,6 +421,61 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
         );
       })
       .join("");
+    const dialog =
+      i === 1
+        ? '<section id="dialog"><small>' +
+          t("Recorded interaction · SQLite", "Kaydedilmiş diyalog · SQLite") +
+          "</small><h2>" +
+          t("Three connected questions", "Birbirini izleyen üç soru") +
+          "</h2><p>" +
+          t(
+            "Open each turn to see the retained filters. This two-year sample is separate from the single-year SQL tests.",
+            "Korunan filtreleri görmek için adımları aç. Bu iki yıllık örnek tek yıllık SQL testlerinden ayrıdır.",
+          ) +
+          "</p>" +
+          ev("dialog")
+            .map(
+              (turn, n) =>
+                "<details " +
+                (n === 0 ? "open" : "") +
+                "><summary>" +
+                (n + 1) +
+                " · " +
+                (tr
+                  ? turn.message
+                  : [
+                      "Which stores gained capacity but lost sales over twelve weeks?",
+                      "Only outlet stores.",
+                      "Compare with the same period last year.",
+                    ][n]) +
+                "</summary><p>" +
+                (turn.outlet
+                  ? "Outlet"
+                  : "Outlet + " + t("High street", "Cadde")) +
+                " · " +
+                t("Weeks 41–52", "41–52. haftalar") +
+                "</p>" +
+                table(
+                  [
+                    t("Store", "Mağaza"),
+                    t("Capacity Δ", "Kapasite Δ"),
+                    t("Sales Δ", "Satış Δ"),
+                    "2026",
+                    ...(turn.history ? ["2025"] : []),
+                  ],
+                  turn.rows.map((row) => row.slice(0, turn.history ? 5 : 4)),
+                ) +
+                "<p>" +
+                t(
+                  "First to last week change and 12-week totals.",
+                  "İlk ve son hafta farkı ile 12 haftalık toplamlar.",
+                ) +
+                "</p></details>",
+            )
+            .join("") +
+          link("/evidence/dialog.json", t("View SQL", "SQL’i gör")) +
+          "</section>"
+        : "";
     const extra =
       i < 4
         ? `<section id="lab" data-lab="${id}"><small>${t("Recorded experiments", "Kayıtlı deneyler")}</small><h2>${[t("Retrieval comparison", "Belge arama karşılaştırması"), t("SQL result checks", "SQL sonuç kontrolleri"), t("Execution timeline", "Çalışma akışı"), t("Demand forecast", "Talep tahmini")][i]}</h2>${panels[i]}<p>${scope[i]}</p><div id="controls"></div><div id="output" aria-live="polite"></div>${link("/evidence/" + (i === 3 ? "forecast" : id) + ".json", t("Raw results", "Ham sonuçlar") + " ↗")}</section>
@@ -413,7 +487,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       text(a, 6),
       `<div class="case"><small>${tech.split(",").join(" · ")}</small><h1>${name}</h1><p>${text(a, 6)}</p><div class="actions">${link(demo(a), t("Try demo", "Demoyu dene"), "primary")}${link("#architecture", t("Architecture", "Mimari"))}${link(gh + repo, "GitHub ↗")}${i < 2 ? link("https://raw.githubusercontent.com/navycoder70/" + repo + "/main/docs/demo.mp4", "Video ↗") : ""}</div></div>
 <section><h2>${t("Problem & approach", "Problem ve yaklaşım")}</h2>${i < 4 ? "<p>" + text(a, 8) + "</p>" : ""}<p>${text(a, 10)}</p></section>
-<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${extra}`,
+<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${dialog}${extra}`,
     );
   }
 }
