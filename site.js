@@ -192,20 +192,20 @@ const pre = (obj) => {
 };
 async function labs(id) {
   const r = await fetch(
-    "/evidence/" + (id === "ongoru" ? "forecast" : id) + ".json",
+    "/evidence/" + (id === "ongoru" ? "forecast" : id === "atlas" ? "playground" : id) + ".json",
   );
   if (!r.ok) throw Error("data");
   const data = await r.json(),
     out = $("#output"),
     controls = $("#controls");
   if (id === "atlas") {
-    const qs = data.traces.slice(0, 100).map((x) => x.query);
+    const qs = data.traces.map((x) => x.q);
     controls.innerHTML = select(
       "query",
       t("Inspect a question", "Bir soruyu incele"),
       qs,
     );
-    const runs = await (await fetch("/evidence/playground.json")).json();
+    const runs = data;
     function draw() {
       const row = runs.traces[Number($("#query").value)];
       out.innerHTML =
