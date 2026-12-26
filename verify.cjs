@@ -61,7 +61,32 @@ const { chromium } = require("playwright-core"),
       for (const lang of ["tr", "en"]) {
         const base = "/" + lang + "/",
           prefix = base + (lang === "tr" ? "projeler" : "projects") + "/";
+        await go(base + "solutions/excelpilot/");
+        assert.equal(await p.locator(".pilot-step img").count(), 3);
+        await p.locator(".pilot-step img").evaluateAll((images) =>
+          Promise.all(
+            images.map((img) => {
+              img.loading = "eager";
+              return img.decode();
+            }),
+          ),
+        );
+        await p.click(".example-sheet summary");
+        assert(await p.isVisible(".example-sheet details p"));
+        await p.click("#questions summary >> nth=0");
+        assert(await p.isVisible("#questions details[open] p"));
+        assert.equal(
+          await p.locator('.pilot-guide a[href*="github.com/"]').count(),
+          0,
+        );
+        await p.click('.pilot-guide a[href*="?product=excel"]');
+        await p.waitForSelector("#product");
+        assert.equal(await p.inputValue("#product"), "ExcelPilot");
         await go(base + "solutions/");
+        assert.equal(
+          await p.getAttribute("#pilot-excel a", "href"),
+          base + "solutions/excelpilot/",
+        );
         assert.equal(await p.locator(".product").count(), 12);
         assert.equal(
           await p.locator('.solutions a[href*="github.com/"]').count(),

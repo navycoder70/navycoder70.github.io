@@ -58,16 +58,20 @@ module.exports = ({ t, root, link, linkedin, page }) => {
     '</div><p id="caption" role="status">' +
     steps[0][2] +
     "</p>";
+  const guide = link(
+    root + "solutions/excelpilot/",
+    t("How ExcelPilot works →", "ExcelPilot nasıl çalışır? →"),
+  );
   const cards = items
     .map(
       ([id, name, group, en, tr, example, ornek], i) => `
 <div class="product" data-group="${group}" id="pilot-${id}">
 <small>${groups[group]}</small>
 <h3>${name}</h3><p>${t(en, tr)}</p>
-<div class="bottom"><b>${label}</b><button data-detail="${id}">${t("See example", "Örneği gör")} ↗</button></div>
+${id === "excel" ? guide : ""}<div class="bottom"><b>${label}</b><button data-detail="${id}">${t("See example", "Örneği gör")} ↗</button></div>
 <template><h2>${name}</h2><p>${t(example, ornek)}</p>
 <p class="fine">${t("Synthetic data · Turkish pilot screen · Open image to zoom", "Sentetik veri · Büyütmek için görsele dokunun")}</p>
-${id === "excel" ? tour : ""}<a href="/showcase/${id === "excel" ? "excel-map" : id}.png" target="_blank" rel="noopener"><img alt="${name} · ${t("Sample output", "Örnek çıktı")}" src="/showcase/${id === "excel" ? "excel-map" : id}.png"></a>
+${id === "excel" ? guide + tour : ""}<a href="/showcase/${id === "excel" ? "excel-map" : id}.png" target="_blank" rel="noopener"><img alt="${name} · ${t("Sample output", "Örnek çıktı")}" src="/showcase/${id === "excel" ? "excel-map" : id}.png"></a>
 <button class="primary" data-request="${name}">${demo}</button></template>
 </div>`,
     )
@@ -118,7 +122,7 @@ ${id === "excel" ? tour : ""}<a href="/showcase/${id === "excel" ? "excel-map" :
 <section class="launch">
 <div><small>Mehmet Özlü　/　${title}</small><h1>${t("Turn business data into decisions.", "Şirketinizin verilerini iş sonuçlarına dönüştürün.")}</h1>
 <p>${intro}</p><div class="actions">${link("#products", t("Explore 12 pilots", "12 pilotu incele"), "primary")}${link("#request", demo, "light")}</div></div>
-<div class="sample"><div><b>01　/　ExcelPilot</b><small>${t("Sample", "Örnek")}</small></div><button data-detail="excel"><img src="/showcase/excel.png" alt="${t("Open ExcelPilot sample", "ExcelPilot örneğini aç")}"></button><p>${t("Check duplicates before importing stock.", "Stok aktarımından önce tekrarları bulun.")} ↗</p></div>
+<div class="sample"><div><b>01　/　ExcelPilot</b><small>${t("Sample", "Örnek")}</small></div><button data-detail="excel"><img src="/showcase/excel.png" alt="${t("Open ExcelPilot sample", "ExcelPilot örneğini aç")}"></button><p>${guide}</p></div>
 </section>
 <section id="products"><small>CoreSuite　 /　 01–12</small><h2>${t("Where does work slow down?", "Hangi işi kolaylaştıralım?")}</h2>
 <p>${t("The examples are screenshots of private pilots using synthetic data.", "Örnekler, özel pilot uygulamalardan sentetik verilerle alınmış ekran görüntüleridir.")}</p>

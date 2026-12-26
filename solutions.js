@@ -39,6 +39,8 @@
       modal.showModal();
       modal.scrollTop = 0;
     };
+  if (new URLSearchParams(location.search).get("product") === "excel")
+    el("#product").value = "ExcelPilot";
   el("#brief").oninput = () => (el("#draft").hidden = true);
   el("#brief").onsubmit = (ev) => {
     ev.preventDefault();
