@@ -51,11 +51,13 @@ for (const lang of ["en", "tr"]) {
     t("1 timeout · 2/2 recovered", "Tek zaman aşımı · 2/2 kurtarıldı"),
     pct(gain) + t(" lower MAE", " MAE azalması"),
   ];
+  const duo = "/arcade/duo/?lang=" + lang;
   const text = (a, i) => a[i + Number(tr)],
     slug = (a) => a[0],
     demo = (a) => {
       const id = slug(a),
         i = list.indexOf(a);
+      if (id === "arcade") return duo;
       if (id === "kovan-agents") return "/kovan-agents/?id=1&lang=" + lang;
       if (id === "git-master") return "/git-master/";
       if (id === "super-lig-predictor") return "/super-lig-predictor/";
@@ -106,7 +108,7 @@ for (const lang of ["en", "tr"]) {
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${host + route}"><link rel="alternate" hreflang="tr" href="${host + tu}"><link rel="alternate" hreflang="en" href="${host + en}">
 <meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + (route.includes("/solutions/") ? "/showcase/excel.png" : img(project?.[0] || "bosphorus"))}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route.includes("/solutions/") ? '<link rel="stylesheet" href="/solutions.css">' : ""}${route === root ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>
-<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root,t("Home","Ana Sayfa"))}${link(root+"solutions/",t("Business solutions","Kurumsal Çözümler"))}${link(root+"playground/","AI Lab")}${link(root+"#work",t("Projects","Projeler"))}${link(root+"blog/",t("Writing","Teknik Yazılar"))}${link(root+"#experience",t("About","Hakkımda"))}${link(root+"#contact",t("Contact","İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
+<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root,t("Home","Ana Sayfa"))}${link(root+"solutions/",t("Business solutions","Kurumsal Çözümler"))}${link(root+"playground/","AI Lab")}${link(root+"#work",t("Projects","Projeler"))}${route === root ? link(duo,t("Play together","İki kişilik oyunlar")) : ""}${link(root+"blog/",t("Writing","Teknik Yazılar"))}${link(root+"#experience",t("About","Hakkımda"))}${link(root+"#contact",t("Contact","İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
 <main>${body}</main><footer id="contact"><h2>${t("Get in touch", "İletişim")}</h2><p>${t("Open to remote software engineering and applied AI roles.", "Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.")}</p><div class="actions">${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}${link(cv, t("View résumé", "Özgeçmişi gör"))}</div></footer></body></html>`;
     write(route, html);
     urls.push(host + route);
@@ -144,7 +146,7 @@ for (const lang of ["en", "tr"]) {
   function card(a) {
     const i = list.indexOf(a),
       [id, name, repo] = a;
-    return `<article data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${ext.label(i === 13 ? 2 : 1)} · ${tags(a).slice(0, 4).map(label).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { "kovan-agents": t("5 agents · 100 scenarios","5 ajan · 100 senaryo"), "git-master": t("40 lessons · 12 scenarios", "40 ders · 12 senaryo"), yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), "pati-adasi": t("3 agents · 5 goals", "3 ajan · 5 hedef"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : id === "ikibilet" ? t("Browser storage", "Tarayıcı depolaması") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
+    return `<article data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${ext.label(i === 13 ? 2 : 1)} · ${tags(a).slice(0, 4).map(label).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { arcade: t("3 online games · 9 solo puzzles","3 çevrimiçi oyun · 9 solo bulmaca"), "kovan-agents": t("5 agents · 100 scenarios","5 ajan · 100 senaryo"), "git-master": t("40 lessons · 12 scenarios", "40 ders · 12 senaryo"), yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), "pati-adasi": t("3 agents · 5 goals", "3 ajan · 5 hedef"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : id === "arcade" ? t("Room codes · Two players","Oda kodu · İki oyuncu") : id === "ikibilet" ? t("Browser storage", "Tarayıcı depolaması") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
   }
   function group(id, title, arr) {
     return (
@@ -689,6 +691,11 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     const arch = diagram
       .split("|")
       .map((component, j) => {
+        const multiplayer = [
+          t("Create a room and share its link privately. Keep the host tab open.", "Oda aç ve bağlantıyı özel olarak paylaş. Oyun sırasında odanın açıldığı sekme açık kalsın."),
+          t("Two browsers exchange encrypted game packets through a public MQTT test broker.", "İki tarayıcı, şifrelenmiş oyun verilerini herkese açık bir MQTT test sunucusu üzerinden iletir."),
+          t("The host checks turns, rejects stale moves and sends snapshots with hidden cards removed.", "Odayı açan cihaz sırayı kontrol eder, eski hamleleri reddeder ve kapalı kartların değerlerini diğer oyuncudan gizler.")
+        ];
         const roles = [
           ["coordinator", t("Mira assigns a mission and accepts a verified plan or holds the sailing.", "Mira görevi dağıtır. Doğrulanan planı onaylar veya seferi durdurur.")],
           ["fleet", t("Bora checks vessel capacity, handling equipment and availability.", "Bora gemilerin kapasitesini, ekipmanını ve uygunluğunu kontrol eder.")],
@@ -702,7 +709,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
           ["src/features/visualization.ts", t("D3 draws each commit and links it to its parents. Select a node to see the file changes.", "D3 her kaydı önceki kayıtlara bağlar. Bir noktaya tıklayarak değişen dosyaları görebilirsin.")],
           ["src/core/ai-mentor.ts", t("Local rules explain errors and suggest a next step. Optional model recommendations require a separate backend.", "Yerel kurallar hataları açıklar ve sonraki adımı önerir. İsteğe bağlı dil modeli bağlantısı için ayrı bir sunucu gerekir.")]
         ];
-        const filePath = id === "kovan-agents" ? "src/engine.ts#L" + [229,284,311,339,398][j] : id === "git-master" ? gitModules[j][0] : id === "super-lig-predictor" ? ["train.py","train.py","docs/sim.js","main.ts","api.py"][j] : id === "nexus" ? ["main.ts","gateway/Program.cs","ongoru.mjs","denge.js","flow.mjs"][j] : id === "pati-adasi" && component === "SVG" ? "art.js" :
+        const filePath = id === "arcade" ? ["web/duo/duo.js","web/duo/relay.js","web/duo/rules.js"][j] : id === "kovan-agents" ? "src/engine.ts#L" + [229,284,311,339,398][j] : id === "git-master" ? gitModules[j][0] : id === "super-lig-predictor" ? ["train.py","train.py","docs/sim.js","main.ts","api.py"][j] : id === "nexus" ? ["main.ts","gateway/Program.cs","ongoru.mjs","denge.js","flow.mjs"][j] : id === "pati-adasi" && component === "SVG" ? "art.js" :
           id === "yanki"
             ? j === 1
               ? "web/infer.js"
@@ -738,7 +745,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
               }[component] || component
             : component) +
           "</summary><p>" +
-          (id === "kovan-agents" ? roles[j][1] : id === "git-master" ? gitModules[j][1] : architecture[component] || text(a, 10)) +
+          (id === "arcade" ? multiplayer[j] : id === "kovan-agents" ? roles[j][1] : id === "git-master" ? gitModules[j][1] : architecture[component] || text(a, 10)) +
           "</p>" +
           link(code + filePath, t("Source", "Kaynak") + " ↗") +
           "</details>"
@@ -872,13 +879,14 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       path(id),
       name,
       text(a, 6),
-      `<div class="case"><small>${ext.label(i === 13 ? 2 : 1)} · ${tech.split(",").join(" · ")}</small><h1>${name}</h1><p>${text(a, 6)}</p><div class="actions">${link(demo(a), t("Try demo", "Demoyu dene"), "primary")}${link("#architecture", t("Architecture", "Mimari"))}${link(gh + repo, "GitHub ↗")}${i < 2 ? link("https://raw.githubusercontent.com/navycoder70/" + repo + "/main/docs/demo.mp4", "Video ↗") : ""}</div></div>
-<section><h2>${t("Problem & approach", "Problem ve yaklaşım")}</h2>${i < 4 || id === "kovan-agents" || id === "git-master" ? "<p>" + text(a, 8) + "</p>" : ""}<p>${text(a, 10)}</p></section>
+      `<div class="case"><small>${ext.label(i === 13 ? 2 : 1)} · ${tech.split(",").join(" · ")}</small><h1>${name}</h1><p>${text(a, 6)}</p><div class="actions">${link(demo(a), t("Try demo", "Demoyu dene"), "primary")}${id==="arcade"?link("/arcade/?lang="+lang,t("Solo puzzles","Tek kişilik bulmacalar")):""}${link("#architecture", t("Architecture", "Mimari"))}${link(gh + repo, "GitHub ↗")}${i < 2 ? link("https://raw.githubusercontent.com/navycoder70/" + repo + "/main/docs/demo.mp4", "Video ↗") : ""}</div></div>
+<section><h2>${t("Problem & approach", "Problem ve yaklaşım")}</h2>${i < 4 || id === "arcade" || id === "kovan-agents" || id === "git-master" ? "<p>" + text(a, 8) + "</p>" : ""}<p>${text(a, 10)}</p></section>
 <section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${id === "git-master" && tr ? "Terminal → Git motoru → Kayıt grafiği → Git Mentor" : diagram.replaceAll("|", " → ")}</p>${arch}</section>${id === "atlas" ? ext.answers : ""}${id === "ongoru" ? deep.forecast : id === "mercek" ? deep.sql : id === "atlas" ? deep.readerBlock : ""}${decision}${id === "pusula" ? ext.recovery : ""}${liveSQL}${dialog}${extra}${i >= 12 ? "<section>" + link(gh + repo + (["git-master","kovan-agents"].includes(id) ? "/blob/main/docs/architecture.md" : ["ikibilet", "pati-adasi", "nexus", "super-lig-predictor"].includes(id) ? "/blob/main/README.md" : "/blob/main/ENGINEERING_REVIEW.md"), t("Engineering review", "Teknik inceleme") + " ↗") + '<img loading="lazy" alt="' + name + '" src="/' + id + '.png"></section>' : ""}`,
       a,
     );
   }
 }
+urls.push(host + "/arcade/duo/");
 fs.writeFileSync(
   "sitemap.xml",
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

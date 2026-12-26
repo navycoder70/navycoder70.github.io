@@ -396,3 +396,5 @@ nav .active {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+#duo{display:block;background:#263da8;color:white;padding:16px 22px;border-radius:16px;margin-bottom:23px;width:fit-content}

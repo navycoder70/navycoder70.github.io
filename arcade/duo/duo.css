@@ -1,0 +1,380 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  padding-bottom: 32px;
+  width: min(94%, 1040px);
+  font:
+    16px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+  background: #f4f6fc;
+  color: #142a4c;
+}
+header,
+.bar,
+.players {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+header {
+  padding: 17px 0;
+  border-bottom: 1px solid #d6dfec;
+  margin-bottom: 32px;
+}
+a {
+  color: #334acc;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 14px;
+}
+#home {
+  font-size: 25px;
+  letter-spacing: -1px;
+  margin-right: auto;
+  color: #142a4c;
+}
+#home span {
+  color: #fd7545;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #3b52d8;
+  font-weight: 800;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 12px;
+}
+h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  letter-spacing: -0.05em;
+}
+h2,
+h3 {
+  letter-spacing: -0.035em;
+}
+p,
+small,
+footer {
+  color: #53657d;
+}
+footer {
+  margin: 20px auto;
+  font-size: 13px;
+}
+button,
+input,
+select {
+  font: inherit;
+  border-radius: 13px;
+  padding: 11px 16px;
+  border: 1px solid #d6dfef;
+  color: inherit;
+  background: white;
+}
+button {
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    transform 0.16s,
+    background 0.16s;
+}
+button:enabled:hover {
+  transform: translateY(-2px);
+  background: #eff4ff;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ff994d;
+  outline-offset: 2px;
+}
+button.primary {
+  color: white;
+  background: #3951de;
+  border-color: #3951de;
+}
+button.primary:hover:enabled {
+  background: #273cb5;
+}
+input:not([type="checkbox"]),
+select,
+.wide {
+  width: 100%;
+  margin-top: 10px;
+}
+#key {
+  font: 600 17px monospace;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.lobby,
+.arena {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+  margin: 21px auto;
+}
+.panel {
+  padding: clamp(17px, 3.3vw, 34px);
+  border: 1px solid #dee4f0;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px #16295806;
+  min-width: 0;
+}
+.options {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.options button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 14px;
+}
+.options button[aria-pressed="true"] {
+  background: #f1f4ff;
+  box-shadow: inset 0 0 0 2px #5569eb;
+}
+.options small {
+  display: block;
+  font-weight: 400;
+}
+.tile {
+  background: #ffe5db;
+  color: #c04421;
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 17px;
+  font-size: 20px;
+}
+.options button:nth-child(2) .tile {
+  background: #efe9ff;
+  color: #7133cf;
+}
+.options button:nth-child(3) .tile {
+  background: #ccf3e8;
+  color: #087054;
+}
+.alt {
+  display: block;
+  color: #546884;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.stamp {
+  font-size: 46px;
+  line-height: 1;
+  color: #3756df;
+  margin-bottom: 18px;
+}
+.join {
+  background: linear-gradient(160deg, #edf2ff, white 65%);
+}
+.join form {
+  margin-top: 25px;
+}
+.invited {
+  border: 2px solid #294be1;
+}
+#error {
+  margin-top: 10px;
+  color: #b12a21;
+}
+.connection {
+  display: inline-block;
+  font-size: 14px;
+  color: #7f4f12;
+  background: #fff1d4;
+  padding: 6px 13px;
+  border-radius: 20px;
+  margin-top: 12px;
+}
+.online {
+  color: #0b664d;
+  background: #d4f7e8;
+}
+#turn {
+  display: block;
+  text-align: center;
+  font-size: 18px;
+  margin: 12px auto;
+}
+.players > div {
+  flex: 1;
+  border-radius: 15px;
+  padding: 10px 14px;
+  background: #f4f6fb;
+}
+.players small {
+  display: block;
+}
+.p1 {
+  color: #b44027;
+}
+.p2 {
+  color: #2349ce;
+}
+.active {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  max-width: 425px;
+  margin: auto;
+  background: #172948;
+  padding: 12px;
+  border-radius: 20px;
+}
+.board.pairs {
+  grid-template-columns: repeat(4, 1fr);
+}
+.board button {
+  min-width: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(20px, 3.4vw, 38px);
+  border: none;
+}
+.board button:disabled {
+  cursor: default;
+  background: #dae2ef;
+  opacity: 1;
+}
+.board button.p1 {
+  background: #ffddd2;
+}
+.board button.p2 {
+  background: #d4ddff;
+}
+.board button.win {
+  background: #ffdf71;
+  animation: appear 0.35s;
+}
+.board .last {
+  box-shadow: inset 0 0 0 3px #f59439;
+}
+.pairs button {
+  background: #576ee9;
+  color: white;
+}
+.pairs button:enabled:hover {
+  background: #8191ed;
+}
+.isles button {
+  font-size: clamp(16px, 2.25vw, 24px);
+}
+.isles .p0:enabled {
+  background: #fbd660;
+  color: #754206;
+}
+.isles .p0:disabled {
+  background: #3a526f;
+  color: #deeafa;
+}
+.play p,
+.share p {
+  font-size: 14px;
+  margin: 15px 0 0;
+}
+code {
+  display: block;
+  font: 700 clamp(16px, 2.05vw, 23px) monospace;
+  word-wrap: break-word;
+  text-align: center;
+  background: #f1f4ff;
+  color: #364cc4;
+  padding: 14px 4px;
+  border-radius: 12px;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+#note:not(:empty) {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  border-radius: 20px;
+  color: white;
+  background: #172948;
+  padding: 9px 22px;
+}
+@keyframes appear {
+  50% {
+    transform: scale(0.84);
+  }
+}
+@media (max-width: 760px) {
+  .lobby,
+  .arena {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .join.invited {
+    order: -1;
+  }
+  .arena:has(.connection) aside {
+    order: -1;
+  }
+  header {
+    margin-bottom: 16px;
+  }
+  .options button {
+    padding: 11px;
+    gap: 10px;
+  }
+  .tile {
+    width: 43px;
+    height: 43px;
+    font-size: 16px;
+  }
+  .board {
+    gap: 5px;
+    padding: 8px;
+  }
+  .players > div {
+    padding: 8px;
+    font-size: 14px;
+  }
+  .bar > button {
+    padding: 8px;
+  }
+  .panel {
+    border-radius: 18px;
+  }
+  h2 {
+    font-size: 22px;
+  }
+  .arena.wait aside {
+    order: -1;
+  }
+  .again {
+    order: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
