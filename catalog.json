@@ -286,5 +286,19 @@
     "475 numaralı mağazayı incele, transferleri değerlendir ve kararı indir.",
     "Search for 475 and inspect the inbound items. Öngörü supplies the weekly demand profile. Denge allocates inventory under capacity and display constraints. The public demo runs in a browser worker. The optional local .NET gateway accepts one decision per plan.",
     "Aramaya 475 yaz ve gelen ürünleri incele. Öngörü haftalık talep katsayısını hesaplar. Denge kapasite ve teşhir sınırlarına göre dağıtım yapar. Canlı demo tarayıcıda çalışır. Yerel .NET API her plan için tek karar kabul eder."
+  ],
+  [
+    "super-lig-predictor",
+    "Şampiyon AI",
+    "super-lig-predictor",
+    "Python,Angular,LightGBM,FastAPI,PostgreSQL,Machine Learning",
+    "train.py",
+    "Elo|LightGBM|Monte Carlo|Angular|FastAPI",
+    "Change a derby score and compare title odds across 100,000 simulated seasons.",
+    "Derbi skorunu değiştir, 100.000 sezon simülasyonunda şampiyonluk ihtimallerini karşılaştır.",
+    "Inspect score forecasts, team comparisons and walk-forward tests.",
+    "Skor beklentilerini, takım karşılaştırmasını ve geçmiş sezon testlerini incele.",
+    "Two Poisson regressors estimate goals from pre-match Elo and form. Four held-out seasons measure match prediction quality. A browser worker reuses random draws so you can isolate the effect of score overrides and point deductions.",
+    "İki Poisson modeli maç öncesi Elo ve form ile golleri tahmin eder. Dört geçmiş sezon maç tahminlerini sınar. Tarayıcı aynı rastgele sayı dizisini kullanarak skor ve puan cezası değişikliklerinin etkisini gösterir."
   ]
 ]
