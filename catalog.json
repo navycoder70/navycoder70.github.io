@@ -300,5 +300,19 @@
     "Skor beklentilerini, takım karşılaştırmasını ve geçmiş sezon testlerini incele.",
     "Two Poisson regressors estimate goals from pre-match Elo and form. Four held-out seasons measure match prediction quality. A browser worker reuses random draws so you can isolate the effect of score overrides and point deductions.",
     "İki Poisson modeli maç öncesi Elo ve form ile golleri tahmin eder. Dört geçmiş sezon maç tahminlerini sınar. Tarayıcı aynı rastgele sayı dizisini kullanarak skor ve puan cezası değişikliklerinin etkisini gösterir."
+  ],
+  [
+    "git-master",
+    "GitMaster",
+    "git-master",
+    "Angular,TypeScript,Git,D3.js,isomorphic-git,xterm.js,Vitest,Playwright",
+    "src/main.ts",
+    "Terminal|Git engine|Commit graph|Git Mentor",
+    "Practice Git in your browser. Create a repository, fix a rejected push and watch two branches merge on an animated graph.",
+    "Tarayıcıda Git komutlarını dene. Depo oluştur, reddedilen bir push işlemini düzelt ve iki dalın nasıl birleştiğini hareketli grafikte izle.",
+    "Choose Guided tour. Your teammate Ada pushes first, so your next push fails. Run git pull to merge the two histories, inspect the merge commit and push again.",
+    "Adım adım öğren turunu aç. Ekip arkadaşın Ada senden önce değişiklik gönderince senin gönderimin reddedilir. git pull ile iki geçmişi birleştir, oluşan kayda tıkla ve git push ile yeniden gönder.",
+    "The bilingual lab includes 40 lessons and 12 team scenarios. A three-way editor shows the common version and both edits. The remote is simulated, so your GitHub account stays untouched. Progress is saved in your browser.",
+    "Türkçe ve İngilizce çalışan atölyede 40 ders ve 12 ekip senaryosu var. Çakışma editöründe ortak sürümü ve iki kişinin yaptığı değişiklikleri yan yana görebilirsin. Uzak depo simüle edildiği için GitHub hesabın etkilenmez. İlerlemen tarayıcında saklanır."
   ]
 ]

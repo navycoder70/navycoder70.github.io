@@ -134,7 +134,7 @@ const { chromium } = require("playwright-core"),
           true,
         );
         await go(base);
-        assert.equal(await p.locator("article").count(), 21);
+        assert.equal(await p.locator("article").count(), require("./catalog.json").length);
         assert.equal(await p.locator("#metrics tbody tr").count(), 4);
         assert(
           (await p.getAttribute("iframe", "src")).includes("Mehmet-Ozlu-AI-"),
@@ -182,6 +182,11 @@ const { chromium } = require("playwright-core"),
           assert(await p.isVisible('[data-project="Denge"]'), q);
         }
 
+        await p.fill("#finder", "GitMaster");
+        const gitCard = p.locator('#education article[data-project="GitMaster"]');
+        assert(await gitCard.isVisible());
+        assert.equal(await gitCard.locator("a.primary").getAttribute("href"), "/git-master/");
+        assert.equal(await gitCard.locator('a[href="https://github.com/navycoder70/git-master"]').count(), 1);
         await p.fill("#finder", "motionlab");
         assert.equal(await p.locator("article:visible").count(), 1);
         await p.fill("#finder", "");
@@ -270,7 +275,7 @@ const { chromium } = require("playwright-core"),
     }
     const nojs = await b.newPage({ javaScriptEnabled: false });
     await nojs.goto(root + "/tr/");
-    assert.equal(await nojs.locator("article").count(), 21);
+    assert.equal(await nojs.locator("article").count(), require("./catalog.json").length);
     await p.goto(root + "/?lang=tr#work", { waitUntil: "commit" });
     await p.waitForURL("**/tr/#work");
     assert.deepEqual(errors, []);

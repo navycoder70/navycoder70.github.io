@@ -56,6 +56,7 @@ for (const lang of ["en", "tr"]) {
     demo = (a) => {
       const id = slug(a),
         i = list.indexOf(a);
+      if (id === "git-master") return "/git-master/";
       if (id === "super-lig-predictor") return "/super-lig-predictor/";
       if (id === "nexus") return "/nexus/";
       if (id === "ikibilet") return "/iki-bilet/";
@@ -142,7 +143,7 @@ for (const lang of ["en", "tr"]) {
   function card(a) {
     const i = list.indexOf(a),
       [id, name, repo] = a;
-    return `<article data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${ext.label(i === 13 ? 2 : 1)} · ${tags(a).slice(0, 4).map(label).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), "pati-adasi": t("3 agents · 5 goals", "3 ajan · 5 hedef"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : id === "ikibilet" ? t("Browser storage", "Tarayıcı depolaması") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
+    return `<article data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${ext.label(i === 13 ? 2 : 1)} · ${tags(a).slice(0, 4).map(label).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { "git-master": t("40 lessons · 12 scenarios", "40 ders · 12 senaryo"), yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), "pati-adasi": t("3 agents · 5 goals", "3 ajan · 5 hedef"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : id === "ikibilet" ? t("Browser storage", "Tarayıcı depolaması") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
   }
   function group(id, title, arr) {
     return (
@@ -159,9 +160,9 @@ for (const lang of ["en", "tr"]) {
     [list.find(a=>a[0]==="nexus"), list.find(a=>a[0]==="super-lig-predictor"), list[1], list[0], list[3], list[2]],
     [list[12], list[13]],
     list.slice(4, 8),
-    list.slice(8, 9),
+    [list.find(a => a[0] === "git-master"), list[8]],
     [...list.slice(9, 12), list[14]],
-    list.slice(15).filter(a=>a[0]!=="nexus" && a[0]!=="super-lig-predictor"),
+    list.slice(15).filter(a=>a[0]!=="git-master" && a[0]!=="nexus" && a[0]!=="super-lig-predictor"),
   ];
   const today = new Date(),
     years = Math.floor(
@@ -685,7 +686,13 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     const arch = diagram
       .split("|")
       .map((component, j) => {
-        const filePath = id === "super-lig-predictor" ? ["train.py","train.py","docs/sim.js","main.ts","api.py"][j] : id === "nexus" ? ["main.ts","gateway/Program.cs","ongoru.mjs","denge.js","flow.mjs"][j] : id === "pati-adasi" && component === "SVG" ? "art.js" :
+        const gitModules = [
+          ["src/core/command-parser.ts", t("The parser accepts a limited command set. It never runs a system shell.", "Komut ayrıştırıcı yalnızca desteklenen komutları kabul eder. Bilgisayarında sistem komutu çalıştırmaz.")],
+          ["src/core/git-engine.ts", t("isomorphic-git writes Git objects into a virtual file system. Exercises check the resulting repository state.", "isomorphic-git kayıtları sanal dosya sistemine Git nesneleri olarak yazar. Alıştırmalar deponun son durumunu kontrol eder.")],
+          ["src/features/visualization.ts", t("D3 draws each commit and links it to its parents. Select a node to see the file changes.", "D3 her kaydı önceki kayıtlara bağlar. Bir noktaya tıklayarak değişen dosyaları görebilirsin.")],
+          ["src/core/ai-mentor.ts", t("Local rules explain errors and suggest a next step. Optional model recommendations require a separate backend.", "Yerel kurallar hataları açıklar ve sonraki adımı önerir. İsteğe bağlı dil modeli bağlantısı için ayrı bir sunucu gerekir.")]
+        ];
+        const filePath = id === "git-master" ? gitModules[j][0] : id === "super-lig-predictor" ? ["train.py","train.py","docs/sim.js","main.ts","api.py"][j] : id === "nexus" ? ["main.ts","gateway/Program.cs","ongoru.mjs","denge.js","flow.mjs"][j] : id === "pati-adasi" && component === "SVG" ? "art.js" :
           id === "yanki"
             ? j === 1
               ? "web/infer.js"
@@ -707,6 +714,8 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
           " · " +
           (tr
             ? {
+                "Git engine": "Git motoru",
+                "Commit graph": "Kayıt grafiği",
                 Microphone: "Mikrofon",
                 "Intent routing": "Niyet sınıflandırma",
                 "Local tools": "Yerel araçlar",
@@ -719,7 +728,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
               }[component] || component
             : component) +
           "</summary><p>" +
-          (architecture[component] || text(a, 10)) +
+          (id === "git-master" ? gitModules[j][1] : architecture[component] || text(a, 10)) +
           "</p>" +
           link(code + filePath, t("Source", "Kaynak") + " ↗") +
           "</details>"
@@ -854,8 +863,8 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       name,
       text(a, 6),
       `<div class="case"><small>${ext.label(i === 13 ? 2 : 1)} · ${tech.split(",").join(" · ")}</small><h1>${name}</h1><p>${text(a, 6)}</p><div class="actions">${link(demo(a), t("Try demo", "Demoyu dene"), "primary")}${link("#architecture", t("Architecture", "Mimari"))}${link(gh + repo, "GitHub ↗")}${i < 2 ? link("https://raw.githubusercontent.com/navycoder70/" + repo + "/main/docs/demo.mp4", "Video ↗") : ""}</div></div>
-<section><h2>${t("Problem & approach", "Problem ve yaklaşım")}</h2>${i < 4 ? "<p>" + text(a, 8) + "</p>" : ""}<p>${text(a, 10)}</p></section>
-<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${id === "atlas" ? ext.answers : ""}${id === "ongoru" ? deep.forecast : id === "mercek" ? deep.sql : id === "atlas" ? deep.readerBlock : ""}${decision}${id === "pusula" ? ext.recovery : ""}${liveSQL}${dialog}${extra}${i >= 12 ? "<section>" + link(gh + repo + (["ikibilet", "pati-adasi", "nexus", "super-lig-predictor"].includes(id) ? "/blob/main/README.md" : "/blob/main/ENGINEERING_REVIEW.md"), t("Engineering review", "Teknik inceleme") + " ↗") + '<img loading="lazy" alt="' + name + '" src="/' + id + '.png"></section>' : ""}`,
+<section><h2>${t("Problem & approach", "Problem ve yaklaşım")}</h2>${i < 4 || id === "git-master" ? "<p>" + text(a, 8) + "</p>" : ""}<p>${text(a, 10)}</p></section>
+<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${id === "git-master" && tr ? "Terminal → Git motoru → Kayıt grafiği → Git Mentor" : diagram.replaceAll("|", " → ")}</p>${arch}</section>${id === "atlas" ? ext.answers : ""}${id === "ongoru" ? deep.forecast : id === "mercek" ? deep.sql : id === "atlas" ? deep.readerBlock : ""}${decision}${id === "pusula" ? ext.recovery : ""}${liveSQL}${dialog}${extra}${i >= 12 ? "<section>" + link(gh + repo + (id === "git-master" ? "/blob/main/docs/architecture.md" : ["ikibilet", "pati-adasi", "nexus", "super-lig-predictor"].includes(id) ? "/blob/main/README.md" : "/blob/main/ENGINEERING_REVIEW.md"), t("Engineering review", "Teknik inceleme") + " ↗") + '<img loading="lazy" alt="' + name + '" src="/' + id + '.png"></section>' : ""}`,
       a,
     );
   }
