@@ -1,0 +1,110 @@
+[
+  [
+    "excel",
+    "ExcelPilot",
+    0,
+    "Catch spreadsheet errors before import.",
+    "Excel dosyalarındaki hataları aktarımdan önce yakalayın.",
+    "A distributor receives a weekly stock sheet. Three of five sample rows need attention. Review duplicate rows and correct invalid quantities before a second user approves the batch.",
+    "Bir distribütörün haftalık stok dosyasındaki beş satırın üçü inceleme gerektiriyor. Tekrarları ve hatalı adetleri düzeltin. İkinci kullanıcı doğruladıktan sonra aktarımı tamamlayın."
+  ],
+  [
+    "mutabik",
+    "Mutabık AI",
+    1,
+    "Check orders against receipts and invoices.",
+    "Sipariş, irsaliye ve fatura farklarını bulun.",
+    "An order for 1,000 units at ₺120 arrives 50 units short. The invoice charges ₺125 per unit. Compare the ₺125,000 invoice with ₺114,000 in received value. The difference to review is ₺11,000.",
+    "1.000 ürün 120 TL birim fiyatla sipariş edildi. 950 ürün geldi, 1.000 ürün 125 TL’den faturalandı. Teslim alınan 114.000 TL ile fatura arasındaki 11.000 TL farkı inceleyin."
+  ],
+  [
+    "nexus",
+    "Nexus Enterprise",
+    2,
+    "Move surplus stock to stores with unmet demand.",
+    "Fazla stokları ihtiyaç duyan mağazalara yönlendirin.",
+    "Compare four stores for one product. Review proposed transfers, warehouse dispatch and the six units still short after capacity limits.",
+    "Dört mağazada tek ürün için stok ve satışları karşılaştırın. Mağaza transferleri ile depo dağıtımından sonra kalan altı adet açığı inceleyin."
+  ],
+  [
+    "belge",
+    "Belge AI",
+    0,
+    "Review extracted document fields.",
+    "Belge alanlarını tek ekranda kontrol edin.",
+    "Inspect the invoice number, date, total and tax identifier from a sample document. Ambiguous or missing fields stay in review.",
+    "Örnek bir faturanın numarasını, tarihini, toplamını ve vergi numarasını kontrol edin. Eksik veya birden fazla değeri olan alanlar incelemeye ayrılır."
+  ],
+  [
+    "mercek",
+    "Mercek Enterprise",
+    2,
+    "Ask about sales, returns and stock in Turkish.",
+    "Satış, iade ve stok verilerinize Türkçe sorular sorun.",
+    "Compare three branches with the previous period. The pilot covers four question types over uploaded tables.",
+    "Üç şubenin satışlarını önceki dönemle karşılaştırın. Pilot, yüklenen tabloda satış farkı, iade, stok ve trend sorularını destekler."
+  ],
+  [
+    "teklif",
+    "Teklif AI",
+    1,
+    "Turn item requests into a quote for approval.",
+    "Ürün taleplerinden onaylı teklif hazırlayın.",
+    "Match a three-item textile order to catalog prices. Check available quantities, discount and margin before exporting the approved PDF.",
+    "Üç kalemlik tekstil talebini katalogla eşleştirin. PDF teklifini almadan önce stok, iskonto ve marjı inceleyin."
+  ],
+  [
+    "nobetci",
+    "Nöbetçi AI",
+    3,
+    "Spot unusual operational measurements.",
+    "Sıra dışı operasyon değerlerini fark edin.",
+    "Review a spike in returns alongside order volume and delays. Change the threshold in the private pilot to tune alerts.",
+    "İade sayısındaki artışı sipariş ve gecikme göstergeleriyle birlikte kontrol edin. Pilot ortamında uyarı eşiğini değiştirebilirsiniz."
+  ],
+  [
+    "destek",
+    "Destek AI",
+    3,
+    "Prepare support replies with a source.",
+    "Kaynak gösteren destek yanıtları hazırlayın.",
+    "A sample return question retrieves the relevant policy. Low-confidence cases go to a person. Messages are never sent automatically.",
+    "İade süresi sorusuna örnek rehberden yanıt hazırlayın. Yetersiz eşleşmeler temsilciye ayrılır. Yanıtlar otomatik gönderilmez."
+  ],
+  [
+    "satinal",
+    "SatınAl AI",
+    1,
+    "Compare suppliers beyond unit price.",
+    "Tedarikçileri toplam maliyet ve teslimatla karşılaştırın.",
+    "Compare three bids for 500 units. Review minimum quantities, shipping, lead time, terms, quality and supplier history before choosing.",
+    "500 ürün için üç teklifi karşılaştırın. Minimum sipariş, nakliye, süre, vade, kalite ve geçmiş performansın karara etkisini görün."
+  ],
+  [
+    "bakim",
+    "Bakım AI",
+    3,
+    "Track equipment readings against a threshold.",
+    "Ekipman ölçümlerini belirlediğiniz eşikle izleyin.",
+    "Explore a linear trend over sensor readings. A technician checks the projection before planning service.",
+    "Sensör değerlerinin doğrusal eğilimini ve eşiğe kalan tahmini süreyi görün. Bakım kararını teknik ekip doğrular."
+  ],
+  [
+    "prosedur",
+    "Prosedür AI",
+    0,
+    "Find the relevant paragraph in internal guidance.",
+    "Şirket prosedürlerinde ilgili bölümü bulun.",
+    "Look up the travel advance process and check the excerpt against the document section.",
+    "Seyahat avansı sorusuna karşılık gelen kuralı belge adı ve bölüm numarasıyla birlikte inceleyin."
+  ],
+  [
+    "akis",
+    "Akış Enterprise",
+    3,
+    "Route requests through independent reviews.",
+    "Talepleri tutara göre onay adımlarına ayırın.",
+    "A warehouse shelving request passes the sample approval limit. Follow three reviews and see the decision history.",
+    "Depo rafı alımı örnek onay sınırını aştığında oluşan üç aşamayı görün. Her karar farklı bir kullanıcı tarafından kaydedilir."
+  ]
+]

@@ -94,7 +94,7 @@ for (const lang of ["en", "tr"]) {
         : {
             "@type": route.endsWith("/blog/")
               ? "Blog"
-              : route.endsWith("/dashboard/") || route.endsWith("/playground/")
+              : route.endsWith("/solutions/") || route.endsWith("/dashboard/") || route.endsWith("/playground/")
                 ? "CollectionPage"
                 : "TechArticle",
             name: title,
@@ -102,9 +102,9 @@ for (const lang of ["en", "tr"]) {
           };
     const html = `<!DOCTYPE html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Mehmet Özlü</title>
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${host + route}"><link rel="alternate" hreflang="tr" href="${host + tu}"><link rel="alternate" hreflang="en" href="${host + en}">
-<meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + img(project?.[0] || "bosphorus")}"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route === root ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>
-<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root + "#work", t("Projects", "Projeler"))}${link(root + "dashboard/", t("Dashboard", "Panel"))}${link(root + "#metrics", t("Metrics", "Ölçümler"))}${link(root + "blog/", t("Writing", "Yazılar"))}${link(root + "#experience", t("Experience", "Deneyim"))}${link(root + "#contact", t("Contact", "İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
+<meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + (route.endsWith("/solutions/") ? "/showcase/excel.png" : img(project?.[0] || "bosphorus"))}"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route.endsWith("/solutions/") ? '<link rel="stylesheet" href="/solutions.css">' : ""}${route === root ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>
+<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root,t("Home","Ana Sayfa"))}${link(root+"solutions/",t("Business solutions","Kurumsal Çözümler"))}${link(root+"playground/","AI Lab")}${link(root+"#work",t("Projects","Projeler"))}${link(root+"blog/",t("Writing","Teknik Yazılar"))}${link(root+"#experience",t("About","Hakkımda"))}${link(root+"#contact",t("Contact","İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
 <main>${body}</main><footer id="contact"><h2>${t("Get in touch", "İletişim")}</h2><p>${t("Open to remote software engineering and applied AI roles.", "Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.")}</p><div class="actions">${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}${link(cv, t("View résumé", "Özgeçmişi gör"))}</div></footer></body></html>`;
     write(route, html);
     urls.push(host + route);
@@ -298,6 +298,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
 <section id="experience"><small>2019 — ${t("Present", "Bugün")}</small><h2>${t("Experience", "Deneyim")}</h2><h3>LC Waikiki</h3><b>Application Development Engineer · 02/2021 — ${t("Present", "Bugün")}</b><p id="career">${experience}</p><h3>Sporzy</h3><b>Mobile Developer · 09/2019 — 11/2020</b><p>${t("Built and shipped an Ionic 5 and Firebase app connecting athletes with coaches.", "Sporcuları antrenörlerle buluşturan uygulamayı Ionic 5 ve Firebase ile geliştirip yayımladım.")}</p><h3>${t("Galatasaray University", "Galatasaray Üniversitesi")}</h3><p>${t("BSc Computer Engineering", "Bilgisayar Mühendisliği Lisans")} · 2016 — 2021</p><details><summary>${t("Résumé preview", "Özgeçmiş önizlemesi")}</summary><iframe loading="lazy" src="${cv}" title="CV"></iframe></details></section>`;
   const cut = (start, end) =>
     home.slice(home.indexOf(start), home.indexOf(end, home.indexOf(start)));
+  require("./solutions.cjs")({t,root,link,linkedin,page});
   const dashboard = root + "dashboard/";
   const front =
     home.slice(0, home.indexOf('<section id="ask"')) +
@@ -308,6 +309,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       t("Engineering dashboard", "Mühendislik paneli"),
       "primary",
     ) +
+    link(root+"solutions/",t("Explore business solutions","Kurumsal çözümleri incele")) +
     link("/nexus/", t("Open Nexus ↗","Nexus’u aç ↗")) +
     link("#matcher", t("Match a job", "İlan eşleştir")) +
     "</div>" +

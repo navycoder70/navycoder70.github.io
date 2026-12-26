@@ -61,6 +61,37 @@ const { chromium } = require("playwright-core"),
       for (const lang of ["tr", "en"]) {
         const base = "/" + lang + "/",
           prefix = base + (lang === "tr" ? "projeler" : "projects") + "/";
+        await go(base + "solutions/");
+        assert.equal(await p.locator(".product").count(), 12);
+        assert.equal(await p.locator('.solutions a[href*="github.com/"]').count(),0);
+        await p.click('[data-category="1"]');
+        assert.equal(await p.locator(".product:visible").count(), 3);
+        await p.click('[data-category="-1"]');
+        for (const [slug, name] of require("./solutions.json")) {
+          await p.click("#pilot-" + slug + " button");
+          await p.locator("#detail img").evaluate((img) => img.decode());
+          assert.equal(await p.innerText("#detail h2"), name);
+          if (slug === "akis") {
+            await p.click("[data-request]");
+            assert.equal(await p.inputValue("#product"), name);
+          } else await p.click("#dismiss");
+        }
+        await p.fill("#need", "Sample workflow");
+        await p.click("#brief button");
+        assert(
+          (await p.inputValue("#draft textarea")).includes("Sample workflow"),
+        );
+        assert(
+          (await p.getAttribute("#draft a", "href")).startsWith(
+            "https://www.linkedin.com/",
+          ),
+        );
+        assert.equal(
+          await p.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          true,
+        );
         await go(base);
         assert.equal(await p.locator("article").count(), 21);
         assert.equal(await p.locator("#metrics tbody tr").count(), 4);
