@@ -13,6 +13,51 @@ module.exports = ({ t, root, link, linkedin, page }) => {
   );
   const label = t("Pilot version", "Pilot sürüm");
   const demo = t("Request a demo", "Demo talep et");
+  const steps = [
+    [
+      "excel-map",
+      t("1. Map", "1. Eşleştir"),
+      t(
+        "The second row contains the headers. The pilot recognizes six columns and preserves leading zeros in store codes.",
+        "Başlıklar ikinci satırda. Pilot altı kolonu tanıyor ve mağaza kodlarının başındaki sıfırları koruyor.",
+      ),
+    ],
+    [
+      "excel",
+      t("2. Review", "2. Düzelt"),
+      t(
+        "Three of six rows need attention. Review a duplicate pair, a reversed week range and an invalid quantity.",
+        "Altı satırın üçünde sorun var. İki satır aynı. Diğerinde hafta sırası ters ve adet hatalı.",
+      ),
+    ],
+    [
+      "excel-approved",
+      t("3. Approve", "3. Onayla"),
+      t(
+        "After removing one duplicate and correcting the week range and quantity, a second user approves five rows for the local target table.",
+        "Bir kopya kaldırıldı. Hafta sırası ve adet düzeltildi. İkinci kullanıcı beş satırın yerel hedef tabloya aktarımını onayladı.",
+      ),
+    ],
+  ];
+  const tour =
+    '<div class="actions">' +
+    steps
+      .map(
+        ([file, label, caption], i) =>
+          '<button data-slide="' +
+          file +
+          '" data-caption="' +
+          caption +
+          '" aria-pressed="' +
+          (i === 0) +
+          '">' +
+          label +
+          "</button>",
+      )
+      .join("") +
+    '</div><p id="caption" role="status">' +
+    steps[0][2] +
+    "</p>";
   const cards = items
     .map(
       ([id, name, group, en, tr, example, ornek], i) => `
@@ -22,7 +67,7 @@ module.exports = ({ t, root, link, linkedin, page }) => {
 <div class="bottom"><b>${label}</b><button data-detail="${id}">${t("See example", "Örneği gör")} ↗</button></div>
 <template><h2>${name}</h2><p>${t(example, ornek)}</p>
 <p class="fine">${t("Synthetic data · Turkish pilot screen · Open image to zoom", "Sentetik veri · Büyütmek için görsele dokunun")}</p>
-<a href="/showcase/${id}.png" target="_blank" rel="noopener"><img alt="${name} · ${t("Sample output", "Örnek çıktı")}" src="/showcase/${id}.png"></a>
+${id === "excel" ? tour : ""}<a href="/showcase/${id === "excel" ? "excel-map" : id}.png" target="_blank" rel="noopener"><img alt="${name} · ${t("Sample output", "Örnek çıktı")}" src="/showcase/${id === "excel" ? "excel-map" : id}.png"></a>
 <button class="primary" data-request="${name}">${demo}</button></template>
 </div>`,
     )

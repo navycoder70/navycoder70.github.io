@@ -25,6 +25,17 @@
         el("#need").focus();
         el("#request").scrollIntoView();
       };
+      const slides = all("#detail [data-slide]");
+      for (const step of slides)
+        step.onclick = () => {
+          const img = el("#detail img");
+          for (const s of slides)
+            s.setAttribute("aria-pressed", String(s === step));
+          img.src = "/showcase/" + step.dataset.slide + ".png";
+          img.closest("a").href = img.src;
+          img.alt = "ExcelPilot · " + step.textContent;
+          el("#caption").textContent = step.dataset.caption;
+        };
       modal.showModal();
       modal.scrollTop = 0;
     };

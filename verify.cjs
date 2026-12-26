@@ -63,7 +63,10 @@ const { chromium } = require("playwright-core"),
           prefix = base + (lang === "tr" ? "projeler" : "projects") + "/";
         await go(base + "solutions/");
         assert.equal(await p.locator(".product").count(), 12);
-        assert.equal(await p.locator('.solutions a[href*="github.com/"]').count(),0);
+        assert.equal(
+          await p.locator('.solutions a[href*="github.com/"]').count(),
+          0,
+        );
         await p.click('[data-category="1"]');
         assert.equal(await p.locator(".product:visible").count(), 3);
         await p.click('[data-category="-1"]');
@@ -71,6 +74,19 @@ const { chromium } = require("playwright-core"),
           await p.click("#pilot-" + slug + " button");
           await p.locator("#detail img").evaluate((img) => img.decode());
           assert.equal(await p.innerText("#detail h2"), name);
+          if (slug === "excel") {
+            assert.equal(await p.locator("[data-slide]").count(), 3);
+            for (const id of ["excel", "excel-approved", "excel-map"]) {
+              await p.click('[data-slide="' + id + '"]');
+              const url = await p
+                .locator("#detail img")
+                .evaluate(async (img) => {
+                  await img.decode();
+                  return img.currentSrc;
+                });
+              assert(url.endsWith("/showcase/" + id + ".png"));
+            }
+          }
           if (slug === "akis") {
             await p.click("[data-request]");
             assert.equal(await p.inputValue("#product"), name);

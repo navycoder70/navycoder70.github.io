@@ -5,8 +5,8 @@
     0,
     "Catch spreadsheet errors before import.",
     "Excel dosyalarındaki hataları aktarımdan önce yakalayın.",
-    "A distributor receives a weekly stock sheet. Three of five sample rows need attention. Review duplicate rows and correct invalid quantities before a second user approves the batch.",
-    "Bir distribütörün haftalık stok dosyasındaki beş satırın üçü inceleme gerektiriyor. Tekrarları ve hatalı adetleri düzeltin. İkinci kullanıcı doğruladıktan sonra aktarımı tamamlayın."
+    "Follow a weekly stock file from column matching to approval. Explore the three screens below.",
+    "Haftalık stok dosyasını kolon eşleştirmeden onaya kadar üç ekranla inceleyin."
   ],
   [
     "mutabik",
