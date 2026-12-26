@@ -272,5 +272,19 @@
     "“Feneri yak” yaz ve görev planını incele.",
     "Try “Feneri yak” to light the lighthouse. A local parser maps Turkish words to tasks. Agents gather wood and stone, build the bridge and recalculate the path across the water. Reloading restores the queue and refunds reserved supplies before restarting unfinished tasks.",
     "“Feneri yak” komutuyla başla. Yerel sözlük komutu göreve dönüştürür. Ajanlar odun ve taş toplar, köprüyü kurar ve yeni yolu kullanarak karşıya geçer. Sayfa yenilenince yarım kalan işler için ayrılan kaynaklar iade edilir ve ekip görevleri yeniden paylaşır."
+  ],
+  [
+    "nexus",
+    "Nexus",
+    "nexus",
+    "Angular,.NET,LightGBM,SQLite,Agent Workflows",
+    "flow.mjs",
+    "Angular|ASP.NET Core|LightGBM|Allocation|Human review",
+    "Compare sales risk with and without transfers across 500 simulated stores.",
+    "500 sentetik mağazada satış riskini transferli ve transfersiz planlarla karşılaştır.",
+    "Inspect store 475, review transfers and export a decision.",
+    "475 numaralı mağazayı incele, transferleri değerlendir ve kararı indir.",
+    "Search for 475 and inspect the inbound items. Öngörü supplies the weekly demand profile. Denge allocates inventory under capacity and display constraints. The public demo runs in a browser worker. The optional local .NET gateway accepts one decision per plan.",
+    "Aramaya 475 yaz ve gelen ürünleri incele. Öngörü haftalık talep katsayısını hesaplar. Denge kapasite ve teşhir sınırlarına göre dağıtım yapar. Canlı demo tarayıcıda çalışır. Yerel .NET API her plan için tek karar kabul eder."
   ]
 ]

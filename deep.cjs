@@ -198,7 +198,7 @@ module.exports = ({
   );
   const nexus = block(
     "Nexus · " + t("Risk review prototype", "Risk değerlendirme prototipi"),
-    p(
+    link("/nexus/",t("Open the interactive Nexus planner ↗","Etkileşimli Nexus planlayıcısını aç ↗"),"primary") + p(
       t(
         "Replay of 12 independent Denge weeks at a weekly budget of 28,000 units. SQLite runs here. This uses a single supported scenario, not live agent orchestration.",
         "Haftada 28.000 adet bütçeyle 12 bağımsız Denge haftası yeniden oynatılır. SQLite bu tarayıcıda çalışır. Tek senaryo desteklenir. Ajanlar canlı olarak bağlı değildir.",

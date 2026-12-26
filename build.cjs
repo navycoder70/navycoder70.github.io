@@ -56,6 +56,7 @@ for (const lang of ["en", "tr"]) {
     demo = (a) => {
       const id = slug(a),
         i = list.indexOf(a);
+      if (id === "nexus") return "/nexus/";
       if (id === "ikibilet") return "/iki-bilet/";
       return i < 3
         ? "/demo.html?project=" + id + "&lang=" + lang
@@ -154,12 +155,12 @@ for (const lang of ["en", "tr"]) {
     );
   }
   const groups = [
-    [list[1], list[0], list[3], list[2]],
+    [list.find(a=>a[0]==="nexus"), list[1], list[0], list[3], list[2]],
     [list[12], list[13]],
     list.slice(4, 8),
     list.slice(8, 9),
     [...list.slice(9, 12), list[14]],
-    list.slice(15),
+    list.slice(15).filter(a=>a[0]!=="nexus"),
   ];
   const today = new Date(),
     years = Math.floor(
@@ -306,6 +307,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       t("Engineering dashboard", "Mühendislik paneli"),
       "primary",
     ) +
+    link("/nexus/", t("Open Nexus ↗","Nexus’u aç ↗")) +
     link("#matcher", t("Match a job", "İlan eşleştir")) +
     "</div>" +
     "<section><h2>" +
@@ -678,7 +680,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     const arch = diagram
       .split("|")
       .map((component, j) => {
-        const filePath = id === "pati-adasi" && component === "SVG" ? "art.js" :
+        const filePath = id === "nexus" ? ["main.ts","gateway/Program.cs","ongoru.mjs","denge.js","flow.mjs"][j] : id === "pati-adasi" && component === "SVG" ? "art.js" :
           id === "yanki"
             ? j === 1
               ? "web/infer.js"
@@ -848,7 +850,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       text(a, 6),
       `<div class="case"><small>${ext.label(i === 13 ? 2 : 1)} · ${tech.split(",").join(" · ")}</small><h1>${name}</h1><p>${text(a, 6)}</p><div class="actions">${link(demo(a), t("Try demo", "Demoyu dene"), "primary")}${link("#architecture", t("Architecture", "Mimari"))}${link(gh + repo, "GitHub ↗")}${i < 2 ? link("https://raw.githubusercontent.com/navycoder70/" + repo + "/main/docs/demo.mp4", "Video ↗") : ""}</div></div>
 <section><h2>${t("Problem & approach", "Problem ve yaklaşım")}</h2>${i < 4 ? "<p>" + text(a, 8) + "</p>" : ""}<p>${text(a, 10)}</p></section>
-<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${id === "atlas" ? ext.answers : ""}${id === "ongoru" ? deep.forecast : id === "mercek" ? deep.sql : id === "atlas" ? deep.readerBlock : ""}${decision}${id === "pusula" ? ext.recovery : ""}${liveSQL}${dialog}${extra}${i >= 12 ? "<section>" + link(gh + repo + (["ikibilet", "pati-adasi"].includes(id) ? "/blob/main/README.md" : "/blob/main/ENGINEERING_REVIEW.md"), t("Engineering review", "Teknik inceleme") + " ↗") + '<img loading="lazy" alt="' + name + '" src="/' + id + '.png"></section>' : ""}`,
+<section id="architecture"><h2>${t("Architecture explorer", "Mimari gezgini")}</h2><p class="flow">${diagram.replaceAll("|", " → ")}</p>${arch}</section>${id === "atlas" ? ext.answers : ""}${id === "ongoru" ? deep.forecast : id === "mercek" ? deep.sql : id === "atlas" ? deep.readerBlock : ""}${decision}${id === "pusula" ? ext.recovery : ""}${liveSQL}${dialog}${extra}${i >= 12 ? "<section>" + link(gh + repo + (["ikibilet", "pati-adasi", "nexus"].includes(id) ? "/blob/main/README.md" : "/blob/main/ENGINEERING_REVIEW.md"), t("Engineering review", "Teknik inceleme") + " ↗") + '<img loading="lazy" alt="' + name + '" src="/' + id + '.png"></section>' : ""}`,
       a,
     );
   }
