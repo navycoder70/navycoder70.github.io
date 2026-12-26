@@ -182,6 +182,10 @@ const { chromium } = require("playwright-core"),
           assert(await p.isVisible('[data-project="Denge"]'), q);
         }
 
+        await p.fill("#finder", "Kovan");
+        const kovan = p.locator('#featured article[data-project="Kovan"]');
+        assert(await kovan.isVisible());
+        assert.equal(await kovan.locator('a.primary').getAttribute('href'), '/kovan-agents/?id=1&lang=' + lang);
         await p.fill("#finder", "GitMaster");
         const gitCard = p.locator('#education article[data-project="GitMaster"]');
         assert(await gitCard.isVisible());

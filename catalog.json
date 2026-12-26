@@ -314,5 +314,19 @@
     "Adım adım öğren turunu aç. Ekip arkadaşın Ada senden önce değişiklik gönderince senin gönderimin reddedilir. git pull ile iki geçmişi birleştir, oluşan kayda tıkla ve git push ile yeniden gönder.",
     "The bilingual lab includes 40 lessons and 12 team scenarios. A three-way editor shows the common version and both edits. The remote is simulated, so your GitHub account stays untouched. Progress is saved in your browser.",
     "Türkçe ve İngilizce çalışan atölyede 40 ders ve 12 ekip senaryosu var. Çakışma editöründe ortak sürümü ve iki kişinin yaptığı değişiklikleri yan yana görebilirsin. Uzak depo simüle edildiği için GitHub hesabın etkilenmez. İlerlemen tarayıcında saklanır."
+  ],
+  [
+    "kovan-agents",
+    "Kovan",
+    "kovan-agents",
+    "TypeScript,Agent Workflows,Web Workers,SVG,Vitest,Playwright",
+    "src/engine.ts",
+    "Mira|Bora|Lina|Efe|Vera",
+    "Close a shipping lane and follow five agents as they negotiate a new route. Change the budget, deadline or emissions priority across 100 scenarios.",
+    "Bir geçidi kapat ve beş ajanın yeni rotayı nasıl belirlediğini izle. 100 senaryoda bütçeyi, süreyi veya salım önceliğini değiştir.",
+    "In the festival mission, a closure adds three minutes but saves 21 credits. Click an agent to inspect its messages. Open Results to compare 300 simulated sailings.",
+    "Festival görevinde kapanan geçit yolculuğu üç dakika uzatırken maliyeti 21 kredi azaltıyor. Bir ajana tıklayarak mesajlarını incele. Sonuçlar bölümünde 300 örnek seferi karşılaştır.",
+    "Five deterministic agents exchange structured messages in a browser queue. The auditor can veto the initial offer. A Web Worker compares priorities across matched tasks. Messages describe calculated outcomes using templates. Ships, prices and emissions are fictional.",
+    "Beş kural tabanlı ajan tarayıcıdaki mesaj kuyruğunda veri alışverişi yapar. Denetçi ilk teklifi reddedebilir. Web Worker aynı görevlerde üç önceliği karşılaştırır. Mesajlar hesaplanan sonuçları şablonlarla açıklar. Gemiler, maliyet ve salım değerleri kurgusaldır."
   ]
 ]
