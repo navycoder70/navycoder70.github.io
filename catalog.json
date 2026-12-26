@@ -328,5 +328,33 @@
     "Festival görevinde kapanan geçit yolculuğu üç dakika uzatırken maliyeti 21 kredi azaltıyor. Bir ajana tıklayarak mesajlarını incele. Sonuçlar bölümünde 300 örnek seferi karşılaştır.",
     "Five deterministic agents exchange structured messages in a browser queue. The auditor can veto the initial offer. A Web Worker compares priorities across matched tasks. Messages describe calculated outcomes using templates. Ships, prices and emissions are fictional.",
     "Beş kural tabanlı ajan tarayıcıdaki mesaj kuyruğunda veri alışverişi yapar. Denetçi ilk teklifi reddedebilir. Web Worker aynı görevlerde üç önceliği karşılaştırır. Mesajlar hesaplanan sonuçları şablonlarla açıklar. Gemiler, maliyet ve salım değerleri kurgusaldır."
+  ],
+  [
+    "minik-transformer",
+    "Minik Transformer",
+    "minik-transformer",
+    "JavaScript,Transformer,Machine Learning,Web Workers",
+    "src/transformer.js",
+    "Tokens|Attention|Adam|Validation",
+    "Train a tiny language model from random weights in your browser. Follow the loss curve and inspect the next-token probabilities.",
+    "Tarayıcıda sıfırdan küçük bir dil modeli eğit. Kayıp eğrisini izle ve sıradaki kelimenin olasılığını incele.",
+    "Change the training text and compare the same prompt at two temperatures. Export your model and reload its weights.",
+    "Eğitim metnini değiştir ve aynı başlangıç metnini iki sıcaklıkta dene. Modeli indirip ağırlıklarını geri yükle.",
+    "On the 100-line Turkish exercise, validation loss fell from 3.388 to 0.799. A bigram baseline scored 1.257. These figures are measured on the checkpoint selection split. The model is a teaching tool with five tokens of context.",
+    "100 satırlık Türkçe örnekte doğrulama kaybı 3,388’den 0,799’a indi. Yalnız son birime bakan modelin kaybı 1,257 oldu. Aynı veriler en iyi adımı seçmek için de kullanıldı. Model beş birimlik bağlama sahip bir eğitim aracıdır."
+  ],
+  [
+    "izlek-agent",
+    "İzlek",
+    "izlek-agent",
+    "Python,PyTorch,LoRA,Agent Workflows,JavaScript",
+    "train.py",
+    "SmolLM2|LoRA|Controller|Evaluation",
+    "Build a support agent, choose tools and test its behavior on 20 example cases. See when a model proposal is rejected.",
+    "Bir destek ajanı kur, araçlarını seç ve davranışını 20 örnek olayda test et. Modelin teklifinin hangi durumda reddedildiğini gör.",
+    "Disable the draft tool or raise the score threshold. The agent pauses when a proposal violates your settings.",
+    "Taslak aracını kapat veya puan eşiğini yükselt. Öneri ayarlarına uymadığında ajan durur.",
+    "I trained 3,498 output adapter weights on frozen SmolLM2. On 56 synthetic prompts using two unseen formats, tool selection rose from 3 to 54 correct. Both mistakes concerned returns. The demo reads precomputed scores. The local CLI runs the model at each decision.",
+    "SmolLM2’yi sabit tutup çıktı katmanına eklenen 3.498 ağırlığı eğittim. İki yeni kalıpla hazırlanan 56 yapay örnekte doğru araç seçimi 3’ten 54’e yükseldi. İki hata da iade görevinde gerçekleşti. Demo kayıtlı puanları okur. Yerel komut satırı sürümü her kararda modeli çalıştırır."
   ]
 ]

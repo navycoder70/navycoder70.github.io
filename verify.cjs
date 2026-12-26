@@ -183,6 +183,11 @@ const { chromium } = require("playwright-core"),
           assert(await p.isVisible('[data-project="Denge"]'), q);
         }
 
+        await p.fill("#finder", "");
+        for(const name of ["minik-transformer","izlek-agent"]){
+          const demo=p.locator('#featured article a.primary[href="/'+name+'/?lang='+lang+'"]')
+          assert(await demo.isVisible())
+        }
         await p.fill("#finder", "Kovan");
         const kovan = p.locator('#featured article[data-project="Kovan"]');
         assert(await kovan.isVisible());
@@ -197,7 +202,7 @@ const { chromium } = require("playwright-core"),
         await p.fill("#finder", "");
         await p.click("#stack summary");
         await p.click('[data-filter="Python"]');
-        assert.equal(await p.locator("article:visible").count(), 11);
+        assert.equal(await p.locator("article:visible").count(), 12);
         await p.click('[data-filter="All"]');
         await p.click('[data-q="MCP"]');
         assert.equal(await p.locator("#answers a").count(), 3);

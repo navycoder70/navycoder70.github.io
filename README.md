@@ -2,7 +2,7 @@
 
 [English](https://navycoder70.github.io/en/) · [Türkçe](https://navycoder70.github.io/tr/) · [Engineering notes](https://navycoder70.github.io/en/blog/)
 
-Static HTML with progressive enhancement. The 23 entries in catalog.json are a curated allowlist. New repositories are never listed automatically. The root defaults to English without JavaScript. With scripts enabled it honors legacy ?lang=tr and ?lang=en links and fragment anchors.
+Static HTML with progressive enhancement. The 25 entries in catalog.json are a curated allowlist. New repositories are never listed automatically. The root defaults to English without JavaScript. With scripts enabled it honors legacy ?lang=tr and ?lang=en links and fragment anchors.
 
 ## Build and verify
 
