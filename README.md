@@ -32,3 +32,8 @@ Portfolio search returns source-linked excerpts from public cards and work exper
 ## Writing and demo updates
 
 The bilingual notes live in writing/*.md. The static build supports a title, section headings, paragraphs and fenced code blocks. Demo pages under yanki, kitapeka, mola, pulse and motionlab are release copies of the corresponding web/ directories. Each original repository includes local setup, tests and an engineering review. Keep restricted API credentials in the local backend. All five public demos can run without keys. The café data are fictional and speech support depends on the browser.
+## Selected engineering work
+
+The homepage highlights four projects. Share /en/?focus=atlas, /en/?focus=kovan-agents, /en/?focus=orderflow or /en/?focus=git-master. The same parameters work under /tr/. The language switch preserves the selected project. Data and bilingual copy live in selection.cjs.
+
+After editing the selection, run `node sheets.cjs` with playwright-core installed. This rebuilds the static pages and checks that both A4 project summaries fit on one page. Commit the two Mehmet-Ozlu-Projects PDFs with the generated pages. These summaries complement the full résumés.

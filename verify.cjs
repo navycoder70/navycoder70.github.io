@@ -134,6 +134,7 @@ const { chromium } = require("playwright-core"),
           true,
         );
         await go(base);
+        await checkSelection(p,lang);
         assert.equal(await p.locator("article").count(), require("./catalog.json").length);
         assert.equal(await p.locator("#metrics tbody tr").count(), 4);
         assert(
@@ -288,3 +289,19 @@ const { chromium } = require("playwright-core"),
     if (server) server.close();
   }
 })();
+
+async function checkSelection(p,lang){
+ for(const id of ["atlas","kovan-agents","orderflow","git-master"]){
+ await p.locator('[data-focus="'+id+'"]').click()
+ const panel=p.locator('[data-proof]:visible')
+ assert.equal(await panel.count(),1)
+ assert.equal(await panel.getAttribute("data-proof"),id)
+ assert.equal(await panel.locator("a").count(),3)
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ }
+ await p.reload()
+ assert.equal(await p.locator('[data-proof]:visible').getAttribute("data-proof"),"git-master")
+ assert((await p.locator('header .light').getAttribute("href")).endsWith('?focus=git-master'))
+ assert.equal(await p.locator('.sheet').getAttribute('href'),'/Mehmet-Ozlu-Projects-'+lang.toUpperCase()+'.pdf')
+ await p.locator('[data-focus="atlas"]').click()
+}

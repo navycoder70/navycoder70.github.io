@@ -244,7 +244,9 @@ for (const lang of ["en", "tr"]) {
         "</div></div>",
     )
     .join("");
-  const home = `<div class="hero"><div><small>Software Engineer · Applied AI & Machine Learning</small><h1>Mehmet Özlü<span>.</span></h1><p>${summary}</p><div class="actions">${link(ext.live, t("Try Denge", "Denge’yi dene"), "primary")}${link(deep.play, t("AI Playground", "AI atölyesi"))}${link(gh, "GitHub ↗")}<a href="${cv}" download>${t("Résumé", "Özgeçmiş")} ↓</a>${link(linkedin, "LinkedIn ↗")}</div></div><img src="/bosphorus.png" width="1254" height="1254" alt=""></div>
+  const selection = require("./selection.cjs")({t,root,gh,link,cv,linkedin,list,path,demo,atlas});
+  if(process.env.PROJECT_SHEETS==="1") require("./sheets.cjs").enqueue(selection, lang);
+  const home = `${selection.hero}
 <div class="stats">${[
     [years + "+", t("Years in software", "Yıl deneyim")],
     [ext.gain, t("Denge · less unmet demand", "Denge · talep açığında azalma")],

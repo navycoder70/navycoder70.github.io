@@ -662,3 +662,29 @@ if ($("#measure"))
       );
     }
   };
+
+if ($(".samples")) {
+ const selectFocus=(value)=>{
+ const buttons=all("[data-focus]")
+ const choice=buttons.find(a=>a.dataset.focus===value)||buttons[0]
+ for(const a of buttons){
+ if(a===choice)a.setAttribute("aria-current","true")
+ else a.removeAttribute("aria-current")
+ }
+ for(const panel of all("[data-proof]"))panel.hidden=panel.dataset.proof!==choice.dataset.focus
+ const locale=$("header a.light")
+ if(locale)locale.href=(tr?"/en/":"/tr/")+"?focus="+choice.dataset.focus
+ }
+ const syncFocus=()=>selectFocus(new URLSearchParams(location.search).get("focus"))
+ syncFocus()
+ window.addEventListener("popstate",syncFocus)
+ for(const a of all("[data-focus]"))a.addEventListener("click",e=>{
+ if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return
+ e.preventDefault()
+ const url=new URL(location.href)
+ url.searchParams.set("focus",a.dataset.focus)
+ url.hash=""
+ if(url.href!==location.href)history.pushState(null,"",url)
+ selectFocus(a.dataset.focus)
+ })
+}
