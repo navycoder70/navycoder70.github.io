@@ -1,7 +1,13 @@
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict");
 (async () => {
-  const b = await chromium.launch({ channel: process.env.BROWSER || "msedge" });
+  const b = await chromium.launch({
+    channel: process.env.BROWSER || "msedge",
+    args:
+      process.env.GITHUB_ACTIONS && !process.argv[2]
+        ? ["--use-gl=angle", "--use-angle=swiftshader"]
+        : [],
+  });
   try {
     const p = await b.newPage();
     const base = process.argv[2] || "http://127.0.0.1:8988/";
@@ -15,6 +21,12 @@ const { chromium } = require("playwright-core"),
     });
     p.setDefaultTimeout(10000);
     await p.goto(base);
+    console.log(
+      "WebGL2",
+      await p.evaluate(
+        () => !!document.createElement("canvas").getContext("webgl2"),
+      ),
+    );
     await p.waitForSelector("nav a");
     const links = await p
       .locator("nav a")

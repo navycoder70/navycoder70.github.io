@@ -88,7 +88,8 @@ export function robot(ctx) {
         }
         el("msg", "Poz hazır. Bir isim verip öğret.");
       }
-      detect().catch(() => {
+      detect().catch((error) => {
+        console.error("Vision initialization", error.message);
         if (active) el("msg", "Model yüklenemedi. Güncel bir tarayıcı dene.");
       });
     });

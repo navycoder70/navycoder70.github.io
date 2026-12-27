@@ -572,9 +572,13 @@ export function classify(ctx, target) {
         info.append(row);
       }
     }
-    run().catch(() => {
+    run().catch((error) => {
+      console.error("Vision initialization", error.message);
       if (alive && k === serial)
-        el("msg", "Model açılamadı. Ürün adını elle gir.");
+        el(
+          "msg",
+          "Model açılamadı. WebGL desteğini kontrol et veya ürün adını elle gir.",
+        );
     });
   });
 }
