@@ -25,12 +25,15 @@ $("#theme").onclick = () => {
     localStorage.theme = root.dataset.theme;
   } catch {}
 };
-if ($("#demos")) {
-  const expand = () => {
-    if (location.hash === "#demos") $("#demos").open = true;
+if ($("body > main > .profile") && ["#demos","#finder","#matcher","#ask","#metrics","#stack","#featured","#ml","#labs","#education","#creative","#experiments","#retail"].includes(location.hash)) {
+  location.replace((tr ? "/tr/projeler/" : "/en/projects/") + (location.hash==="#demos" ? "" : location.hash));
+}
+if ($("#finder")) {
+  const audiences = {
+    business: "denge atlas mercek pusula ongoru raf rota token orderflow signal nexus izlek-agent kovan-agents".split(" "),
+    tech: "denge atlas mercek pusula ongoru token orderflow signal yanki kitapeka pulse nexus kovan-agents minik-transformer izlek-agent git-master super-lig-predictor".split(" "),
+    learn: "learning arcade orbit mola motionlab ikibilet pati-adasi git-master minik-transformer super-lig-predictor".split(" ")
   };
-  expand();
-  window.addEventListener("hashchange", expand);
   const cards = all("[data-project]");
   let filter = "All";
   function filterCards() {
@@ -41,6 +44,7 @@ if ($("#demos")) {
       b.setAttribute("aria-pressed", String(b.dataset.filter === filter));
     for (const el of cards)
       el.hidden =
+        (audiences[$("#audience").value] && !audiences[$("#audience").value].includes(el.dataset.id || "denge")) ||
         (filter !== "All" &&
           !(filter === "Machine Learning"
             ? /LightGBM|scikit-learn|XGBoost|k-NN/.test(el.dataset.tags)
@@ -60,10 +64,14 @@ if ($("#demos")) {
   for (const b of all("[data-filter]"))
     b.onclick = () => {
       filter = b.dataset.filter;
-      if (filter === "All") $("#finder").value = "";
+      if (filter === "All") {
+        $("#finder").value = "";
+        $("#audience").value = "";
+      }
       filterCards();
     };
-  $("#finder").oninput = filterCards;
+  $("#finder").oninput = $("#audience").onchange = filterCards;
+  filterCards();
   const corpus = cards.map((c) => ({
     name: c.dataset.project,
     href: c.querySelector("h3 a,h2 a").href,
@@ -74,7 +82,7 @@ if ($("#demos")) {
     name: "LC Waikiki",
     tags: ["SQL Server", "Angular", "C#", "Azure DevOps", "DevExtreme", ".NET"],
     body: $("#career").textContent,
-    href: "#experience",
+    href: tr ? "/tr/#experience" : "/en/#experience",
   });
   const normalize = (x) =>
     x
@@ -129,8 +137,8 @@ if ($("#demos")) {
         )
       : /rag|atlas/.test(input)
         ? t(
-            "Atlas recovered 92 of 100 expected passages in the top three with hybrid trigram reranking versus 58 for BM25. This evaluates retrieval only.",
-            "Atlas, 100 soruda beklenen kaynağı BM25 ile 58, hibrit üçlü karakter sıralamasıyla 92 kez ilk üçte buldu. Bu deney yalnızca aramayı ölçer.",
+            "In a synthetic test, Atlas recovered 92 of 100 expected passages in the top three with hybrid trigram reranking versus 58 for BM25. This evaluates retrieval only.",
+            "Atlas, 100 sentetik soruda beklenen kaynağı BM25 ile 58, hibrit üçlü karakter sıralamasıyla 92 kez ilk üçte buldu. Bu deney yalnızca aramayı ölçer.",
           )
         : /ai engineer|yapay zeka|yapay zekâ/.test(input)
           ? t(

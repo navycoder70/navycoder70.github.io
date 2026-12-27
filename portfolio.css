@@ -576,3 +576,9 @@ code b {
   max-width: 48ch;
   font-size: 13px;
 }
+
+.samples .topics { flex-wrap:wrap }
+.audience { display:block; margin:20px 0; font-weight:650 }
+.audience select { display:block; margin-top:6px; max-width:100%; padding:12px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:12px; font:inherit }
+#work {scroll-margin-top:20px}
+#work .launch {margin-top:24px}

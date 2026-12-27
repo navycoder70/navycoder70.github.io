@@ -9,9 +9,18 @@ module.exports = function showcase({
   list,
   path,
   demo,
-  atlas,
+  atlas, ext,
 }) {
   const items = [
+    {
+      id:"denge", name:"Denge", role:"Denge", stack:"LightGBM · Cloudflare D1",
+      live:ext.live, details:ext.casePath, proof:ext.casePath+"#study",
+      evidence:t("Experiment results","Deney sonuçları"),
+      question:t("How should a warehouse split limited stock across 500 stores?", "Depodaki sınırlı stok 500 mağazaya nasıl dağıtılır?"),
+      text:t("I forecast demand and moved surplus stock between stores in the same city. In a 52-week simulation, unmet demand fell by "+ext.gain+" compared with equal allocation.","Talebi tahmin edip aynı şehirdeki mağazalar arasında stok fazlasını aktardım. 52 haftalık simülasyonda talep açığı eşit dağıtıma göre "+ext.gain+" azaldı."),
+      limit:t("Synthetic data. Both plans ship the same weekly quantity from the warehouse.","Sentetik veri. Her iki planda da depo her hafta aynı miktarı sevk ediyor."),
+      flow:[[t("Baseline","Referans"),t("Equal split","Eşit dağıtım"),"500 "+t("stores","mağaza")],["Denge",t("Demand forecast","Talep tahmini"),"LightGBM"]]
+    },
     {
       id: "atlas",
       role: t("AI search", "Arama"),
@@ -21,8 +30,8 @@ module.exports = function showcase({
         "Çalışanlar bir prosedürü kendi sözleriyle bulabilir mi?",
       ),
       text: t(
-        "I combined keyword and semantic search with character trigrams. On 100 test queries, the right passage appeared in the top three 92 times, up from 58 with BM25 alone.",
-        "Anahtar kelime ve anlam aramasına üç karakterlik dizilerle eşleştirme ekledim. 100 test sorusunda doğru metnin ilk üçe girdiği soru sayısı 58’den 92’ye çıktı.",
+        "I combined keyword and semantic search with character trigrams. On 100 synthetic queries, the right passage appeared in the top three 92 times, up from 58 with BM25 alone.",
+        "Anahtar kelime ve anlam aramasına üç karakterlik dizilerle eşleştirme ekledim. 100 sentetik soruda doğru metnin ilk üçe girdiği soru sayısı 58’den 92’ye çıktı.",
       ),
       limit: t(
         "This measures retrieval on a fixed test set. Answer accuracy needs a separate test.",
@@ -63,7 +72,7 @@ module.exports = function showcase({
         "100 kurgusal görevde kararları kurallar belirliyor. Dil modeli kullanılmıyor.",
       ),
       proof: gh + "kovan-agents/blob/637aa97/docs/benchmark.json",
-      evidence: t("300 runs", "300 koşu"),
+      evidence: t("300 simulated runs", "300 simülasyon"),
       flow: [
         [
           t("Initial route", "İlk rota"),
@@ -125,19 +134,14 @@ module.exports = function showcase({
       ],
     },
   ].map((item) => {
+    if(item.id==="denge") return item;
     const a = list.find((x) => x[0] === item.id);
     return { ...item, name: a[1], details: path(item.id), live: demo(a) };
   });
   const file =
     "/Mehmet-Ozlu-Projects-" + root.slice(1, 3).toUpperCase() + ".pdf";
-  const intro = t(
-    "I build retail planning software at LC Waikiki with .NET, Angular and SQL Server. In my independent projects, I test how search, forecasting and software agents perform when inputs change.",
-    "LC Waikiki’de .NET, Angular ve SQL Server ile perakende planlama uygulamaları geliştiriyorum. Kişisel projelerimde arama, tahmin ve ajan sistemlerinin değişen koşullarda nasıl sonuç verdiğini ölçüyorum.",
-  );
-  const role = t(
-    "Software Engineer · Applied AI",
-    "Yazılım Mühendisi · Uygulamalı Yapay Zekâ",
-  );
+  const intro = t("Building AI-powered products for retail, operations and enterprise decision-making.","Perakende, operasyon ve kurumsal karar süreçleri için yapay zekâ destekli ürünler geliştiriyorum.");
+  const role = "Software Engineer | Applied AI & Intelligent Systems";
   const available = t(
     "Open to remote engineering roles",
     "Uzaktan çalışma fırsatlarına açığım",

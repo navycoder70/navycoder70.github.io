@@ -46,11 +46,12 @@ for (const lang of ["en", "tr"]) {
     last = ml.folds.at(-1),
     gain = Math.round(100 * (1 - last.LightGBM.mae / last.Seasonal.mae));
   const metrics = [
-    pct(atlas.report["Hybrid + trigrams"].hits) + " Recall@3",
-    sql.passed + "/" + sql.total + t(" SQL checks", " SQL kontrolü"),
-    t("1 timeout · 2/2 recovered", "Tek zaman aşımı · 2/2 kurtarıldı"),
-    pct(gain) + t(" lower MAE", " MAE azalması"),
+    pct(atlas.report["Hybrid + trigrams"].hits) + " Recall@3" + t(" · synthetic test"," · sentetik test"),
+    sql.passed + "/" + sql.total + t(" SQL checks", " SQL kontrolü") + t(" · synthetic test"," · sentetik test"),
+    t("1 timeout · 2/2 recovered", "Tek zaman aşımı · 2/2 kurtarıldı") + t(" · synthetic test"," · sentetik test"),
+    pct(gain) + t(" lower forecast MAE · synthetic backtest", " MAE azalması · sentetik tahmin testi"),
   ];
+  const archive = root + prefix + "/";
   const duo = "/arcade/duo/?lang=" + lang;
   const text = (a, i) => a[i + Number(tr)],
     slug = (a) => a[0],
@@ -99,7 +100,7 @@ for (const lang of ["en", "tr"]) {
         : {
             "@type": route.endsWith("/blog/")
               ? "Blog"
-              : route.endsWith("/solutions/") || route.endsWith("/dashboard/") || route.endsWith("/playground/")
+              : route === archive || route.endsWith("/solutions/") || route.endsWith("/dashboard/") || route.endsWith("/playground/")
                 ? "CollectionPage"
                 : "TechArticle",
             name: title,
@@ -108,8 +109,8 @@ for (const lang of ["en", "tr"]) {
     const html = `<!DOCTYPE html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Mehmet Özlü</title>
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${host + route}"><link rel="alternate" hreflang="tr" href="${host + tu}"><link rel="alternate" hreflang="en" href="${host + en}">
 <meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + (route.includes("/solutions/") ? "/showcase/excel.png" : img(project?.[0] || "bosphorus"))}"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route.includes("/solutions/") ? '<link rel="stylesheet" href="/solutions.css">' : ""}${route === root ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>
-<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root,t("Home","Ana Sayfa"))}${link(root+"solutions/",t("Business solutions","Kurumsal Çözümler"))}${link(root+"playground/","AI Lab")}${link(root+"#work",t("Projects","Projeler"))}${route === root ? link(duo,t("Play together","İki kişilik oyunlar")) : ""}${link(root+"blog/",t("Writing","Teknik Yazılar"))}${link(root+"#experience",t("About","Hakkımda"))}${link(root+"#contact",t("Contact","İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route.includes("/solutions/") ? '<link rel="stylesheet" href="/solutions.css">' : ""}${route === archive ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>
+<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root,t("Home","Ana Sayfa"))}${link(root+"solutions/",t("Business solutions","Kurumsal Çözümler"))}${link(root+"playground/","AI Lab")}${link(archive,t("Projects","Projeler"))}${link(root+"blog/",t("Writing","Teknik Yazılar"))}${link(root+"#experience",t("About","Hakkımda"))}${link(root+"#contact",t("Contact","İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
 <main>${body}</main><footer id="contact"><h2>${t("Get in touch", "İletişim")}</h2><p>${t("Open to remote software engineering and applied AI roles.", "Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.")}</p><div class="actions">${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}${link(cv, t("View résumé", "Özgeçmişi gör"))}</div></footer></body></html>`;
     write(route, html);
     urls.push(host + route);
@@ -147,7 +148,7 @@ for (const lang of ["en", "tr"]) {
   function card(a) {
     const i = list.indexOf(a),
       [id, name, repo] = a;
-    return `<article data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${ext.label(i === 13 ? 2 : 1)} · ${tags(a).slice(0, 4).map(label).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { "minik-transformer":t("1,808 weights · Turkish sample","1.808 ağırlık · Türkçe örnek"), "izlek-agent":t("54/56 · synthetic tool choices","54/56 · yapay araç seçimi testi"), arcade: t("3 online games · 9 solo puzzles","3 çevrimiçi oyun · 9 solo bulmaca"), "kovan-agents": t("5 agents · 100 scenarios","5 ajan · 100 senaryo"), "git-master": t("40 lessons · 12 scenarios", "40 ders · 12 senaryo"), yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), "pati-adasi": t("3 agents · 5 goals", "3 ajan · 5 hedef"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : id === "izlek-agent" ? t("Cached model scores · live CLI", "Kayıtlı model puanları · yerel çıkarım") : id === "arcade" ? t("Room codes · Two players","Oda kodu · İki oyuncu") : id === "ikibilet" ? t("Browser storage", "Tarayıcı depolaması") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
+    return `<article data-id="${id}" data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${ext.label(i === 13 ? 2 : 1)} · ${tags(a).slice(0, 4).map(label).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { "minik-transformer":t("1,808 weights · Turkish sample","1.808 ağırlık · Türkçe örnek"), "izlek-agent":t("54/56 · synthetic tool choices","54/56 · yapay araç seçimi testi"), arcade: t("3 online games · 9 solo puzzles","3 çevrimiçi oyun · 9 solo bulmaca"), "kovan-agents": t("5 agents · 100 scenarios","5 ajan · 100 senaryo"), "git-master": t("40 lessons · 12 scenarios", "40 ders · 12 senaryo"), yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), "pati-adasi": t("3 agents · 5 goals", "3 ajan · 5 hedef"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : id === "izlek-agent" ? t("Cached model scores · live CLI", "Kayıtlı model puanları · yerel çıkarım") : id === "arcade" ? t("Room codes · Two players","Oda kodu · İki oyuncu") : id === "ikibilet" ? t("Browser storage", "Tarayıcı depolaması") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
   }
   function group(id, title, arr) {
     return (
@@ -168,18 +169,14 @@ for (const lang of ["en", "tr"]) {
     [...list.slice(9, 12), list[14]],
     list.slice(15).filter(a=>!["minik-transformer","izlek-agent"].includes(a[0]) && a[0]!=="kovan-agents" && a[0]!=="git-master" && a[0]!=="nexus" && a[0]!=="super-lig-predictor"),
   ];
-  const today = new Date(),
-    years = Math.floor(
-      (15 + (today.getUTCFullYear() - 2021) * 12 + today.getUTCMonth() - 1) /
-        12,
-    );
+
   const summary = t(
     "I’ve built enterprise software and data systems since 2019. At LC Waikiki, I develop retail planning applications. My independent projects explore retrieval, AI agents, text-to-SQL and demand forecasting through reproducible experiments.",
     "2019’dan bu yana kurumsal yazılım ve veri sistemleri geliştiriyorum. LC Waikiki’de perakende planlama uygulamaları üzerine çalışıyorum. Kişisel projelerimde RAG, yapay zekâ ajanları, doğal dilden SQL üretimi ve talep tahmini sistemleri tasarlıyor, geliştiriyor ve ölçüyorum.",
   );
   const experience = t(
-    "I build tools for retail teams to plan store capacity, process bulk Excel imports, manage approvals and automate reports. I migrate desktop workflows to Angular and DevExtreme, build C# REST APIs and tune SQL Server queries. I manage releases in Azure DevOps and help colleagues adopt GitHub Copilot and Cursor.",
-    "Perakende planlama ekipleri için mağaza kapasitesini izleyen uygulamalar geliştiriyorum. Excel’den gelen toplu verilerin işlenmesi, onay adımları ve otomatik raporlama üzerinde çalışıyorum. Masaüstü süreçlerini Angular ve DevExtreme ile web’e taşıyorum. C# REST API’leri geliştiriyor, SQL Server sorgularını iyileştiriyorum. Azure DevOps üzerinden sürümleri yönetiyor, ekibin GitHub Copilot ve Cursor kullanımına destek oluyorum.",
+    "At LC Waikiki, I move store planning workflows from desktop applications to the web. Planners can review store capacity, import Excel files in bulk and follow approvals. I automate recurring reports and build the Angular and DevExtreme interfaces, C# REST APIs and SQL Server queries behind these workflows.",
+    "LC Waikiki’de mağaza planlama süreçlerini masaüstünden web’e taşıyorum. Planlama ekipleri mağaza kapasitesini inceleyebiliyor, Excel verilerini toplu aktarabiliyor ve onay adımlarını takip edebiliyor. Düzenli raporları otomatikleştiriyor, bu süreçlerin Angular ve DevExtreme ekranlarını, C# servislerini ve SQL Server sorgularını geliştiriyorum.",
   );
   const categories = [
     [
@@ -247,14 +244,14 @@ for (const lang of ["en", "tr"]) {
         "</div></div>",
     )
     .join("");
-  const selection = require("./selection.cjs")({t,root,gh,link,cv,linkedin,list,path,demo,atlas});
+  const selection = require("./selection.cjs")({ext,t,root,gh,link,cv,linkedin,list,path,demo,atlas});
   if(process.env.PROJECT_SHEETS==="1") require("./sheets.cjs").enqueue(selection, lang);
   const home = `${selection.hero}
 <div class="stats">${[
-    [years + "+", t("Years in software", "Yıl deneyim")],
-    [ext.gain, t("Denge · less unmet demand", "Denge · talep açığında azalma")],
-    [pct(atlas.report["Hybrid + trigrams"].hits), "Atlas · Recall@3"],
-    [pct(gain), t("Lower forecast MAE", "Tahmin hatasında azalma")],
+    ["2019", t("Started in software", "Yazılım kariyerimin başlangıcı")],
+    [ext.gain, t("Denge · less unmet demand · 52 simulated weeks", "Denge · talep açığında azalma · 52 sentetik hafta")],
+    [pct(atlas.report["Hybrid + trigrams"].hits), t("Atlas · Recall@3 · 100 synthetic queries", "Atlas · Recall@3 · 100 sentetik soru")],
+    [pct(gain), t("Öngörü · lower MAE · 12 synthetic weeks", "Öngörü · MAE azalması · 12 sentetik hafta")],
   ]
     .map(
       ([n, label], i) =>
@@ -271,8 +268,8 @@ for (const lang of ["en", "tr"]) {
         "</div>",
     )
     .join("")}</div>
-<p class="fine">${t("Synthetic evaluation · 100 retrieval questions · LightGBM vs seasonal MAE over the last 12 weeks · Denge v2 · 52 simulated weeks.", "Sentetik deneyler · 100 belge arama sorusu · Son 12 haftada mevsimsel referansa göre LightGBM hatası · Denge v2 · 52 sentetik hafta")}</p><details id="demos"><summary>${t("All demos", "Tüm demolar")} ↗</summary><div class="actions">${link(ext.live, "Denge v2")}${link(deep.play, t("AI Playground", "Yapay zekâ atölyesi"))}${list.map((a) => link(demo(a), a[1])).join("")}</div></details>
-<div id="work"><label for="finder">${t("Search projects", "Proje ara")}<input id="finder" type="search" placeholder="Atlas, Angular, MCP…"></label><p id="count" role="status"></p><div class="actions"><button data-filter="All">${t("All", "Hepsi")}</button>${quick.map((k) => '<button data-filter="' + k + '">' + (k === "ASP.NET Core" ? ".NET" : label(k)) + "</button>").join("")}</div><details id="stack"><summary>${t("All technologies", "Tüm teknolojiler")}</summary>${buttons}<p>LC Waikiki · DevExtreme · Azure DevOps · Jira</p><div id="matches" aria-live="polite"></div></details>
+<p class="fine">${t("Mean absolute error (MAE) in the last 12 weeks of the synthetic backtest fell from " + fmt(last.Seasonal.mae) + " units with the seasonal baseline to " + fmt(last.LightGBM.mae) + " with LightGBM.", "Sentetik testin son 12 haftasında ortalama mutlak hata (MAE), mevsimsel yöntemde " + fmt(last.Seasonal.mae) + " adetken LightGBM ile " + fmt(last.LightGBM.mae) + " adede indi.")}</p>
+<div id="work"><label class="audience">${t("Who is exploring?","Hangi açıdan incelemek istiyorsun?")}<select id="audience"><option value="">${t("All audiences","Tüm projeler")}</option><option value="business">${t("Business & operations","İş ve operasyon ekipleri")}</option><option value="tech">${t("Engineering & AI","Yazılım ve yapay zekâ ekipleri")}</option><option value="learn">${t("Learning & games","Öğrenme ve oyunlar")}</option></select></label><label for="finder">${t("Search projects", "Proje ara")}<input id="finder" type="search" placeholder="Atlas, Angular, MCP…"></label><p id="count" role="status"></p><div class="actions"><button data-filter="All">${t("All", "Hepsi")}</button>${quick.map((k) => '<button data-filter="' + k + '">' + (k === "ASP.NET Core" ? ".NET" : label(k)) + "</button>").join("")}</div><details id="stack"><summary>${t("All technologies", "Tüm teknolojiler")}</summary>${buttons}<p>LC Waikiki · DevExtreme · Azure DevOps · Jira</p><div id="matches" aria-live="polite"></div></details>
 ${group("featured", t("Featured AI engineering", "Öne çıkan yapay zekâ projeleri"), groups[0])}
 <section id="ask"><small>${t("Ask Mehmet", "Mehmet’e sor")}</small><h2>${t("What would you like to know?", "Neyi merak ediyorsun?")}</h2><p>${t("Local answers with sources. History stays on this page.", "Kaynaklı yerel yanıtlar. Soru geçmişi bu sayfada tutulur.")}</p><form><input maxlength="180" aria-label="${t("Question", "Soru")}" required placeholder="${t("Which projects use Python?", "Hangi projelerde Python kullandın?")}"><button class="primary">${t("Ask", "Sor")}</button></form><div class="actions">${["Python", "RAG", "SQL Server", "MCP", "AI Engineer"].map((q) => '<button data-q="' + q + '">' + q + "</button>").join("")}</div><div id="answers" aria-live="polite"></div></section>
 ${group("ml", t("Machine learning & data science", "Makine öğrenmesi ve veri bilimi"), groups[1])}
@@ -302,68 +299,31 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
         ),
       ]),
   )}<p>${t("Snapshots of successful runs. Each project links to the underlying data and measurement method.", "Başarılı çalıştırmaların kayıtları. Her projede ölçüm yöntemine ve ham verilere ulaşabilirsin.")}</p></section>
-<section id="experience"><small>2019 — ${t("Present", "Bugün")}</small><h2>${t("Experience", "Deneyim")}</h2><h3>LC Waikiki</h3><b>Application Development Engineer · 02/2021 — ${t("Present", "Bugün")}</b><p id="career">${experience}</p><h3>Sporzy</h3><b>Mobile Developer · 09/2019 — 11/2020</b><p>${t("Built and shipped an Ionic 5 and Firebase app connecting athletes with coaches.", "Sporcuları antrenörlerle buluşturan uygulamayı Ionic 5 ve Firebase ile geliştirip yayımladım.")}</p><h3>${t("Galatasaray University", "Galatasaray Üniversitesi")}</h3><p>${t("BSc Computer Engineering", "Bilgisayar Mühendisliği Lisans")} · 2016 — 2021</p><details><summary>${t("Résumé preview", "Özgeçmiş önizlemesi")}</summary><iframe loading="lazy" src="${cv}" title="CV"></iframe></details></section>`;
+<section id="experience"><small>2019 — ${t("Present", "Bugün")}</small><h2>${t("Experience", "Deneyim")}</h2><h3>LC Waikiki</h3><b>Application Development Engineer · 02/2021 — ${t("Present", "Bugün")}</b><p id="career">${experience}</p><h3>Sporzy</h3><b>Mobile Developer · 09/2019 — 11/2020</b><p>${t("Built and shipped an Ionic 5 and Firebase app connecting athletes with coaches.", "Sporcuları antrenörlerle buluşturan uygulamayı Ionic 5 ve Firebase ile geliştirip yayımladım.")}</p><h3>${t("Galatasaray University", "Galatasaray Üniversitesi")}</h3><p>${t("BSc Computer Engineering", "Bilgisayar Mühendisliği Lisans")} · 2016 — 2021</p><h3>${t("Technical skills","Teknik yetkinlikler")}</h3><p>.NET · Angular · SQL Server · Python · FastAPI · LightGBM · LangGraph · Docker · Azure DevOps</p><details><summary>${t("Résumé preview", "Özgeçmiş önizlemesi")}</summary><iframe loading="lazy" src="${cv}" title="CV"></iframe></details></section>`;
   const cut = (start, end) =>
     home.slice(home.indexOf(start), home.indexOf(end, home.indexOf(start)));
   require("./solutions.cjs")({t,root,link,linkedin,page});
   require("./excelpilot.cjs")({page,t,root,link});
   const dashboard = root + "dashboard/";
-  const front =
-    home.slice(0, home.indexOf('<section id="ask"')) +
+  const front = home.slice(0,home.indexOf('<div id="work"')) +
+    '<div class="actions" id="work">' +
+    link(archive,t("Browse all projects","Tüm projeleri incele") + " →","primary") +
+    link(archive+"#matcher", t("Match a job","İlan eşleştir")) +
+    link(dashboard,t("Engineering dashboard","Mühendislik paneli")) + "</div>" +
+    home.slice(home.indexOf('<section id="experience"'));
+  page(root,selection.role,summary,front);
+  const title=t("Project archive","Proje arşivi");
+  const desc=t("Filter working demos by audience and technology.","Demoları hedef kitleye ve teknolojiye göre filtrele.");
+  page(archive,title,desc,
+    "<h1>"+title+"</h1><p>"+desc+"</p>" +
+    cut('<div id="work"', '<section id="featured"') + ext.feature +
+    cut('<section id="featured"', '<section id="ask"') +
+    cut('<section id="ml"', '<section id="metrics"') +
     cut('<section id="metrics"', '<section id="experience"') +
-    '<div class="actions">' +
-    link(
-      dashboard,
-      t("Engineering dashboard", "Mühendislik paneli"),
-      "primary",
-    ) +
-    link(root+"solutions/excelpilot/",t("How ExcelPilot works","ExcelPilot nasıl çalışır?")) +
-    link(root+"solutions/",t("Explore business solutions","Kurumsal çözümleri incele")) +
-    link("/nexus/", t("Open Nexus ↗","Nexus’u aç ↗")) +
-    link("#matcher", t("Match a job", "İlan eşleştir")) +
-    "</div>" +
-    "<section><h2>" +
-    t("Try the demos", "Canlı deneyler") +
-    '</h2><div class="actions">' +
-    groups[0].map((a) => link(demo(a), a[1])).join("") +
-    "</div></section>" +
-    ext.matcher +
-    cut('<section id="ask"', '<section id="ml"') +
-    ext.architecture +
-    ext.journey +
-    "<section><h2>" +
-    t("System architecture", "Sistem mimarileri") +
-    "</h2>" +
-    groups[0]
-      .map(
-        (a) =>
-          "<p>" +
-          link(path(a[0]) + "#architecture", a[1] + " ↗") +
-          " · " +
-          a[5].replaceAll("|", " → ") +
-          "</p>",
-      )
-      .join("") +
-    "</section>" +
-    home.slice(home.indexOf('<section id="experience"')) +
-    "<section><h2>" +
-    t("Technical skills", "Teknik yetkinlikler") +
-    "</h2><p>.NET · SQL Server · Angular · Python · FastAPI · LangGraph · LightGBM · Docker</p>" +
-    link(root + "blog/", t("Read engineering notes", "Teknik yazıları oku")) +
-    "</section>" +
-    cut('<section id="ml"', '<section id="metrics"');
-  page(
-    root,
-    "Software Engineer · Applied AI & Machine Learning",
-    summary,
-    front
-      .replace('<div id="work"', ext.feature + '<div id="work"')
-      .replace(
-        '<section id="ask"',
-        '<section id="retail"><small>' +
-          t("New experiments", "Yeni deneyler") +
-          "</small><h2>" +
-          t("Retail AI laboratory", "Perakende yapay zekâ laboratuvarı") +
+    ext.matcher + cut('<section id="ask"', '<section id="ml"') +
+    ext.architecture + ext.journey +
+    '<section id="retail"><h2>' + t("Retail AI laboratory", "Perakende yapay zekâ laboratuvarı") +
+
           "</h2><p>" +
           t(
             "Research archive · Denge v1 uses CP-SAT for one item in one week. The live v2 service tests eight variants over 52 weeks.",
@@ -379,9 +339,10 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
               ),
             )
             .join("") +
-          '</div></section><section id="ask"',
-      ),
+          '</div></section><p id="career" hidden>' + experience + '</p>'
   );
+
+
   const mlrows = ml.folds.flatMap((row) =>
     ["Seasonal", "LightGBM", "XGBoost"].map((model) => [
       row.origin + 1 + "–" + (row.origin + 12),

@@ -15,16 +15,16 @@ function sheet({ items, intro, role, linkedin, gh, cv, available }, lang) {
  @font-face{font-family:Inter;src:url(data:font/woff2;base64,${font("latin-ext")});unicode-range:U+0100-024F;font-weight:100 900}
  @page{size:A4;margin:0}
  *{box-sizing:border-box}
- body{margin:0;background:#fffef9;color:#112f40;font:14px/1.45 Inter,sans-serif;print-color-adjust:exact}
- header{background:#112f40;color:white;padding:40px 49px 30px}
+ body{margin:0;background:#fffef9;color:#112f40;font:13px/1.34 Inter,sans-serif;print-color-adjust:exact}
+ header{background:#112f40;color:white;padding:24px 44px 18px}
  h1,h2,p{margin:0}h1{font:48px/1.1 Georgia;margin:7px 0 12px}
  small{font-size:12px;letter-spacing:.6px;font-weight:660}
  header small,header a{color:#93f1ce}
  header p{color:#e6f0f4;margin-bottom:14px}
  main{padding:0 49px}
- section{padding:15px 0;border-bottom:1px solid #ccd6da}
+ section{padding:9px 0;border-bottom:1px solid #ccd6da}
  .row{display:flex;justify-content:space-between;align-items:baseline}
- h2{font:29px Georgia}section small{color:#205781;letter-spacing:0}
+ h2{font:24px Georgia}section small{color:#205781;letter-spacing:0}
  section p{margin:5px 0;color:#243e50}
  .note{color:#425d6a;font-size:13px}
  a{font-size:13px;text-decoration:none;font-weight:650;margin-right:16px;color:#12599c}

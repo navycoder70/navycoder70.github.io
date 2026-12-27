@@ -134,12 +134,24 @@ const { chromium } = require("playwright-core"),
           true,
         );
         await go(base);
+        assert.equal(await p.locator('[data-proof]:visible').getAttribute('data-proof'),'denge');
+        assert.equal(await p.locator('nav a').count(),7);
+        assert.equal(await p.locator('[data-proof]').count(),5);
+        assert.equal(await p.locator('[data-project]').count(),0);
+        assert.match(await p.innerText('.stats'),/MAE/);
         await checkSelection(p,lang);
+        assert((await p.getAttribute("iframe","src")).includes("Mehmet-Ozlu-AI-"));
+        await go(prefix);
+        await p.selectOption('#audience','business');
+        assert(await p.isVisible('[data-project="Denge"]'));
+        assert(!(await p.isVisible('[data-id="git-master"]')));
+        await p.selectOption('#audience','learn');
+        assert(!(await p.isVisible('[data-project="Denge"]')));
+        assert(await p.isVisible('[data-id="git-master"]'));
+        await p.selectOption('#audience','');
         assert.equal(await p.locator("article").count(), require("./catalog.json").length);
         assert.equal(await p.locator("#metrics tbody tr").count(), 4);
-        assert(
-          (await p.getAttribute("iframe", "src")).includes("Mehmet-Ozlu-AI-"),
-        );
+
         await p.click("#example");
         assert((await p.innerText("#evidence")).includes("Kubernetes"));
         assert.equal(await p.locator("#evidence a").count(), 9);
@@ -221,6 +233,7 @@ const { chromium } = require("playwright-core"),
           document.querySelector("#timing").textContent.includes("200"),
         );
         await go(base + "playground/");
+        assert(await p.isVisible('a[href="/arcade/duo/?lang='+lang+'"]'));
         await p.waitForSelector("#nxdata tbody tr");
         assert.equal(await p.locator("#nxdata tbody tr").count(), 20);
         await p.fill("#nxrate", "3");
@@ -285,6 +298,8 @@ const { chromium } = require("playwright-core"),
     }
     const nojs = await b.newPage({ javaScriptEnabled: false });
     await nojs.goto(root + "/tr/");
+    assert.equal(await nojs.locator("[data-proof]").count(),5);
+    await nojs.goto(root + "/tr/projeler/");
     assert.equal(await nojs.locator("article").count(), require("./catalog.json").length);
     await p.goto(root + "/?lang=tr#work", { waitUntil: "commit" });
     await p.waitForURL("**/tr/#work");
@@ -296,7 +311,7 @@ const { chromium } = require("playwright-core"),
 })();
 
 async function checkSelection(p,lang){
- for(const id of ["atlas","kovan-agents","orderflow","git-master"]){
+ for(const id of ["denge","atlas","kovan-agents","orderflow","git-master"]){
  await p.locator('[data-focus="'+id+'"]').click()
  const panel=p.locator('[data-proof]:visible')
  assert.equal(await panel.count(),1)
