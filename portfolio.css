@@ -520,61 +520,66 @@ code b {
 
 .scores span{color:inherit}.samples .scope{font-size:13px;color:#bad1da;border-left:2px solid #7ecfb4;padding-left:10px;margin:-6px 0 17px;line-height:1.5}
 
-.traffic {
-  border: 0;
-  padding: 0;
+.now {
   width: fit-content;
-  margin-top: 14px;
-  font-size: 12px;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-.traffic summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  cursor: pointer;
+  max-width: 100%;
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--ink);
   background: var(--soft);
   border: 1px solid var(--line);
-  padding: 5px 11px;
   border-radius: 16px;
-  font-weight: 500;
+  padding: 6px 12px;
 }
-.traffic summary::-webkit-details-marker {
-  display: none;
+p.note {
+  max-width: 72ch;
+  margin: 4px 0 18px;
+  font-size: 15px;
+  line-height: 1.55;
 }
-.traffic summary:before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  background: var(--line);
-  border-radius: 50%;
-  margin-right: 3px;
+.reading-note a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
 }
-.traffic[data-ready] summary:before {
-  background: #18a478;
-  box-shadow: 0 0 0 3px #18a47818;
+.reading-note a:hover {
+  border-bottom-color: var(--blue);
 }
-.traffic b {
-  color: var(--ink);
-  font-weight: 800;
+.career-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
 }
-.traffic i {
-  height: 12px;
-  border-left: 1px solid var(--line);
-  margin: 0 5px;
+.career-flow div {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: var(--soft);
 }
-.traffic small {
-  font-size: 14px;
-  margin-left: 3px;
+.career-flow span {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--blue);
 }
-.traffic div {
-  padding: 10px 6px 0;
-  max-width: 48ch;
-  font-size: 13px;
+.career-flow b {
+  display: block;
+  margin: 4px 0;
+}
+.career-flow p {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+  max-width: none;
+}
+@media (max-width: 760px) {
+  .career-flow {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .samples .topics { flex-wrap:wrap }
@@ -586,3 +591,14 @@ code b {
 .studio{background:var(--soft);border-radius:20px;padding:clamp(18px,3vw,34px);margin:22px 0;border:1px solid var(--line)}
 .studio h2{margin:10px 0}
 .studio small{font-weight:700;letter-spacing:1px;color:var(--blue)}
+
+#selection{scroll-margin-top:20px}
+.samples .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.reading-note{padding:22px 25px;margin:22px 0;background:var(--soft);border-left:4px solid var(--blue);border-radius:0 14px 14px 0}
+.reading-note h2{font-size:clamp(19px,2.1vw,25px);margin:6px 0 10px;line-height:1.25;letter-spacing:-.03em}
+.reading-note small,.reading-note a{color:var(--blue);font-weight:700}
+.reading-note .note{margin-bottom:10px}
+.planning h4{margin-bottom:0;font-size:17px}
+.planning{margin-bottom:28px}
+.planning small{color:var(--text)}
+@media(max-width:480px){.reading-note{padding:15px}.career-flow{grid-template-columns:1fr;gap:8px}.career-flow span{display:inline;margin-right:10px}.career-flow b{display:inline}.career-flow p{margin-top:4px}}

@@ -9,7 +9,7 @@ module.exports = function showcase({
   list,
   path,
   demo,
-  atlas, ext,
+  atlas, ext, last, gain, pct, fmt,
 }) {
   const items = [
     {
@@ -54,6 +54,20 @@ module.exports = function showcase({
           )
           .join("") +
         "</div>",
+    },
+    {
+      id: "ongoru",
+      role: "Öngörü",
+      stack: "LightGBM · MAE",
+      question: t("How much did the forecast improve over a seasonal baseline?", "LightGBM tahmin hatasını ne kadar azalttı?"),
+      text: t("LightGBM reduced mean absolute error (MAE) by "+pct(gain)+" against the seasonal baseline.", "LightGBM, mevsimsel yönteme göre ortalama mutlak hatayı (MAE) "+pct(gain)+" azalttı."),
+      limit: t("Synthetic backtest over the final 12 weeks. The result describes this window only.", "Sentetik verinin son 12 haftasında yapılan geriye dönük test. Sonuç bu dönemle sınırlı."),
+      proof: "/evidence/forecast.json",
+      evidence: t("Test data","Test verisi"),
+      flow: [
+        [t("Seasonal baseline","Mevsimsel yöntem"),fmt(last.Seasonal.mae),t("units","adet")],
+        ["LightGBM",fmt(last.LightGBM.mae),t("units","adet")],
+      ],
     },
     {
       id: "kovan-agents",
@@ -149,7 +163,7 @@ module.exports = function showcase({
   const hero = `<div class="hero profile"><div class="intro"><small>${role}</small><h1>Mehmet Özlü<span>.</span></h1><p>${intro}</p><div class="availability">${available}</div>
  <div class="actions">${link(cv, t("View résumé", "Özgeçmiş"), "primary")}${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}</div>
  <a class="sheet" href="${file}" download>${t("Selected work · One-page PDF", "Seçili projeler · Tek sayfalık PDF")} ↓</a></div>
- <div class="samples"><div class="topics" aria-label="${t("Choose a focus", "İlgi alanı seç")}">${items.map((x, i) => '<a href="?focus=' + x.id + '" data-focus="' + x.id + '" ' + (!i ? 'aria-current="true"' : "") + ">" + x.role + "</a>").join("")}</div>
+ <div class="samples" id="selection"><div class="topics" aria-label="${t("Choose a focus", "İlgi alanı seç")}">${items.map((x, i) => '<a href="?focus=' + x.id + '" data-focus="' + x.id + '" ' + (!i ? 'aria-current="true"' : "") + ">" + x.role + "</a>").join("")}</div>
  <div aria-live="polite">${items
    .map(
      (

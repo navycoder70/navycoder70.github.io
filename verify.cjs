@@ -136,9 +136,16 @@ const { chromium } = require("playwright-core"),
         await go(base);
         assert.equal(await p.locator('[data-proof]:visible').getAttribute('data-proof'),'denge');
         assert.equal(await p.locator('nav a').count(),7);
-        assert.equal(await p.locator('[data-proof]').count(),5);
+        assert.equal(await p.locator('[data-proof]').count(),6);
         assert.equal(await p.locator('[data-project]').count(),0);
         assert.match(await p.innerText('.stats'),/MAE/);
+        assert.equal(await p.locator('.reading-note').count(),1);
+        assert.match(await p.innerText('.reading-note'),/92.*80/s);
+        assert.match(await p.innerText('.reading-note'),/12/);
+        assert.equal(await p.locator('.career-flow div').count(),4);
+        assert.equal(await p.locator('.now').count(),1);
+        assert.equal(await p.locator('.traffic').count(),0);
+        assert.equal(await p.getAttribute('#contact a[href^="mailto"]','href'),'mailto:mehmetozlu0@gmail.com');
         await checkSelection(p,lang);
         assert((await p.getAttribute("iframe","src")).includes("Mehmet-Ozlu-AI-"));
         await go(prefix);
@@ -300,7 +307,7 @@ const { chromium } = require("playwright-core"),
     }
     const nojs = await b.newPage({ javaScriptEnabled: false });
     await nojs.goto(root + "/tr/");
-    assert.equal(await nojs.locator("[data-proof]").count(),5);
+    assert.equal(await nojs.locator("[data-proof]").count(),6);
     await nojs.goto(root + "/tr/projeler/");
     assert.equal(await nojs.locator("article").count(), require("./catalog.json").length);
     await p.goto(root + "/?lang=tr#work", { waitUntil: "commit" });
@@ -313,12 +320,13 @@ const { chromium } = require("playwright-core"),
 })();
 
 async function checkSelection(p,lang){
- for(const id of ["denge","atlas","kovan-agents","orderflow","git-master"]){
+ for(const id of ["denge","atlas","ongoru","kovan-agents","orderflow","git-master"]){
  await p.locator('[data-focus="'+id+'"]').click()
  const panel=p.locator('[data-proof]:visible')
  assert.equal(await panel.count(),1)
  assert.equal(await panel.getAttribute("data-proof"),id)
  assert.equal(await panel.locator("a").count(),3)
+ if(id==="ongoru")assert.match(await panel.innerText(),/8[.,]323.*4[.,]572.*45/s)
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  }
  await p.reload()

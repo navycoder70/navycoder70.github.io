@@ -9,6 +9,7 @@ const fs = require("fs"),
 const host = "https://navycoder70.github.io",
   gh = "https://github.com/navycoder70/",
   linkedin = "https://www.linkedin.com/in/mehmet-%C3%B6zl%C3%BC-88b704173/";
+const email = "mehmetozlu0@gmail.com";
 const urls = [];
 const img = (id) => "/" + (id === "ongoru" ? "bosphorus" : id) + ".png";
 const write = (path, str) => {
@@ -110,8 +111,8 @@ for (const lang of ["en", "tr"]) {
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${host + route}"><link rel="alternate" hreflang="tr" href="${host + tu}"><link rel="alternate" hreflang="en" href="${host + en}">
 <meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + (route.includes("/solutions/") ? "/showcase/excel.png" : img(project?.[0] || "bosphorus"))}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route.includes("/solutions/") ? '<link rel="stylesheet" href="/solutions.css">' : ""}${route === archive ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>
-<body><header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root,t("Home","Ana Sayfa"))}${link(root+"solutions/",t("Business solutions","Kurumsal Çözümler"))}${link(root+"playground/","AI Lab")}${link(archive,t("Projects","Projeler"))}${link(root+"blog/",t("Writing","Teknik Yazılar"))}${link(root+"#experience",t("About","Hakkımda"))}${link(root+"#contact",t("Contact","İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
-<main>${body}</main><footer id="contact"><h2>${t("Get in touch", "İletişim")}</h2><p>${t("Open to remote software engineering and applied AI roles.", "Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.")}</p><div class="actions">${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}${link(cv, t("View résumé", "Özgeçmişi gör"))}</div></footer></body></html>`;
+<body>${route === root ? '<p class="now">' + t("This month I’m checking how often Atlas ranks the right source first.", "Bu ay Atlas’ta doğru kaynağın ne sıklıkla ilk sıraya çıktığını inceliyorum.") + "</p>" : ""}<header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root,t("Home","Ana Sayfa"))}${link(root+"solutions/",t("Business solutions","Kurumsal Çözümler"))}${link(root+"playground/","AI Lab")}${link(archive,t("Projects","Projeler"))}${link(root+"blog/",t("Writing","Teknik Yazılar"))}${link(root+"#experience",t("About","Hakkımda"))}${link(root+"#contact",t("Contact","İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
+<main>${body}</main><footer id="contact"><h2>${t("Get in touch", "İletişim")}</h2><p>${t("Open to remote software engineering and applied AI roles.", "Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.")}</p><div class="actions">${link("mailto:"+email,email)}${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}${link(cv, t("View résumé", "Özgeçmişi gör"))}</div></footer></body></html>`;
     write(route, html);
     urls.push(host + route);
     if (route === root) write("/", html);
@@ -175,8 +176,8 @@ for (const lang of ["en", "tr"]) {
     "2019’dan bu yana kurumsal yazılım ve veri sistemleri geliştiriyorum. LC Waikiki’de perakende planlama uygulamaları üzerine çalışıyorum. Kişisel projelerimde RAG, yapay zekâ ajanları, doğal dilden SQL üretimi ve talep tahmini sistemleri tasarlıyor, geliştiriyor ve ölçüyorum.",
   );
   const experience = t(
-    "At LC Waikiki, I move store planning workflows from desktop applications to the web. Planners can review store capacity, import Excel files in bulk and follow approvals. I automate recurring reports and build the Angular and DevExtreme interfaces, C# REST APIs and SQL Server queries behind these workflows.",
-    "LC Waikiki’de mağaza planlama süreçlerini masaüstünden web’e taşıyorum. Planlama ekipleri mağaza kapasitesini inceleyebiliyor, Excel verilerini toplu aktarabiliyor ve onay adımlarını takip edebiliyor. Düzenli raporları otomatikleştiriyor, bu süreçlerin Angular ve DevExtreme ekranlarını, C# servislerini ve SQL Server sorgularını geliştiriyorum.",
+    "I’m moving store planning workflows from desktop software to the web. I build Angular and DevExtreme interfaces, C# REST APIs and SQL Server queries, and automate recurring reports.",
+    "Mağaza planlama süreçlerini masaüstünden web’e taşıyorum. Angular ve DevExtreme ile ekranları, C# ile REST servislerini geliştiriyorum. SQL Server sorgularını iyileştiriyor ve düzenli raporları otomatikleştiriyorum.",
   );
   const categories = [
     [
@@ -244,8 +245,30 @@ for (const lang of ["en", "tr"]) {
         "</div></div>",
     )
     .join("");
-  const selection = require("./selection.cjs")({ext,t,root,gh,link,cv,linkedin,list,path,demo,atlas});
+  const selection = require("./selection.cjs")({ext,t,root,gh,link,cv,linkedin,list,path,demo,atlas,last,gain,pct,fmt});
   if(process.env.PROJECT_SHEETS==="1") require("./sheets.cjs").enqueue(selection, lang);
+  const method = "Hybrid + trigrams";
+  const first = ev("answers")[method];
+  const ranks = atlas.traces.filter(x => x.mode === method);
+  const lower = ranks.filter(x => x.rank === 2 || x.rank === 3).length;
+  const hits = atlas.report[method].hits;
+  const readingNote = `<div class="reading-note">
+    <small>Atlas · ${t("Technical note","Teknik not")}</small>
+    <h2>${t("Why did "+pct(hits)+" Recall@3 yield only "+first.correct+" correct first answers?", "Recall@3 "+pct(hits)+" iken ilk yanıt neden sadece "+first.correct+" soruda doğruydu?")}</h2>
+    <p class="note">${t(
+      "On "+first.total+" synthetic questions, Atlas showed the first result. In "+lower+" cases the right source ranked second or third. Recall@3 counted those as hits, but the reader never saw them.",
+      "Atlas, "+first.total+" sentetik soruda kullanıcıya yalnızca ilk sonucu gösterdi. "+lower+" soruda doğru kaynak ikinci veya üçüncü sıradaydı. Recall@3 bu sonuçları başarılı saydı ama kullanıcı doğru kaynağı göremedi."
+    )}</p>${link(root+"blog/atlas-reader/",t("Read the experiment","Deneyi incele")+" →")}
+  </div>`;
+  const workflow = [
+    t(["Import","Bring spreadsheet rows into the web app in one batch."],["Veri aktarımı","Excel satırlarını tek seferde web uygulamasına aktar."]),
+    t(["Capacity","Review the planned quantities against store capacity."],["Kapasite kontrolü","Planlanan miktarları mağaza kapasitesiyle karşılaştır."]),
+    t(["Approval","Check which stage the plan has reached."],["Onay takibi","Planın hangi onay adımında olduğunu gör."]),
+    t(["Reporting","Review the automatically generated report."],["Raporlama","Otomatik hazırlanan raporu incele."])
+  ];
+  const planning = `<div class="planning"><h4>${t("What can a planner do on the web?", "Planlamacı web’de ne yapabiliyor?")}</h4>
+  <div class="career-flow">${workflow.map(([label,detail],i)=>'<div><span>0'+(i+1)+'</span><b>'+label+'</b><p>'+detail+'</p></div>').join("")}</div>
+  <small>${t("Illustrative workflow. No internal screens or company data.", "Temsili iş akışı. Şirket ekranı veya kurum içi veri içermez.")}</small></div>`;
   const home = `${selection.hero}
 <div class="stats">${[
     ["2019", t("Started in software", "Yazılım kariyerimin başlangıcı")],
@@ -261,14 +284,14 @@ for (const lang of ["en", "tr"]) {
             "#experience",
             ext.casePath + "#study",
             path("atlas") + "#lab",
-            path("ongoru") + "#lab",
+            root + "?focus=ongoru#selection",
           ][i],
           "<strong>" + n + "</strong>" + label,
         ) +
         "</div>",
     )
     .join("")}</div>
-<p class="fine">${t("Mean absolute error (MAE) in the last 12 weeks of the synthetic backtest fell from " + fmt(last.Seasonal.mae) + " units with the seasonal baseline to " + fmt(last.LightGBM.mae) + " with LightGBM.", "Sentetik testin son 12 haftasında ortalama mutlak hata (MAE), mevsimsel yöntemde " + fmt(last.Seasonal.mae) + " adetken LightGBM ile " + fmt(last.LightGBM.mae) + " adede indi.")}</p>
+${readingNote}
 <div id="work"><label class="audience">${t("Who is exploring?","Hangi açıdan incelemek istiyorsun?")}<select id="audience"><option value="">${t("All audiences","Tüm projeler")}</option><option value="business">${t("Business & operations","İş ve operasyon ekipleri")}</option><option value="tech">${t("Engineering & AI","Yazılım ve yapay zekâ ekipleri")}</option><option value="learn">${t("Learning & games","Öğrenme ve oyunlar")}</option></select></label><label for="finder">${t("Search projects", "Proje ara")}<input id="finder" type="search" placeholder="Atlas, Angular, MCP…"></label><p id="count" role="status"></p><div class="actions"><button data-filter="All">${t("All", "Hepsi")}</button>${quick.map((k) => '<button data-filter="' + k + '">' + (k === "ASP.NET Core" ? ".NET" : label(k)) + "</button>").join("")}</div><details id="stack"><summary>${t("All technologies", "Tüm teknolojiler")}</summary>${buttons}<p>LC Waikiki · DevExtreme · Azure DevOps · Jira</p><div id="matches" aria-live="polite"></div></details>
 ${group("featured", t("Featured AI engineering", "Öne çıkan yapay zekâ projeleri"), groups[0])}
 <section id="ask"><small>${t("Ask Mehmet", "Mehmet’e sor")}</small><h2>${t("What would you like to know?", "Neyi merak ediyorsun?")}</h2><p>${t("Local answers with sources. History stays on this page.", "Kaynaklı yerel yanıtlar. Soru geçmişi bu sayfada tutulur.")}</p><form><input maxlength="180" aria-label="${t("Question", "Soru")}" required placeholder="${t("Which projects use Python?", "Hangi projelerde Python kullandın?")}"><button class="primary">${t("Ask", "Sor")}</button></form><div class="actions">${["Python", "RAG", "SQL Server", "MCP", "AI Engineer"].map((q) => '<button data-q="' + q + '">' + q + "</button>").join("")}</div><div id="answers" aria-live="polite"></div></section>
@@ -299,7 +322,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
         ),
       ]),
   )}<p>${t("Snapshots of successful runs. Each project links to the underlying data and measurement method.", "Başarılı çalıştırmaların kayıtları. Her projede ölçüm yöntemine ve ham verilere ulaşabilirsin.")}</p></section>
-<section id="experience"><small>2019 — ${t("Present", "Bugün")}</small><h2>${t("Experience", "Deneyim")}</h2><h3>LC Waikiki</h3><b>Application Development Engineer · 02/2021 — ${t("Present", "Bugün")}</b><p id="career">${experience}</p><h3>Sporzy</h3><b>Mobile Developer · 09/2019 — 11/2020</b><p>${t("Built and shipped an Ionic 5 and Firebase app connecting athletes with coaches.", "Sporcuları antrenörlerle buluşturan uygulamayı Ionic 5 ve Firebase ile geliştirip yayımladım.")}</p><h3>${t("Galatasaray University", "Galatasaray Üniversitesi")}</h3><p>${t("BSc Computer Engineering", "Bilgisayar Mühendisliği Lisans")} · 2016 — 2021</p><h3>${t("Technical skills","Teknik yetkinlikler")}</h3><p>.NET · Angular · SQL Server · Python · FastAPI · LightGBM · LangGraph · Docker · Azure DevOps</p><details><summary>${t("Résumé preview", "Özgeçmiş önizlemesi")}</summary><iframe loading="lazy" src="${cv}" title="CV"></iframe></details></section>`;
+<section id="experience"><small>2019 — ${t("Present", "Bugün")}</small><h2>${t("Experience", "Deneyim")}</h2><h3>LC Waikiki</h3><b>Application Development Engineer · 02/2021 — ${t("Present", "Bugün")}</b><p id="career">${experience}</p>${planning}<h3>Sporzy</h3><b>Mobile Developer · 09/2019 — 11/2020</b><p>${t("Built and shipped an Ionic 5 and Firebase app connecting athletes with coaches.", "Sporcuları antrenörlerle buluşturan uygulamayı Ionic 5 ve Firebase ile geliştirip yayımladım.")}</p><h3>${t("Galatasaray University", "Galatasaray Üniversitesi")}</h3><p>${t("BSc Computer Engineering", "Bilgisayar Mühendisliği Lisans")} · 2016 — 2021</p><h3>${t("Technical skills","Teknik yetkinlikler")}</h3><p>.NET · Angular · SQL Server · Python · FastAPI · LightGBM · LangGraph · Docker · Azure DevOps</p><details><summary>${t("Résumé preview", "Özgeçmiş önizlemesi")}</summary><iframe loading="lazy" src="${cv}" title="CV"></iframe></details></section>`;
   const cut = (start, end) =>
     home.slice(home.indexOf(start), home.indexOf(end, home.indexOf(start)));
   require("./solutions.cjs")({t,root,link,linkedin,page});

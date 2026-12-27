@@ -19,56 +19,30 @@ const { chromium } = require("playwright-core"),
         return route.fulfill({ path: file });
       });
     }
-    const p = await ctx.newPage();
-    await p.goto(origin + "/tr/");
-    await p.waitForSelector(".traffic[data-ready]", { timeout: 10000 });
-    console.log(await p.innerText(".traffic summary"));
-    assert(
-      await p.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    );
-    if (live) return;
-    const ids = new Set();
-    let clicks = 0,
-      offline = false;
-    await ctx.addInitScript(() =>
-      Object.defineProperty(navigator, "webdriver", { get: () => false }),
-    );
-    await ctx.route(url, (route) => {
-      if (offline) return route.abort();
-      const { kind, id } = route.request().postDataJSON();
-      assert.match(id, /^[0-9a-f]{32}$/);
-      ids.add(id);
-      if (kind === "click") clicks++;
-      return route.fulfill({
-        json: { active: ids.size, clicks },
-        headers: { "Access-Control-Allow-Origin": origin },
-      });
+    const requests = [];
+    ctx.on("request", (req) => {
+      if (req.url().startsWith(url)) requests.push(req.url());
     });
-    await p.reload();
-    await p.waitForSelector(".traffic[data-ready]");
-    await p.click(".traffic summary");
-    assert.match(await p.innerText(".traffic div"), /2 dakika/);
-    const q = await ctx.newPage();
-    await q.goto(origin + "/en/");
-    await q.waitForSelector(".traffic[data-ready]");
-    assert.equal(ids.size, 1);
-    assert.match(await q.innerText(".traffic summary"), /active now/);
-    await q.evaluate(() =>
-      window.addEventListener("click", (e) => e.preventDefault()),
-    );
-    await q.locator('a[href$=".pdf"]').first().click();
-    await q.waitForFunction(
-      () =>
-        document.querySelector(".traffic b:last-of-type").textContent === "1",
-    );
-    assert.equal(clicks, 1);
-    offline = true;
-    await q.evaluate(() => window.dispatchEvent(new Event("online")));
-    await q.waitForSelector(".traffic:not([data-ready])");
-    assert.equal(await q.innerText(".traffic b"), "—");
-    console.log("EN, TR, tabs, clicks, offline OK");
+    const p = await ctx.newPage();
+    for (const lang of ["tr", "en"]) {
+      await p.goto(origin + "/" + lang + "/");
+      assert.equal(await p.locator(".now").count(), 1);
+      assert.equal(await p.locator(".traffic").count(), 0);
+      await p.locator('.stats a[href*="focus=ongoru"]').click();
+      await p.waitForSelector('[data-proof="ongoru"]:visible');
+      assert.match(await p.innerText('[data-proof="ongoru"]'), /45/);
+      await p.locator(".reading-note a").click();
+      assert.equal(
+        new URL(p.url()).pathname,
+        "/" + lang + "/blog/atlas-reader/",
+      );
+      assert.equal(
+        await p.innerText('#contact a[href^="mailto:"]'),
+        "mehmetozlu0@gmail.com",
+      );
+    }
+    assert.deepEqual(requests, []);
+    console.log("No counter calls, focus links, technical note and email OK");
   } finally {
     await browser.close();
   }
