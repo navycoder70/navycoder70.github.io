@@ -124,6 +124,10 @@ ${id === "excel" ? guide + tour : ""}<a href="/showcase/${id === "excel" ? "exce
 <p>${intro}</p><div class="actions">${link("#products", t("Explore 12 pilots", "12 pilotu incele"), "primary")}${link("#request", demo, "light")}</div></div>
 <div class="sample"><div><b>01　/　ExcelPilot</b><small>${t("Sample", "Örnek")}</small></div><button data-detail="excel"><img src="/showcase/excel.png" alt="${t("Open ExcelPilot sample", "ExcelPilot örneğini aç")}"></button><p>${guide}</p></div>
 </section>
+<section id="desikontrol"><small>${t("LIVE DEMO · TURKISH","CANLI DEMO · E-TİCARET")}</small>
+<h2>DesiKontrol</h2>
+<p>${t("Check shipping invoices against your rate card in your browser. Export charges worth reviewing. Free demo, optional monthly review service at TRY 499 per month.", "Kargo faturalarını kendi tarifenle tarayıcıda karşılaştır. İncelenecek gönderileri CSV olarak indir. Demo ücretsiz. İsteğe bağlı aylık inceleme desteği 499 TL.")}</p>
+<div class="actions">${link("https://desikontrol-ozlu.candyladybird1024.chatgpt.site/",t("Check an invoice","Fatura kontrolünü dene"),"primary")}</div></section>
 <section id="products"><small>CoreSuite　 /　 01–12</small><h2>${t("Where does work slow down?", "Hangi işi kolaylaştıralım?")}</h2>
 <p>${t("The examples are screenshots of private pilots using synthetic data.", "Örnekler, özel pilot uygulamalardan sentetik verilerle alınmış ekran görüntüleridir.")}</p>
 <div class="actions"><button data-category="-1" aria-pressed="true">${t("All", "Tümü")}</button>${groups.map((g, i) => '<button data-category="' + i + '" aria-pressed="false">' + g + "</button>").join("")}</div>
