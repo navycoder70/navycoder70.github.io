@@ -1,4 +1,5 @@
-export const games = ["orbit", "pairs", "isles"];
+import { chessAction } from "./board.js";
+export const games = ["orbit", "pairs", "isles", "chess"];
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
@@ -20,6 +21,13 @@ export function start(game, round = 1) {
     first: -1,
     second: -1,
   };
+  if (game === "chess") {
+    s.grid = [];
+    s.moves = [];
+    s.white = s.turn;
+    s.reason = "";
+    s.offer = null;
+  }
   if (game === "pairs") {
     s.grid = Array(16).fill(0);
     s.deck = shuffle(Array.from({ length: 16 }, (_, i) => i % 8));
@@ -59,6 +67,7 @@ export function tally(s) {
   return a === b ? 3 : a > b ? 1 : 2;
 }
 export function move(s, side, i) {
+  if (s?.game === "chess") return chessAction(s, side, { type: "move", i });
   if (!s || side !== s.turn || !allowed(s, i)) return false;
   s.last = i;
   if (s.game === "pairs") {
@@ -152,7 +161,10 @@ export function apply(room, id, req) {
     req.next === room.next;
   if (!side || !room.guest || (req.rev !== room.rev && !sameVote)) return false;
   const s = room.state;
-  if (req.type === "move") {
+  if (s.game === "chess" && !s.winner) {
+    if (!chessAction(s, side, req)) return false;
+    if (s.winner === 1 || s.winner === 2) room.wins[s.winner - 1]++;
+  } else if (req.type === "move") {
     if (!move(s, side, req.i)) return false;
     if (s.winner === 1 || s.winner === 2) room.wins[s.winner - 1]++;
   } else if (req.type === "again" && s.winner && !room.votes[side - 1]) {

@@ -6,6 +6,8 @@ export function token() {
   ).join("");
 }
 export function normalize(text) {
+  const pasted = text.trim().match(/#(?:join|play)=([a-z0-9-]+)$/i);
+  if (pasted) text = pasted[1];
   return text.toUpperCase().replace(/[\s-]/g, "");
 }
 export function isCode(code) {
@@ -40,7 +42,7 @@ export async function channel(code) {
       return new Uint8Array([...iv, ...new Uint8Array(payload)]);
     },
     async open(data) {
-      if (data.length > 5000 || data.length < 28) throw Error("size");
+      if (data.length > 131072 || data.length < 28) throw Error("size");
       return JSON.parse(
         dec.decode(
           await crypto.subtle.decrypt(
@@ -59,52 +61,93 @@ export async function connect(code, onMessage, onReady) {
     "wss://broker.emqx.io:8084/mqtt",
     "wss://broker.hivemq.com:8884/mqtt",
   ];
-  // The first symbol selects the relay, so both peers always reach the same one.
-  const broker = urls[alphabet.indexOf(code[0]) % 2];
-  const client = window.mqtt.connect(broker, {
-    clean: true,
-    keepalive: 25,
-    reconnectPeriod: 3000,
-    connectTimeout: 8000,
-    resubscribe: false,
-    queueQoSZero: false,
-  });
-  let ready = false;
-  client.on("connect", () =>
-    client.subscribe(secure.topic, { qos: 0 }, (err, granted) => {
-      ready = !err && granted?.[0]?.qos === 0;
-      onReady(ready);
-    }),
-  );
-  client.on("close", () => {
-    ready = false;
-    onReady(false);
-  });
-  client.on("error", () => {
-    ready = false;
-    onReady(false);
-  });
-  client.on("message", async (name, data, packet) => {
-    if (name !== secure.topic || packet.retain) return;
-    try {
-      const msg = await secure.open(data);
-      if (!Number.isFinite(msg.ts) || Math.abs(Date.now() - msg.ts) > 120000)
-        return;
-      onMessage(msg);
-    } catch {
-      /* Ignore foreign or malformed packets. */
+  // Preserve the invite's preferred relay on reconnect. If no peer is heard
+  // for six seconds, subscribe to the other relay without changing the code.
+  const preferred = alphabet.indexOf(code[0]) % 2;
+  const clients = [],
+    ready = new Set(),
+    received = new Set();
+  let closed = false,
+    lastPeer = Date.now(),
+    online = false,
+    ownId = "";
+  const update = (client, up) => {
+    if (closed) return;
+    if (up) ready.add(client);
+    else ready.delete(client);
+    if (online !== Boolean(ready.size)) {
+      online = Boolean(ready.size);
+      onReady(online);
     }
-  });
+  };
+  function start(index) {
+    const client = window.mqtt.connect(urls[index], {
+      clean: true,
+      keepalive: 25,
+      reconnectPeriod: 3000,
+      connectTimeout: 8000,
+      resubscribe: false,
+      queueQoSZero: false,
+    });
+    clients.push(client);
+    client.on("connect", () =>
+      client.subscribe(secure.topic, { qos: 0 }, (err, granted) =>
+        update(client, !err && granted?.[0]?.qos === 0),
+      ),
+    );
+    client.on("close", () => update(client, false));
+    client.on("error", () => update(client, false));
+    client.on("message", async (name, data, packet) => {
+      if (closed || name !== secure.topic || packet.retain) return;
+      let msg;
+      try {
+        msg = await secure.open(data);
+      } catch {
+        return;
+      }
+      if (
+        closed ||
+        !msg ||
+        !Number.isFinite(msg.ts) ||
+        Math.abs(Date.now() - msg.ts) > 120000 ||
+        msg.from === ownId
+      )
+        return;
+      if (msg.mid) {
+        if (received.has(msg.mid)) return;
+        received.add(msg.mid);
+        if (received.size > 128)
+          received.delete(received.values().next().value);
+      }
+      lastPeer = Date.now();
+      onMessage(msg);
+    });
+  }
+  start(preferred);
+  const fallback = setInterval(() => {
+    if (!closed && Date.now() - lastPeer >= 6000) {
+      clearInterval(fallback);
+      start(1 - preferred);
+    }
+  }, 1000);
   return {
     async send(data) {
-      if (!ready) return;
-      const packet = await secure.seal({ ...data, ts: Date.now() });
-      if (ready)
-        client.publish(secure.topic, packet, { qos: 0, retain: false });
+      if (!online || closed) return;
+      ownId = data.from;
+      const bytes = await secure.seal({
+        ...data,
+        ts: Date.now(),
+        mid: token(),
+      });
+      if (!closed)
+        for (const client of ready)
+          client.publish(secure.topic, bytes, { qos: 0, retain: false });
     },
     close() {
-      ready = false;
-      client.end(true);
+      closed = true;
+      clearInterval(fallback);
+      ready.clear();
+      for (const client of clients) client.end(true);
     },
   };
 }

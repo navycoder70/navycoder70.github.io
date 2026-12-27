@@ -1,4 +1,6 @@
-import { games, apply, snapshot, allowed, hide, lobby } from "./rules.js";
+import { engine } from "./board.js";
+import { chessPanel, download } from "./chess-ui.js";
+import { games, apply, snapshot, view, allowed, hide, lobby } from "./rules.js";
 import { connect, token, makeCode, isCode, normalize } from "./relay.js";
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -15,6 +17,7 @@ const titles = [
   t("Yörünge", "Orbit"),
   t("İkizler", "Twins"),
   t("Ada Avı", "Island Hop"),
+  t("Satranç", "Chess"),
 ];
 const rules = [
   t(
@@ -29,6 +32,10 @@ const rules = [
     "Kendi taşından komşu bir adaya yatay veya dikey ilerle. Ziyaret edilen adalar kapanır. Yolu biten pas geçer. En çok yıldızı topla.",
     "Move one island horizontally or vertically. Used islands close. Blocked players skip a turn. Collect the most stars.",
   ),
+  t(
+    "Taş seç, işaretli kareye oyna. Rok, geçerken alma, terfi ve mat kuralları geçerli.",
+    "Select a piece, then a marked square. Castling, en passant, promotion and checkmate are supported.",
+  ),
 ];
 const faces = ["🍋", "🐋", "🪐", "🦊", "🌈", "🍄", "🌵", "🚀"];
 const names = [t("Mercan", "Coral"), t("Deniz", "Ocean")];
@@ -42,7 +49,14 @@ let me,
   last = 0,
   closed = false,
   pending = null,
-  game = 0,
+  game = params.get("game") === "chess" ? 3 : 0,
+  local = false,
+  departed = false,
+  selected = "",
+  promotion = "",
+  flipped = false,
+  selectionRev = -1,
+  pulse = 0,
   alt = false,
   old = "",
   flipTimer = 0,
@@ -52,6 +66,7 @@ let me,
 const act = (id, label, cls = "") =>
   '<button class="' + cls + '" data-act="' + id + '">' + label + "</button>";
 function remember() {
+  if (local) return;
   try {
     sessionStorage.setItem(disk, JSON.stringify({ me, code, side, room }));
   } catch {
@@ -69,11 +84,11 @@ function enter(prefill = "") {
   $("main").innerHTML =
     `<div class="eyebrow">DEV ARCADE &nbsp; / &nbsp; 02</div><h1>${t("İki kişilik oyunlar", "Games for two")}</h1><p>${t("Bir oyun seç ve oda aç. Davet bağlantısını arkadaşına gönder.", "Choose a game, create a room and send the invite link to a friend.")}</p>
  <div class="lobby"><div class="panel"><h2>${t("Oyun seç", "Pick a game")}</h2><div class="options">
- ${titles.map((name, i) => `<button data-act="pick${i}" aria-pressed="${i === game}"><span class="tile">${["● ○", "✦ ✦", "★"][i]}</span><span><b>${name}</b><small>${rules[i]}</small></span><i></i></button>`).join("")}
+ ${titles.map((name, i) => `<button data-act="pick${i}" aria-pressed="${i === game}"><span class="tile">${["● ○", "✦ ✦", "★", "♞"][i]}</span><span><b>${name}</b><small>${rules[i]}</small></span><i></i></button>`).join("")}
  </div>${act("host", t("Oda oluştur →", "Create a room →"), "primary wide")}
- <label class="alt"><input type="checkbox" id="backup">${t("Alternatif sunucuyu kullan", "Use alternate relay")}</label></div>
- <div class="panel join"><div class="stamp">✉</div><h2>${t("Davetin mi var?", "Got an invite?")}</h2><p>${t("Arkadaşının gönderdiği oda kodunu gir.", "Enter the room code your friend sent.")}</p>
- <form><label for="key">${t("Oda kodu", "Room code")}</label><input id="key" autocomplete="off" maxlength="26" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX"><button class="primary wide" type="submit">${t("Odaya katıl", "Join room")}</button></form><p id="error" role="alert"></p></div></div>
+ ${act("local", t("Aynı cihazda oyna", "Play on one device"), "wide local")}<label class="alt"><input type="checkbox" id="backup">${t("Önce diğer sunucuyu dene", "Try the other relay first")}</label></div>
+ <div class="panel join"><div class="stamp">✉</div><h2>${t("Davetin mi var?", "Got an invite?")}</h2><p>${t("Davet bağlantısını veya oda kodunu yapıştır.", "Paste an invite link or room code.")}</p>
+ <form><label for="key">${t("Oda kodu", "Room code")}</label><input id="key" autocomplete="off" maxlength="1024" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX"><button class="primary wide" type="submit">${t("Odaya katıl", "Join room")}</button></form><p id="error" role="alert"></p></div></div>
  <footer>${t("Hesap gerekmez. Bağlanınca şifrelenmiş oyun verileri EMQX veya HiveMQ genel test sunucusundan geçer. Kod yalnızca bu maç içindir. Kişisel şifre kullanma.", "No sign-up. Encrypted game messages travel via the EMQX or HiveMQ public test relay when you connect. Use the game code only, never a personal password.")}</footer>`;
   if (prefill) {
     $("#key").value = pretty(prefill);
@@ -90,13 +105,23 @@ function enter(prefill = "") {
       );
       return;
     }
-    openRoom(v, 2);
+    if (saved?.code === v && saved.side === 2) openRoom(v, 2, saved);
+    else openRoom(v, 2);
   };
 }
 function live() {
-  return ready && !fully && room?.guest && Date.now() - last < 12500;
+  return (
+    local ||
+    (ready && !departed && !fully && room?.guest && Date.now() - last < 12500)
+  );
 }
 function state() {
+  if (local) return t("Aynı cihaz · İki oyuncu", "One device · Two players");
+  if (departed)
+    return t(
+      "Rakibin odadan ayrıldı. Yeni bir oda açabilirsin.",
+      "Your opponent left. Create a new room.",
+    );
   if (!ready)
     return Date.now() - startTime > 12000
       ? t(
@@ -125,10 +150,22 @@ function invite() {
   );
 }
 function render() {
-  const s = room?.state,
+  const s = room && view(room.state),
     online = live(),
     status = state();
-  const id = [status, room?.rev, pending?.rev, fully].join("/");
+  if (selectionRev !== room?.rev) {
+    selected = promotion = "";
+    selectionRev = room?.rev;
+  }
+  const id = [
+    selected,
+    flipped,
+    promotion,
+    status,
+    room?.rev,
+    pending?.rev,
+    fully,
+  ].join("/");
   if (old === id) return;
   old = id;
   const label = t("Oda kodu", "Room code");
@@ -138,46 +175,66 @@ function render() {
  ${
    !s || fully
      ? ""
-     : `<div class="arena ${!room.guest ? "wait" : ""}"><div class="play panel"><div class="bar"><h2>${titles[games.indexOf(s.game)]}</h2><small>${t("El", "Round")} ${s.round}</small></div>
+     : `<div class="arena ${local ? "localgame" : ""} ${!room.guest ? "wait" : ""}"><div class="play panel"><div class="bar"><h2>${titles[games.indexOf(s.game)]}</h2><small>${t("El", "Round")} ${s.round}</small></div>
  <div class="players">${names
    .map(
      (
        n,
        i,
-     ) => `<div class="p${i + 1} ${s.turn === i + 1 && !s.winner ? "active" : ""}"><b>${i ? "◆" : "●"} ${n} ${side === i + 1 ? t("(sen)", "(you)") : ""}</b>
- <small>${room.wins[i]} ${t("galibiyet", "wins")}${s.game === "orbit" ? "" : " · " + s.score[i] + t(" puan", " points")}</small></div>`,
+     ) => `<div class="p${i + 1} ${s.turn === i + 1 && !s.winner ? "active" : ""}"><b>${i ? "◆" : "●"} ${n} ${!local && side === i + 1 ? t("(sen)", "(you)") : ""}</b>
+ <small>${room.wins[i]} ${t("galibiyet", "wins")}${s.game === "chess" ? " · " + (s.white === i + 1 ? t("Beyaz", "White") : t("Siyah", "Black")) : s.game === "orbit" ? "" : " · " + s.score[i] + t(" puan", " points")}</small></div>`,
    )
    .join("")}</div>
- <strong id="turn" role="status">${s.winner ? (s.winner === 3 ? t("Berabere!", "Draw!") : s.winner === side ? t("Kazandın!", "You won!") : t("Rakibin kazandı", "Opponent won")) : !online ? status : pending ? t("Hamle gönderiliyor…", "Sending move…") : s.second !== -1 ? t("Kartları hatırla…", "Remember the cards…") : s.turn === side ? t("Sıra sende", "Your turn") : t("Rakibin oynuyor", "Opponent’s turn")}</strong>
- <div class="board ${s.game}">${s.grid
-   .map((v, i) => {
-     const active = online && s.turn === side && !pending && allowed(s, i);
-     const value =
-       s.game === "pairs"
-         ? faces[s.deck[i]] || "?"
-         : s.game === "isles" && !v
-           ? s.value[i] + "★"
-           : s.game === "isles" && !s.at.includes(i)
-             ? "·"
-             : v === 1
-               ? "●"
-               : v === 2
-                 ? "◆"
-                 : "";
-     return `<button class="p${v} ${s.last === i ? "last" : ""} ${s.win.includes(i) ? "win" : ""}" aria-label="${i + 1} ${value}" data-cell="${i}" ${active ? "" : "disabled"}>${value}</button>`;
-   })
-   .join("")}</div><p>${rules[games.indexOf(s.game)]}</p></div>
- <aside><div class="panel share"><h3>${label}</h3><code>${pretty(code)}</code>
+ <strong id="turn" role="status">${s.winner ? (s.winner === 3 ? t("Berabere!", "Draw!") : local ? names[s.winner - 1] + t(" kazandı!", " wins!") : s.winner === side ? t("Kazandın!", "You won!") : t("Rakibin kazandı", "Opponent won")) : !online ? status : pending ? t("Hamle gönderiliyor…", "Sending move…") : s.second !== -1 ? t("Kartları hatırla…", "Remember the cards…") : local ? t("Sıra · ", "Turn · ") + names[s.turn - 1] : s.turn === side ? t("Sıra sende", "Your turn") : t("Rakibin oynuyor", "Opponent’s turn")}</strong>
+ ${
+   s.game === "chess"
+     ? chessPanel(
+         s,
+         side,
+         online && !pending && (local || side === s.turn),
+         selected,
+         flipped,
+         promotion,
+         t,
+         local,
+       )
+     : `<div class="board ${s.game}">${s.grid
+         .map((v, i) => {
+           const active =
+             online && (local || s.turn === side) && !pending && allowed(s, i);
+           const value =
+             s.game === "pairs"
+               ? faces[s.deck[i]] || "?"
+               : s.game === "isles" && !v
+                 ? s.value[i] + "★"
+                 : s.game === "isles" && !s.at.includes(i)
+                   ? "·"
+                   : v === 1
+                     ? "●"
+                     : v === 2
+                       ? "◆"
+                       : "";
+           return `<button class="p${v} ${s.last === i ? "last" : ""} ${s.win.includes(i) ? "win" : ""}" aria-label="${i + 1} ${value}" data-cell="${i}" ${active ? "" : "disabled"}>${value}</button>`;
+         })
+         .join("")}</div>`
+ }<p>${rules[games.indexOf(s.game)]}</p></div>
+ <aside>${
+   local
+     ? ""
+     : `<div class="panel share"><h3>${label}</h3><code>${pretty(code)}</code>
  ${act("copy", t("Kodu kopyala", "Copy code"), "wide")}${act("invite", t("Davet bağlantısını kopyala", "Copy invite link"), "primary wide")}
  <p>${navigator.share ? act("share", t("Daveti paylaş", "Share invite"), "wide") : ""}${t("Oyun boyunca bu sayfayı açık tut. Yalnızca oyun arkadaşınla paylaş.", "Keep this page open while playing. Only share with your opponent.")}</p>
- </div>${
+ </div>`
+ } ${
    s.winner
      ? `<div class="panel again"><h3>${t("Bir el daha?", "Play again?")}</h3>${side === 1 ? `<select aria-label="${t("Sonraki oyun", "Next game")}" id="choose">${titles.map((title, i) => '<option value="' + games[i] + '" ' + (room.next === games[i] ? "selected" : "") + ">" + title + "</option>").join("")}</select>` : titles[games.indexOf(room.next)]}
- ${room.votes[side - 1] ? "<p>" + t("Rakibin onayı bekleniyor.", "Waiting for confirmation.") + "</p>" : act("again", t("Hazırım", "Ready"), "wide primary")}</div>`
+ ${local ? act("again", t("Yeni el", "New round"), "wide primary") : room.votes[side - 1] ? "<p>" + t("Rakibin onayı bekleniyor.", "Waiting for confirmation.") + "</p>" : act("again", t("Hazırım", "Ready"), "wide primary")}</div>`
      : ""
  }</aside></div>`
  }
- <footer>${t("Bağlantı kesilirse aynı sekmeyi açık bırak. Tekrar bağlanmayı otomatik deneyeceğiz.", "Keep this tab open if disconnected. We will try to reconnect automatically.")}</footer>`;
+ <footer>${local ? "" : t("Bağlantı kesilirse aynı sekmeyi açık bırak. Tekrar bağlanmayı otomatik deneyeceğiz.", "Keep this tab open if disconnected. We will try to reconnect automatically.")}</footer>`;
+  const log = $(".history");
+  if (log) log.scrollTop = log.scrollHeight;
 }
 
 function post(body) {
@@ -186,26 +243,43 @@ function post(body) {
       .send({ ...body, from: me })
       .catch(() => notice(t("Mesaj gönderilemedi", "Send failed")));
 }
-function broadcast() {
-  post({ type: "state", data: snapshot(room) });
+function broadcast(reject) {
+  if (!local) post({ type: "state", reject, data: snapshot(room) });
 }
 function update() {
   remember();
   render();
   if (side === 1) {
     broadcast();
-    if (room.state.second !== -1 && !flipTimer)
-      flipTimer = setTimeout(() => {
-        flipTimer = 0;
-        if (hide(room.state)) {
-          room.rev++;
-          update();
-        }
-      }, 1350);
-  }
+
+    if (room.state.second !== -1 && local) beginHide();
+  } else if (room?.state.second !== -1 && room)
+    post({ type: "seen", rev: room.rev });
+}
+// Start the memory interval only after both screens received the mismatch.
+function beginHide() {
+  if (flipTimer || room.state.second === -1) return;
+  flipTimer = setTimeout(() => {
+    flipTimer = 0;
+    if (hide(room.state)) {
+      room.rev++;
+      update();
+    }
+  }, 1550);
 }
 function incoming(m) {
   if (!m || m.from === me || typeof m.from !== "string" || closed) return;
+  if (
+    m.type === "leave" &&
+    room &&
+    m.from === (side === 1 ? room.guest : room.host)
+  ) {
+    departed = true;
+    pending = null;
+    render();
+    return;
+  }
+  if (departed) return;
   if (side === 1) {
     if (m.type === "join" && room.guest && m.from !== room.guest) {
       post({ type: "full", to: m.from });
@@ -213,9 +287,13 @@ function incoming(m) {
     }
     if (m.from !== room.guest && m.type !== "join") return;
     last = Date.now();
+    if (m.type === "seen") {
+      if (m.rev === room.rev) beginHide();
+      return;
+    }
     if (apply(room, m.from, m)) update();
     else if (m.from === room.guest) {
-      broadcast();
+      broadcast(m.request);
       render();
     }
   } else {
@@ -237,6 +315,7 @@ function incoming(m) {
     )
       return;
     last = Date.now();
+    if (pending?.request && m.reject === pending.request) pending = null;
     if (
       pending &&
       r.rev > pending.rev &&
@@ -254,12 +333,23 @@ function action(type, values = {}) {
   if (!live() || pending) return;
   const cmd = {
     type,
+    request: token(),
     ...values,
     rev: room.rev,
     round: room.state.round,
     next: room.next,
   };
-  if (side === 1) {
+  if (local) {
+    const actor = room.state.turn === 1 ? room.host : room.guest;
+    if (type === "again") {
+      apply(room, room.host, cmd);
+      apply(room, room.guest, { ...cmd, rev: room.rev });
+    } else if (type === "takeback") {
+      if (apply(room, room.host, { ...cmd, type: "undo" }))
+        apply(room, room.guest, { type: "accept", rev: room.rev });
+    } else apply(room, type === "game" ? room.host : actor, cmd);
+    update();
+  } else if (side === 1) {
     if (apply(room, me, cmd)) update();
   } else {
     pending = cmd;
@@ -268,7 +358,7 @@ function action(type, values = {}) {
   }
 }
 function ping() {
-  if (ready && !fully) {
+  if (ready && !fully && !departed && !closed) {
     if (side === 2) post(pending || { type: "join" });
     else if (room.guest) broadcast();
   }
@@ -290,7 +380,7 @@ async function openRoom(c, role, session) {
       ready = ok;
       ping();
     });
-    setInterval(ping, 4000);
+    pulse = setInterval(ping, 3000);
     clock = setInterval(render, 1000);
   } catch {
     $(".connection").textContent = t(
@@ -303,6 +393,33 @@ document.addEventListener("click", async (e) => {
   const button = e.target.closest("button");
   if (!button || button.disabled) return;
   const id = button.dataset.act;
+  if (button.dataset.sq || button.dataset.promote) {
+    const s = room.state;
+    if (
+      !live() ||
+      pending ||
+      s.winner ||
+      s.game !== "chess" ||
+      (!local && s.turn !== side)
+    )
+      return;
+    const sq = button.dataset.sq,
+      b = engine(s);
+    if (button.dataset.promote) {
+      if (promotion) action("move", { i: promotion + button.dataset.promote });
+    } else if (b.get(sq)?.color === b.turn()) {
+      selected = selected === sq ? "" : sq;
+    } else if (selected) {
+      const target = b
+        .moves({ square: selected, verbose: true })
+        .find((m) => m.to === sq);
+      if (target?.promotion) promotion = selected + sq;
+      else if (target) action("move", { i: target.lan });
+      else selected = "";
+    }
+    render();
+    return;
+  }
   if (button.dataset.cell !== undefined) {
     action("move", { i: Number(button.dataset.cell) });
     return;
@@ -314,9 +431,34 @@ document.addEventListener("click", async (e) => {
       .querySelectorAll(".options button")
       .forEach((b, i) => b.setAttribute("aria-pressed", String(game === i)));
   }
+  if (id === "local") {
+    local = true;
+    side = 1;
+    me = "one";
+    room = lobby(games[game], me);
+    apply(room, "two", { type: "join" });
+    update();
+    return;
+  }
+  if (id === "flip") {
+    flipped = !flipped;
+    render();
+  }
+  if (id === "cancel") {
+    promotion = selected = "";
+    render();
+  }
+  if (id === "pgn") download(room.state);
+  if (["undo", "takeback", "draw", "accept", "decline"].includes(id))
+    action(id);
+  if (
+    id === "resign" &&
+    confirm(t("Bu oyunu terk etmek istiyor musun?", "Resign this game?"))
+  )
+    action(id);
   if (id === "host") {
     alt = $("#backup").checked;
-    openRoom(makeCode(alt), 1);
+    openRoom(makeCode(!alt), 1);
   }
   if (id === "leave") {
     if (
@@ -325,11 +467,16 @@ document.addEventListener("click", async (e) => {
     )
       return;
     closed = true;
+    clearInterval(pulse);
+    if (!local && ready && !departed) {
+      await net?.send({ type: "leave", from: me }).catch(() => {});
+      await new Promise((resolve) => setTimeout(resolve, 180));
+    }
     clearInterval(clock);
     clearTimeout(flipTimer);
     net?.close();
     try {
-      sessionStorage.removeItem(disk);
+      if (!local) sessionStorage.removeItem(disk);
     } catch {}
     location.replace(location.pathname + "?lang=" + lang);
   }
@@ -358,8 +505,11 @@ try {
   saved = JSON.parse(sessionStorage.getItem(disk));
 } catch {}
 const key = normalize(hash.get("join") || existing || "");
-if (existing && saved?.code === existing && isCode(existing))
-  openRoom(existing, saved.side, saved);
+if (saved?.code === key && isCode(key) && (existing || saved.side === 2))
+  openRoom(key, saved.side, saved);
 else enter(isCode(key) ? key : "");
 
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && net && !closed) ping();
+});
 window.addEventListener("hashchange", () => location.reload());

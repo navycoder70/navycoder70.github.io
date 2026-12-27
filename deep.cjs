@@ -248,6 +248,7 @@ module.exports = ({
         ["Denge v2", ext.live + "/#studio"],
         ["Pusula · LangGraph", path("pusula") + "#lab"],
         [t("Gözcü · AI monitoring","Gözcü · Yapay zekâ izleme"), "/retail-ai-engineering/gozcu/?lang=" + root.slice(1,3)],
+        [t("Chess","Satranç"), "/arcade/duo/?lang=" + root.slice(1,3)+"&game=chess"],
         [t("Two-player games","İki kişilik oyunlar"), "/arcade/duo/?lang=" + root.slice(1,3)],
       ]
         .map(([k, url]) => link(url, k))

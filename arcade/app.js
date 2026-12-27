@@ -9,7 +9,7 @@ import {
   errors,
   best,
 } from "./logic.js";
-$("#duo").textContent = t("Play with a friend · 3 online games →","Arkadaşınla oyna · 3 çevrimiçi oyun →");
+$("#duo").textContent = t("Play with a friend · 4 online games →","Arkadaşınla oyna · 4 çevrimiçi oyun →");
 $("#duo").href = "./duo/?lang=" + t("en","tr");
 const games = ["queue", "sql", "ai"],
   labels = [

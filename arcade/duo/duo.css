@@ -378,3 +378,211 @@ aside {
     transition: none !important;
   }
 }
+
+.options button:nth-child(4) .tile {
+  background: #172f42;
+  color: #a0efcd;
+  font-size: 32px;
+}
+.local {
+  margin-top: 10px;
+}
+.arena.localgame {
+  grid-template-columns: minmax(0, 650px);
+  justify-content: center;
+}
+.arena.localgame aside:empty {
+  display: none;
+}
+.panel.play {
+  min-width: 0;
+}
+.players > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.board.chess {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  width: 100%;
+  max-width: 528px;
+  gap: 0;
+  overflow: hidden;
+  padding: clamp(4px, 1vw, 9px);
+  border-radius: 14px;
+  background: #193842;
+  box-shadow: 0 8px 20px #132f4417;
+}
+.board.chess button {
+  position: relative;
+  border-radius: 0;
+  aspect-ratio: 1;
+  display: grid;
+  width: 100%;
+  place-items: center;
+  touch-action: manipulation;
+}
+.board.chess button.pale {
+  background: #f4e9d3;
+  color: #436d66;
+}
+.board.chess button.dark {
+  background: #518880;
+  color: white;
+}
+.board.chess button.recent {
+  background: #b7d584;
+  color: #263744;
+}
+.board.chess button.dark.recent {
+  background: #89ab58;
+}
+.board.chess button.danger {
+  background: #e77861;
+}
+.board.chess button.selected {
+  background: #ffcf65;
+  color: #4e432d;
+}
+.board.chess button:enabled:hover {
+  transform: none;
+  box-shadow: inset 0 0 0 3px #15284966;
+}
+.board.chess button:focus-visible {
+  outline-offset: -3px;
+  z-index: 2;
+}
+.board.chess .legal:after,
+.board.chess .capture:after {
+  content: "";
+  position: absolute;
+  width: 26%;
+  height: 26%;
+  border-radius: 50%;
+  background: #142b49aa;
+  pointer-events: none;
+}
+.board.chess .capture:after {
+  background: none;
+  width: 84%;
+  height: 84%;
+  border: 3px solid #b84232;
+}
+.board.chess i,
+.board.chess em {
+  position: absolute;
+  font: 700 clamp(8px, 1.35vw, 11px)/1 Arial;
+  left: 2px;
+  top: 2px;
+}
+.board.chess em {
+  top: auto;
+  left: auto;
+  bottom: 1px;
+  right: 2px;
+}
+.piece {
+  width: 86%;
+  height: 86%;
+  position: absolute;
+  filter: drop-shadow(0 2px 1px #14253633);
+  pointer-events: none;
+}
+.piece.w {
+  fill: #fffcf3;
+  color: #1e313c;
+}
+.piece.b {
+  fill: #152d40;
+  color: #081827;
+}
+.piece.b g path:nth-child(2),
+.piece.b g path[fill="none"] {
+  stroke: #92afbc;
+}
+.piece.b circle {
+  fill: #486674;
+}
+.chessline,
+.promote,
+.taken {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 12px auto;
+  max-width: 528px;
+}
+.chessline b {
+  margin-right: auto;
+}
+.chessline button,
+.promote button {
+  padding: 6px 11px;
+  font-size: 14px;
+}
+.promote {
+  justify-content: center;
+  background: #e9eff7;
+  padding: 7px;
+  border-radius: 15px;
+}
+.promote .piece,
+.taken .piece {
+  position: static;
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+.taken {
+  font-size: 13px;
+  gap: 0;
+  color: #466176;
+}
+.taken .piece {
+  width: 22px;
+  height: 22px;
+}
+.history {
+  max-height: 132px;
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  overflow: auto;
+  line-height: 1.9;
+  font: 600 15px/1.9 monospace;
+  background: #eef4f7;
+  border-radius: 10px;
+}
+.history > * {
+  padding: 2px 15px;
+}
+.history > *:nth-child(6n + 1),
+.history > *:nth-child(6n + 2),
+.history > *:nth-child(6n + 3) {
+  background: #f7f9fc;
+}
+.pairs button:disabled.p0 {
+  color: white;
+  background: #596da4;
+}
+.pairs .p1,
+.pairs .p2 {
+  color: #142a4c;
+}
+@media (max-width: 760px) {
+  .play:has(.chess) {
+    padding: 9px;
+  }
+  .promote button {
+    padding: 3px;
+  }
+  .chessline button {
+    padding: 7px;
+  }
+  .arena {
+    min-width: 0;
+  }
+  .panel {
+    min-width: 0;
+  }
+}
