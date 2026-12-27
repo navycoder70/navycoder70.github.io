@@ -224,6 +224,7 @@ const { chromium } = require("playwright-core"),
         await p.click("#theme");
         await go(base + "dashboard/");
         await p.waitForSelector("#measure");
+        assert.equal(await p.getAttribute("#gozcu .primary","href"),"/retail-ai-engineering/gozcu/?lang="+lang);
         assert.equal(await p.locator("#arena meter").count(), 9);
         await go(base + "blog/denge/");
         await p.waitForSelector("#denge");

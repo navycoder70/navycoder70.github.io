@@ -323,7 +323,12 @@ module.exports = function ({
     recovery +
     "</section>";
   const monitor =
-    '<section id="monitor"><h2>Denge · ' +
+    '<section id="gozcu"><small>OpenTelemetry · SQLite · Prometheus</small><h2>Gözcü</h2><p>' +
+    t("Inspect live Denge latency and compare four Atlas retrieval methods on 100 synthetic queries. Explore token costs with sample prices or import your own request log.","Denge’nin canlı işlem sürelerini incele. Atlas’ın dört arama yöntemini 100 sentetik soruda karşılaştır. Örnek fiyatlarla token maliyetini hesapla veya kendi kayıtlarını yükle.") +
+    '</p><div class="actions">' +
+    link("/retail-ai-engineering/gozcu/?lang="+root.slice(1,3),t("Open monitoring dashboard","İzleme panelini aç")+" ↗","primary") +
+    link(gh+"retail-ai-engineering#gozcu","GitHub ↗") +
+    '</div></section><section id="monitor"><h2>Denge · ' +
     label(0) +
     "</h2><p>denge-lgb-1.0 · " +
     link(live + "/api/health", t("Health", "Servis durumu")) +

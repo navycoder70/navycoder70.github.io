@@ -333,7 +333,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
           ["Denge v1", "Gözcü", "Damga", "Görü", "Akış", "Terazi"]
             .map((name, i) =>
               link(
-                "/retail-ai-engineering/#" +
+                i===1?"/retail-ai-engineering/gozcu/?lang="+lang:"/retail-ai-engineering/#" +
                   ["denge", "gozcu", "damga", "goru", "akis", "terazi"][i],
                 name + " · " + ext.label([2, 1, 4, 3, 2, 3][i]),
               ),
