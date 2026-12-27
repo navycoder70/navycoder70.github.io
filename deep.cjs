@@ -234,7 +234,14 @@ module.exports = ({
     article,
     "<h1>" +
       t("AI Playground", "Yapay zekâ atölyesi") +
-      '</h1><section class="studio"><small>36 · COMPUTER VISION / IoT / NLP / RL</small><h2>' +
+      '</h1><section><h2>' +
+      t("Learning AI · Hands-on practice in Turkish", "Learning AI · Uygulayarak öğren") +
+      '</h2><p>' + t("Test your JavaScript against edge cases, train a tiny Transformer on your text or design an agent that asks for approval.", "JavaScript çözümünü sınır durumlarıyla test et, kendi metninle küçük bir Transformer eğit veya onay isteyen bir stok ajanı tasarla.") +
+      '</p><div class="actions">' +
+      link("/learning-ai/#algoritma", t("Solve 12 challenges", "12 algoritma sorusu")) +
+      link("/learning-ai/#dil-modeli", t("Train a language model", "Dil modeli eğit")) +
+      link("/learning-ai/#ajan-kur", t("Build an agent", "Ajan oluştur")) +
+      '</div></section><section class="studio"><small>36 · COMPUTER VISION / IoT / NLP / RL</small><h2>' +
       t("Application workshop · Turkish", "Uygulama Atölyesi") + '</h2><p>' +
       t("Try OCR on a synthetic plate, explore a simulated home or train a maze agent. City routes are illustrative.", "Örnek bir plakayı okut, sanal evi yönet veya bir ajana labirentten çıkmayı öğret. Şehir rotaları temsili verilerle hesaplanıyor.") +
       '</p><div class="actions">' +
