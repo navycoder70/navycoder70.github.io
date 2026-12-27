@@ -519,3 +519,60 @@ code b {
 @media(max-width:760px){.profile{grid-template-columns:1fr;padding:23px 0;gap:28px}.intro .actions{gap:14px}.samples .topics{margin-bottom:16px}.samples .topics a{font-size:12px}.samples h2{font-size:26px}.intro p{font-size:16px}.samples{padding:17px}.result-flow>div{font-size:12px;padding:10px;gap:8px}.intro .primary{padding:9px 13px}.proofLinks a{font-size:12px}.proofLinks .try{padding:8px 12px}}
 
 .scores span{color:inherit}.samples .scope{font-size:13px;color:#bad1da;border-left:2px solid #7ecfb4;padding-left:10px;margin:-6px 0 17px;line-height:1.5}
+
+.traffic {
+  border: 0;
+  padding: 0;
+  width: fit-content;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.traffic summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  cursor: pointer;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 5px 11px;
+  border-radius: 16px;
+  font-weight: 500;
+}
+.traffic summary::-webkit-details-marker {
+  display: none;
+}
+.traffic summary:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--line);
+  border-radius: 50%;
+  margin-right: 3px;
+}
+.traffic[data-ready] summary:before {
+  background: #18a478;
+  box-shadow: 0 0 0 3px #18a47818;
+}
+.traffic b {
+  color: var(--ink);
+  font-weight: 800;
+}
+.traffic i {
+  height: 12px;
+  border-left: 1px solid var(--line);
+  margin: 0 5px;
+}
+.traffic small {
+  font-size: 14px;
+  margin-left: 3px;
+  color: var(--blue);
+}
+.traffic div {
+  padding: 10px 6px 0;
+  max-width: 48ch;
+  font-size: 13px;
+}

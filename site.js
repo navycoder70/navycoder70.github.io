@@ -688,3 +688,105 @@ if ($(".samples")) {
  selectFocus(a.dataset.focus)
  })
 }
+
+if ($("header") && /^\/(en|tr)\//.test(location.pathname)) {
+  const stats = document.createElement("details");
+  stats.className = "traffic";
+  stats.innerHTML =
+    "<summary><b>—</b> " +
+    t("active now", "şu an aktif") +
+    " <i></i>" +
+    t("<b>—</b> clicks this month", "Bu ay <b>—</b> tıklama") +
+    " <small>ⓘ</small></summary><div>" +
+    t(
+      "Estimated active browsers in the last 2 minutes. Project, demo and document clicks since the start of the month, Istanbul time. A temporary random code groups tabs. A dash means data is unavailable.",
+      "Son 2 dakikada etkin olan tahmini tarayıcı sayısı ve İstanbul saatine göre bu ay proje, demo ve belge bağlantılarına yapılan tıklamalar. Sekmeler geçici bir rastgele kodla eşleştirilir. Çizgi varsa veri alınamadı.",
+    ) +
+    "</div>";
+  $("header").before(stats);
+  const [active, clicks] = stats.querySelectorAll("b");
+  const format = new Intl.NumberFormat(tr ? "tr-TR" : "en-US");
+  const key = "mo:presence";
+  let sequence = 0;
+  function session() {
+    try {
+      const now = Date.now();
+      const [id, time] = (localStorage.getItem(key) || "").split(".");
+      const token =
+        /^[0-9a-f]{32}$/.test(id) && now - Number(time) < 120000
+          ? id
+          : crypto.randomUUID().replaceAll("-", "");
+      localStorage.setItem(key, token + "." + now);
+      return token;
+    } catch {
+      return null;
+    }
+  }
+  async function refresh(kind = "pulse") {
+    if (
+      location.origin !== "https://navycoder70.github.io" ||
+      (kind === "pulse" && document.hidden)
+    )
+      return;
+    const current = ++sequence;
+    const id =
+      navigator.webdriver ||
+      navigator.globalPrivacyControl ||
+      navigator.doNotTrack === "1"
+        ? null
+        : session();
+    try {
+      const response = await fetch(
+        "https://ozlu-portfolio-stats.candyladybird1024.chatgpt.site/api/stats",
+        {
+          method: id ? "POST" : "GET",
+          body: id ? JSON.stringify({ id, kind }) : undefined,
+          keepalive: kind === "click",
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+          cache: "no-store",
+          signal: AbortSignal.timeout(9000),
+        },
+      );
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (current !== sequence) return;
+      if (
+        !Number.isSafeInteger(data.active) ||
+        !Number.isSafeInteger(data.clicks)
+      )
+        throw Error();
+      active.textContent = format.format(data.active);
+      clicks.textContent = format.format(data.clicks);
+      stats.dataset.ready = "true";
+    } catch {
+      if (current !== sequence) return;
+      active.textContent = clicks.textContent = "—";
+      delete stats.dataset.ready;
+    }
+  }
+  function track(event) {
+    if (!event.isTrusted || event.button > 1 || event.defaultPrevented) return;
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const url = new URL(link.href);
+    if (
+      url.origin ===
+        "https://denge-mehmet-ozlu.candyladybird1024.chatgpt.site" ||
+      (url.origin === location.origin &&
+        url.pathname !== location.pathname &&
+        (/^\/(en\/projects|tr\/projeler|en\/playground|tr\/playground)\//.test(
+          url.pathname,
+        ) ||
+          /\.pdf$/i.test(url.pathname) ||
+          /^\/(?!en\/|tr\/|evidence\/)[\w-]+(\/|\.html$)/.test(url.pathname)))
+    )
+      refresh("click");
+  }
+  document.addEventListener("click", track);
+  document.addEventListener("auxclick", track);
+  document.addEventListener("visibilitychange", () => refresh());
+  window.addEventListener("online", () => refresh());
+  setInterval(() => refresh(), 45000);
+  refresh();
+}
