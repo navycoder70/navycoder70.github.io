@@ -316,6 +316,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
   const desc=t("Filter working demos by audience and technology.","Demoları hedef kitleye ve teknolojiye göre filtrele.");
   page(archive,title,desc,
     "<h1>"+title+"</h1><p>"+desc+"</p>" +
+    link("/atolye/",t("Application workshop · 36 Turkish prototypes","Uygulama Atölyesi · 36 prototip")+" ↗") +
     cut('<div id="work"', '<section id="featured"') + ext.feature +
     cut('<section id="featured"', '<section id="ask"') +
     cut('<section id="ml"', '<section id="metrics"') +
@@ -862,6 +863,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     );
   }
 }
+urls.push(host + "/atolye/");
 urls.push(host + "/arcade/duo/");
 fs.writeFileSync(
   "sitemap.xml",

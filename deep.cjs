@@ -234,7 +234,13 @@ module.exports = ({
     article,
     "<h1>" +
       t("AI Playground", "Yapay zekâ atölyesi") +
-      '</h1><div class="actions">' +
+      '</h1><section class="studio"><small>36 · COMPUTER VISION / IoT / NLP / RL</small><h2>' +
+      t("Application workshop · Turkish", "Uygulama Atölyesi") + '</h2><p>' +
+      t("Try OCR on a synthetic plate, explore a simulated home or train a maze agent. City routes are illustrative.", "Örnek bir plakayı okut, sanal evi yönet veya bir ajana labirentten çıkmayı öğret. Şehir rotaları temsili verilerle hesaplanıyor.") +
+      '</p><div class="actions">' +
+      link("/atolye/",t("Explore 36 prototypes","36 prototipi incele")+" →","primary") +
+      ["KeşfetTR","PlakaAI","YuvaAI","DeneyAI"].map(name=>link("/atolye/#"+encodeURIComponent(name),name)).join("") +
+      '</div></section><div class="actions">' +
       [
         ["Atlas · RAG", path("atlas") + "#lab"],
         ["Mercek · SQL", path("mercek") + "#sqlLive"],

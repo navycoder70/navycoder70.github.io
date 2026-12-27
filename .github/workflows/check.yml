@@ -18,6 +18,11 @@ jobs:
       - run: node build.cjs
       - run: git diff --exit-code -- index.html en tr sitemap.xml
       - run: npm install --no-save --no-package-lock playwright-core@1.56.1
+      - name: Test application workshop
+        run: |
+          python -m http.server 8988 --bind 127.0.0.1 --directory atolye &
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8988/ > /dev/null
+          BROWSER=chrome node verify-atolye.cjs
       - run: node verify.cjs
         env:
           BROWSER: chrome

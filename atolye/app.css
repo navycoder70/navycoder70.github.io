@@ -1,0 +1,436 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f6f1;
+  color: #173334;
+  font:
+    15px/1.52 system-ui,
+    sans-serif;
+  --pine: #0d6858;
+  --line: #d8e2dd;
+}
+a {
+  color: var(--pine);
+  font-weight: 650;
+}
+header,
+main {
+  width: min(1320px, 94%);
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+header {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+header a {
+  text-decoration: none;
+}
+header a:last-child {
+  font-size: 24px;
+  letter-spacing: -1px;
+}
+header span {
+  color: #c85831;
+}
+main {
+  align-items: start;
+  margin: 24px auto 80px;
+}
+aside {
+  width: 255px;
+  position: sticky;
+  top: 15px;
+}
+#space {
+  flex: 1;
+  min-width: 0;
+}
+nav {
+  overflow: auto;
+  max-height: calc(100vh - 210px);
+  margin: 10px 0;
+}
+nav a {
+  display: block;
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+nav a:hover,
+button:hover {
+  background: #e2eee6;
+}
+nav a[aria-current] {
+  background: #15483f;
+  color: white;
+}
+nav small {
+  display: block;
+  font-weight: 400;
+  opacity: 0.82;
+}
+#hero {
+  border-radius: 23px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #103738, #125f51);
+  padding: 28px 34px;
+  color: white;
+}
+#hero small {
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  color: #adf4c9;
+}
+h1 {
+  margin: 5px 0;
+  font-size: clamp(34px, 5vw, 56px);
+  letter-spacing: -2px;
+  line-height: 1.18;
+}
+p {
+  margin: 7px 0;
+}
+#hero p {
+  color: #e0efe9;
+}
+.orb {
+  position: absolute;
+  right: 9%;
+  top: 20%;
+  width: 115px;
+  height: 115px;
+  border: 1px solid #a7ffd68a;
+  border-radius: 40% 60%;
+  transform: rotate(45deg);
+  box-shadow:
+    0 0 0 14px #c9ffb820,
+    0 0 0 30px #c9ffb81a,
+    0 0 0 48px #c9ffb815,
+    0 0 0 70px #c9ffb810;
+  pointer-events: none;
+}
+article {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: clamp(16px, 3vw, 30px);
+  overflow-wrap: anywhere;
+}
+#picks,
+#notes,
+.bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+  align-items: center;
+}
+#picks a {
+  border-radius: 24px;
+  background: #e3ece5;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 7px 13px;
+}
+#picks a[aria-current] {
+  background: #c8ed99;
+  color: #183733;
+}
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid #c9d8d1;
+  font: inherit;
+  padding: 10px 12px;
+  background: #fff;
+  color: inherit;
+}
+input,
+select,
+textarea {
+  display: block;
+  margin: 5px 0;
+  width: 100%;
+  font-weight: 450;
+  font-size: 16px;
+}
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+button {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+}
+button.primary {
+  background: var(--pine);
+  color: white;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 4px 0;
+}
+aside label {
+  font-size: 18px;
+}
+#count {
+  color: #55746b;
+}
+h2,
+h3 {
+  margin: 14px 0 9px;
+  letter-spacing: -0.5px;
+}
+h2 {
+  font-size: 22px;
+}
+.fields,
+.stats,
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 11px;
+  margin: 12px 0;
+}
+.stats > div {
+  background: #edf5ef;
+  border-radius: 14px;
+  padding: 14px;
+}
+.stats b {
+  display: block;
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+.stats small {
+  color: #32594c;
+  font-weight: 550;
+}
+.note,
+.warn {
+  background: #f3f6f5;
+  color: #47645e;
+  border-radius: 12px;
+  font-size: 14px;
+  padding: 13px 16px;
+  margin: 8px 0;
+}
+.warn {
+  background: #fff3dc;
+  color: #7b4418;
+}
+.tile {
+  background: #f7f8f5;
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+.tile strong {
+  display: block;
+}
+.on {
+  background: #d8f6a7;
+}
+.hot {
+  background: #ffe1cb;
+}
+.stop {
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 2px;
+}
+.stop small {
+  display: block;
+  color: #536b63;
+}
+svg,
+canvas,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: auto;
+  border-radius: 14px;
+}
+canvas {
+  touch-action: none;
+}
+svg {
+  background: #eef3e9;
+  width: 100%;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+.wide {
+  grid-column: 1/-1;
+}
+.checks input {
+  width: auto;
+  display: inline;
+}
+#msg {
+  color: #a03814;
+}
+details {
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+progress {
+  accent-color: #158669;
+  width: 100%;
+}
+#board {
+  max-width: 450px;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 3px;
+  margin: 16px auto;
+}
+#board button {
+  padding: 0;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 6px;
+  background: #e8efea;
+}
+#board .rock {
+  background: #314d48;
+}
+#board .bot {
+  background: #96dc6d;
+}
+#board .path {
+  background: #c4e7dd;
+}
+#board .goal {
+  background: #ffb076;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 800px) {
+  main {
+    display: block;
+    margin-top: 10px;
+  }
+  aside {
+    width: 100%;
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 115px;
+    align-items: end;
+    gap: 7px;
+  }
+  aside select {
+    margin-bottom: 9px;
+  }
+  nav {
+    grid-column: 1/-1;
+    display: flex;
+    margin: 0 0 8px;
+    white-space: nowrap;
+  }
+  nav small {
+    display: none;
+  }
+  #hero {
+    padding: 19px;
+  }
+  header {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .orb {
+    right: -70px;
+  }
+  #picks a {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stats b {
+    font-size: 19px;
+  }
+  .stats > div {
+    padding: 10px;
+  }
+  main > * {
+    min-width: 0;
+  }
+  .fields {
+    gap: 5px;
+  }
+}
+
+@media print {
+  header,
+  aside,
+  #picks,
+  #notes,
+  button,
+  .orb,
+  #hero small,
+  article > .note {
+    display: none;
+  }
+  main {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+  #hero {
+    color: #123;
+    background: white;
+    padding: 0;
+  }
+  #hero p {
+    color: #234;
+  }
+  article {
+    border: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 480px) {
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tiles button {
+    padding: 10px 5px;
+  }
+  .bar {
+    gap: 6px;
+  }
+  .bar button {
+    flex: 1 1 auto;
+  }
+}

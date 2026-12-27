@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Uygulama Atölyesi · Mehmet Özlü</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="app.css" />
+  <body>
+    <header>
+      <a href="/tr/playground/">← AI Lab</a><strong>Uygulama Atölyesi</strong
+      ><a href="/tr/">MÖ<span>.</span></a>
+    </header>
+    <main>
+      <aside>
+        <label
+          >Projeler <small id="count"></small
+          ><input id="find" placeholder="Proje ara…" type="search" /></label
+        ><select aria-label="Alan" id="category"></select>
+        <nav></nav>
+      </aside>
+      <div id="space">
+        <section id="hero">
+          <small id="group"></small>
+          <h1></h1>
+          <p id="description"></p>
+          <div class="orb"></div>
+        </section>
+        <div id="picks"></div>
+        <article></article>
+        <section id="notes">
+          <button id="copy">Bağlantıyı kopyala</button
+          ><button id="restart">Baştan başlat</button>
+        </section>
+      </div>
+    </main>
+    <script src="vendor/tesseract.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

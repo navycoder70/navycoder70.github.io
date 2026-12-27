@@ -234,6 +234,7 @@ const { chromium } = require("playwright-core"),
           document.querySelector("#timing").textContent.includes("200"),
         );
         await go(base + "playground/");
+        assert.equal(await p.getAttribute(".studio .primary","href"),"/atolye/");
         assert(await p.isVisible('a[href="/arcade/duo/?lang='+lang+'"]'));
         await p.waitForSelector("#nxdata tbody tr");
         assert.equal(await p.locator("#nxdata tbody tr").count(), 20);

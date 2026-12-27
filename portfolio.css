@@ -582,3 +582,7 @@ code b {
 .audience select { display:block; margin-top:6px; max-width:100%; padding:12px; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:12px; font:inherit }
 #work {scroll-margin-top:20px}
 #work .launch {margin-top:24px}
+
+.studio{background:var(--soft);border-radius:20px;padding:clamp(18px,3vw,34px);margin:22px 0;border:1px solid var(--line)}
+.studio h2{margin:10px 0}
+.studio small{font-weight:700;letter-spacing:1px;color:var(--blue)}
