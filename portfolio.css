@@ -602,3 +602,29 @@ p.note {
 .planning{margin-bottom:28px}
 .planning small{color:var(--text)}
 @media(max-width:480px){.reading-note{padding:15px}.career-flow{grid-template-columns:1fr;gap:8px}.career-flow span{display:inline;margin-right:10px}.career-flow b{display:inline}.career-flow p{margin-top:4px}}
+
+#credentials article {
+  padding: clamp(18px, 3vw, 32px);
+  margin-top: 18px;
+  align-items: flex-start;
+}
+#credentials .course-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+}
+#credentials .course-proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2000 / 1414;
+  object-fit: contain;
+  border: none;
+  border-radius: 8px;
+}
+#credentials h3 { margin: 10px 0; }
+#credentials .actions { margin: 12px 0 0; }
+@media (max-width: 760px) {
+  #credentials .course-proof { grid-template-columns: minmax(0, 1fr); }
+}
