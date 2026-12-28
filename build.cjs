@@ -110,7 +110,7 @@ for (const lang of ["en", "tr"]) {
     const html = `<!DOCTYPE html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Mehmet Özlü</title>
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${host + route}"><link rel="alternate" hreflang="tr" href="${host + tu}"><link rel="alternate" hreflang="en" href="${host + en}">
 <meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + (route.includes("/solutions/") ? "/showcase/excel.png" : img(project?.[0] || "bosphorus"))}"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route.includes("/solutions/") ? '<link rel="stylesheet" href="/solutions.css">' : ""}${route === archive ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route.includes("/solutions/") ? '<link rel="stylesheet" href="/solutions.css">' : ""}${route === archive ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>${route.endsWith("/blog/pusula-coder/")?'<link rel="stylesheet" href="/guide.css"><script defer src="/guide.js"></script>':""}
 <body>${route === root ? '<p class="now">' + t("This month I’m checking how often Atlas ranks the right source first.", "Bu ay Atlas’ta doğru kaynağın ne sıklıkla ilk sıraya çıktığını inceliyorum.") + "</p>" : ""}<header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root,t("Home","Ana Sayfa"))}${link(root+"solutions/",t("Business solutions","Kurumsal Çözümler"))}${link(root+"playground/","AI Lab")}${link(archive,t("Projects","Projeler"))}${link(root+"blog/",t("Writing","Teknik Yazılar"))}${link(root+"#experience",t("About","Hakkımda"))}${link(root+"#contact",t("Contact","İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
 <main>${body}</main><footer id="contact"><h2>${t("Get in touch", "İletişim")}</h2><p>${t("Open to remote software engineering and applied AI roles.", "Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.")}</p><div class="actions">${link("mailto:"+email,email)}${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}${link(cv, t("View résumé", "Özgeçmişi gör"))}</div></footer></body></html>`;
     write(route, html);
@@ -334,8 +334,10 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     link(archive+"#matcher", t("Match a job","İlan eşleştir")) +
     link(dashboard,t("Engineering dashboard","Mühendislik paneli")) + "</div>" +
     home.slice(home.indexOf('<section id="experience"'));
+  const guide = require("./guide.cjs")({t,root,link,esc,page,records:ev("credentials")});
   const credentials = require("./credentials.cjs")(ev("credentials"), t);
-  page(root,selection.role,summary,front + credentials);
+  const guideLink = '<div class="actions">'+link(guide.route,guide.title+" →","primary")+link(guide.route+"#try",t("Try the Python example","Python örneğini dene"))+'</div>';
+  page(root,selection.role,summary,front + credentials.replace("</h2>","</h2>"+guideLink));
   const title=t("Project archive","Proje arşivi");
   const desc=t("Filter working demos by audience and technology.","Demoları hedef kitleye ve teknolojiye göre filtrele.");
   page(archive,title,desc,
@@ -542,6 +544,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     "<h1>" +
       t("Engineering notes", "Mühendislik notları") +
       "</h1><ol><li>" +
+      link(guide.route,guide.title) + "</li><li>" +
       link(root + "blog/atlas-reader/", deep.article) +
       "</li><li>" +
       link(
