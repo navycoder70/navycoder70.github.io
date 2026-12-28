@@ -334,7 +334,8 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     link(archive+"#matcher", t("Match a job","İlan eşleştir")) +
     link(dashboard,t("Engineering dashboard","Mühendislik paneli")) + "</div>" +
     home.slice(home.indexOf('<section id="experience"'));
-  page(root,selection.role,summary,front);
+  const credentials = require("./credentials.cjs")(ev("credentials"), t);
+  page(root,selection.role,summary,front + credentials);
   const title=t("Project archive","Proje arşivi");
   const desc=t("Filter working demos by audience and technology.","Demoları hedef kitleye ve teknolojiye göre filtrele.");
   page(archive,title,desc,
