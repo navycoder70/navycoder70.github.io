@@ -628,3 +628,5 @@ p.note {
 @media (max-width: 760px) {
   #credentials .course-proof { grid-template-columns: minmax(0, 1fr); }
 }
+
+#credentials .academy-proof img { max-width: 208px; aspect-ratio: 1; margin: auto; }

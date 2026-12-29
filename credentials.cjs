@@ -1,11 +1,15 @@
 module.exports = (records,t)=>{
   if (!records.length) return "";
   const escape = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-  const items = records.map(({issuer,course,topics,title,url,unit,date,preview,project,verification,verify})=>{
+  const items = records.map(({issuer,course,topics,title,url,unit,date,preview,project,verification,verify,badge,validUntil})=>{
     const proof = new URL(url);
     if (proof.protocol !== "https:" || proof.username || proof.password || !title || !issuer)
       throw Error("Invalid public credential");
     const issued = new Intl.DateTimeFormat(t("en-GB","tr-TR"),{dateStyle:"long",timeZone:"UTC"}).format(new Date(date));
+    if (badge) {
+      const until = new Intl.DateTimeFormat(t("en-GB","tr-TR"),{dateStyle:"long",timeZone:"UTC"}).format(new Date(validUntil));
+      return '<article class="course-proof academy-proof"><a href="'+escape(proof.href)+'"><img src="'+escape(badge)+'" alt="'+escape(title)+' · '+escape(issuer)+'" loading="lazy" width="400" height="400"></a><div><small>'+escape(issuer)+' · '+t("Course badge","Kurs rozeti")+'</small><h3>'+escape(title)+'</h3><p>'+escape(t(...topics))+'</p><small>'+t("Issued","Veriliş")+' · <time datetime="'+escape(date)+'">'+issued+'</time><br>'+t("Valid until","Geçerlilik sonu")+' · <time datetime="'+escape(validUntil)+'">'+until+'</time></small><div class="actions"><a class="primary" href="'+escape(proof.href)+'">'+t("Verify badge","Rozeti doğrula")+'</a></div></div></article>';
+    }
     if ((preview || verification) && project) {
       const safe = value => {
         const u = new URL(value);

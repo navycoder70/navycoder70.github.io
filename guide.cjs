@@ -4,6 +4,7 @@ module.exports = ({ t, root, link, esc, page, records }) => {
   const title = t("How I trained Pusula-Coder", "Pusula-Coder’ı nasıl eğittim?");
   const intro = t("I wanted to see whether a small model could solve more Python problems after studying worked examples. Here’s what I tried on my laptop and how to try the result yourself.",
     "Çözümlü örneklerle çalışan küçük bir model, daha önce görmediği Python sorularında daha başarılı olur mu? Bunu dizüstü bilgisayarımda denedim. Aynı modeli sen de kullanabilirsin.");
+  records = records.filter(r => r.issuer === "Hugging Face");
   const model = records.find(r=>r.verification);
   const py = fs.readFileSync("evidence/pusula.py","utf8").replace(/^\uFEFF/,"");
   const code = s=>'<pre tabindex="0"><code>'+esc(s)+'</code></pre>';
