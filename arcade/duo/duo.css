@@ -586,3 +586,5 @@ aside {
     min-width: 0;
   }
 }
+
+.nick{display:flex;align-items:center;gap:12px;margin:18px 0;flex-wrap:wrap}.nick label,.second{font-weight:650}.nick #nickname{width:min(100%,265px);margin:0}.second{display:block;font-size:14px;margin-top:20px}.second input{font-weight:400}#turn{overflow-wrap:anywhere}@media(max-width:620px){.nick #nickname{width:100%}.nick{gap:6px}}

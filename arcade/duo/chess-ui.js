@@ -78,15 +78,15 @@ export function chessPanel(s, side, can, sel, flip, promote, t, local) {
  <div class="chessline">${!s.winner ? (local ? (s.moves.length ? btn("takeback", t("Geri al", "Undo")) : "") : response || (s.moves.length ? btn("undo", t("Geri alma iste", "Ask to undo")) : "") + btn("draw", t("Beraberlik öner", "Offer draw"))) + btn("resign", t("Terk et", "Resign")) : ""}</div>
  <div class="chessline"><b>${t("Hamleler", "Moves")} · ${moves.length}</b>${btn("pgn", "PGN ↓")}</div><div class="history">${moves.map((m, i) => (i % 2 ? "" : "<small>" + (1 + i / 2) + ".</small>") + "<span>" + m.san + "</span>").join("")}</div>`;
 }
-export function download(s) {
+export function download(s, players) {
   const b = engine(s);
   b.header(
     "Event",
     "Duet",
     "White",
-    s.white === 1 ? "Coral" : "Ocean",
+    players[s.white - 1],
     "Black",
-    s.white === 1 ? "Ocean" : "Coral",
+    players[2 - s.white],
     "Result",
     s.winner === 3
       ? "1/2-1/2"

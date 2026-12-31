@@ -38,8 +38,16 @@ const rules = [
   ),
 ];
 const faces = ["🍋", "🐋", "🪐", "🦊", "🌈", "🍄", "🌵", "🚀"];
-const names = [t("Mercan", "Coral"), t("Deniz", "Ocean")];
+const defaults = [t("Mercan", "Coral"), t("Deniz", "Ocean")];
 const disk = "mo-duet-v1";
+let myName = "";
+function nickname(value) {
+  if (typeof value !== "string") return "";
+  return [...value.normalize("NFC").replace(/[^\p{L}\p{M}\p{N} ._'’-]/gu, "").trim().replace(/\s+/g, " ")].slice(0, 20).join("");
+}
+function playerNames() {
+  return defaults.map((fallback, i) => nickname(room?.names?.[i]) || fallback);
+}
 let me,
   code,
   side,
@@ -68,7 +76,7 @@ const act = (id, label, cls = "") =>
 function remember() {
   if (local) return;
   try {
-    sessionStorage.setItem(disk, JSON.stringify({ me, code, side, room }));
+    sessionStorage.setItem(disk, JSON.stringify({ me, code, side, room, myName }));
   } catch {
     /* tab only */
   }
@@ -83,9 +91,11 @@ function notice(text) {
 function enter(prefill = "") {
   $("main").innerHTML =
     `<div class="eyebrow">DEV ARCADE &nbsp; / &nbsp; 02</div><h1>${t("İki kişilik oyunlar", "Games for two")}</h1><p>${t("Bir oyun seç ve oda aç. Davet bağlantısını arkadaşına gönder.", "Choose a game, create a room and send the invite link to a friend.")}</p>
+ <div class="nick"><label for="nickname">${t("Oyuncu adın", "Your name")}</label><input autocomplete="off" id="nickname" maxlength="20" placeholder="${t("Takma ad (isteğe bağlı)", "Nickname (optional)")}"><small>${t("Rakibin bu adı görür. Boş bırakırsan oyun bir ad seçer.", "Your opponent sees this name. Leave blank for a default.")}</small></div>
  <div class="lobby"><div class="panel"><h2>${t("Oyun seç", "Pick a game")}</h2><div class="options">
  ${titles.map((name, i) => `<button data-act="pick${i}" aria-pressed="${i === game}"><span class="tile">${["● ○", "✦ ✦", "★", "♞"][i]}</span><span><b>${name}</b><small>${rules[i]}</small></span><i></i></button>`).join("")}
  </div>${act("host", t("Oda oluştur →", "Create a room →"), "primary wide")}
+ <label class="second" for="second">${t("Aynı cihazda ikinci oyuncu", "Second player on this device")}<input id="second" autocomplete="off" maxlength="20" placeholder="${defaults[1]}"></label>
  ${act("local", t("Aynı cihazda oyna", "Play on one device"), "wide local")}<label class="alt"><input type="checkbox" id="backup">${t("Önce diğer sunucuyu dene", "Try the other relay first")}</label></div>
  <div class="panel join"><div class="stamp">✉</div><h2>${t("Davetin mi var?", "Got an invite?")}</h2><p>${t("Davet bağlantısını veya oda kodunu yapıştır.", "Paste an invite link or room code.")}</p>
  <form><label for="key">${t("Oda kodu", "Room code")}</label><input id="key" autocomplete="off" maxlength="1024" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX"><button class="primary wide" type="submit">${t("Odaya katıl", "Join room")}</button></form><p id="error" role="alert"></p></div></div>
@@ -93,7 +103,7 @@ function enter(prefill = "") {
   if (prefill) {
     $("#key").value = pretty(prefill);
     $(".join").classList.add("invited");
-    $(".join").scrollIntoView({ block: "nearest" });
+    $("#nickname").focus();
   }
   $("form").onsubmit = (e) => {
     e.preventDefault();
@@ -150,7 +160,8 @@ function invite() {
   );
 }
 function render() {
-  const s = room && view(room.state),
+  const names = playerNames(),
+    s = room && view(room.state),
     online = live(),
     status = state();
   if (selectionRev !== room?.rev) {
@@ -158,6 +169,7 @@ function render() {
     selectionRev = room?.rev;
   }
   const id = [
+    ...names,
     selected,
     flipped,
     promotion,
@@ -185,7 +197,7 @@ function render() {
  <small>${room.wins[i]} ${t("galibiyet", "wins")}${s.game === "chess" ? " · " + (s.white === i + 1 ? t("Beyaz", "White") : t("Siyah", "Black")) : s.game === "orbit" ? "" : " · " + s.score[i] + t(" puan", " points")}</small></div>`,
    )
    .join("")}</div>
- <strong id="turn" role="status">${s.winner ? (s.winner === 3 ? t("Berabere!", "Draw!") : local ? names[s.winner - 1] + t(" kazandı!", " wins!") : s.winner === side ? t("Kazandın!", "You won!") : t("Rakibin kazandı", "Opponent won")) : !online ? status : pending ? t("Hamle gönderiliyor…", "Sending move…") : s.second !== -1 ? t("Kartları hatırla…", "Remember the cards…") : local ? t("Sıra · ", "Turn · ") + names[s.turn - 1] : s.turn === side ? t("Sıra sende", "Your turn") : t("Rakibin oynuyor", "Opponent’s turn")}</strong>
+ <strong id="turn" role="status">${s.winner ? (s.winner === 3 ? t("Berabere!", "Draw!") : local ? names[s.winner - 1] + t(" kazandı!", " wins!") : s.winner === side ? t("Kazandın!", "You won!") : names[s.winner - 1] + t(" kazandı!", " wins!")) : !online ? status : pending ? t("Hamle gönderiliyor…", "Sending move…") : s.second !== -1 ? t("Kartları hatırla…", "Remember the cards…") : local ? t("Sıra · ", "Turn · ") + names[s.turn - 1] : s.turn === side ? t("Sıra sende", "Your turn") : t("Sıra · ", "Turn · ") + names[s.turn - 1]}</strong>
  ${
    s.game === "chess"
      ? chessPanel(
@@ -291,7 +303,10 @@ function incoming(m) {
       if (m.rev === room.rev) beginHide();
       return;
     }
-    if (apply(room, m.from, m)) update();
+    if (apply(room, m.from, m)) {
+      if (m.type === "join") room.names = [myName, nickname(m.name)];
+      update();
+    }
     else if (m.from === room.guest) {
       broadcast(m.request);
       render();
@@ -359,7 +374,7 @@ function action(type, values = {}) {
 }
 function ping() {
   if (ready && !fully && !departed && !closed) {
-    if (side === 2) post(pending || { type: "join" });
+    if (side === 2) post(pending || { type: "join", name: myName });
     else if (room.guest) broadcast();
   }
   render();
@@ -369,6 +384,8 @@ async function openRoom(c, role, session) {
   side = role;
   me = session?.me || token();
   room = session?.room || (role === 1 ? lobby(games[game], me) : null);
+  myName = nickname(session ? session.myName ?? room?.names?.[role-1] : $("#nickname").value);
+  if (role === 1 && !room.names) room.names = [myName, ""];
   startTime = Date.now();
   history.replaceState(null, "", "#play=" + c);
   $("#lang").href = "?lang=" + t("en", "tr") + location.hash;
@@ -436,6 +453,7 @@ document.addEventListener("click", async (e) => {
     side = 1;
     me = "one";
     room = lobby(games[game], me);
+    room.names = [nickname($("#nickname").value), nickname($("#second").value)];
     apply(room, "two", { type: "join" });
     update();
     return;
@@ -448,7 +466,7 @@ document.addEventListener("click", async (e) => {
     promotion = selected = "";
     render();
   }
-  if (id === "pgn") download(room.state);
+  if (id === "pgn") download(room.state, playerNames());
   if (["undo", "takeback", "draw", "accept", "decline"].includes(id))
     action(id);
   if (
