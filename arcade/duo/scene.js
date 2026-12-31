@@ -1,7 +1,20 @@
 import * as T from "./three.module.min.js";
 
-// The orthographic lens looks down at sin(angle) = .8. Every projected
-// square lines up with a real, keyboard-operable button at all viewport sizes.
+// Keep the orthographic camera and accessible button grid on one projection.
+const width=8.8, height=8.2, tilt=.88;
+const picker = new T.Raycaster();
+const targets = [];
+let inFlight = false;
+export function pickSquare(stage, x, y) {
+  if(stage !== current || inFlight) return;
+  const rect = renderer.domElement.getBoundingClientRect();
+  picker.setFromCamera({
+    x:2*(x-rect.left)/rect.width-1,
+    y:1-2*(y-rect.top)/rect.height
+  },camera);
+  const hit=picker.intersectObjects(targets,true)[0];
+  if(hit) return hit.object.parent.userData.square;
+}
 const model = new Map(), pool = [], tiles = [];
 let renderer, scene, camera, frame;
 const material = (color, roughness=.42, metalness=.06) =>
@@ -86,8 +99,8 @@ function init() {
   renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:true,preserveDrawingBuffer:true});
   canvas.setAttribute("aria-hidden","true");
   scene=new T.Scene();
-  camera=new T.OrthographicCamera(-4.4,4.4,3.8,-3.8,.1,50);
-  camera.position.set(0,16,12);
+  camera=new T.OrthographicCamera(-width/2,width/2,height/2,-height/2,.1,50);
+  camera.position.set(0,20*tilt,20*Math.sqrt(1-tilt*tilt));
   camera.lookAt(0,0,0);
   scene.add(new T.HemisphereLight(0xfff7ef,0xcab8ab,1.67));
   const sun=new T.DirectionalLight(0xffefd8,2.16);
@@ -124,7 +137,7 @@ const resize=new ResizeObserver(()=>{if(current?.isConnected)draw()});
 function draw(){
   const w=Math.min(1550,Math.ceil(current.clientWidth*Math.min(2,window.devicePixelRatio+0.5)));
   if(!w)return;
-  if(renderer.domElement.width!==w)renderer.setSize(w,Math.round(w*7.6/8.8),false);
+  if(renderer.domElement.width!==w)renderer.setSize(w,Math.round(w*height/width),false);
   renderer.render(scene,camera);
 }
 export function paint(stage, move, motion, onLoss){
@@ -133,6 +146,10 @@ export function paint(stage, move, motion, onLoss){
   renderer.domElement.onwebglcontextlost=onLoss;
   cancelAnimationFrame(frame);
   resize.disconnect();current=stage;
+  stage.style.aspectRatio = width+" / "+height;
+  stage.style.setProperty("--files", (50-400/width)+"%");
+  stage.style.setProperty("--ranks", (50-400*tilt/height)+"%");
+  targets.length=0;
   stage.append(renderer.domElement);
   stage.classList.add("volume");
   const squares=[...stage.querySelectorAll("[data-sq]")];
@@ -141,7 +158,7 @@ export function paint(stage, move, motion, onLoss){
   for(const [i,el] of squares.entries()){
     const c=el.classList;
     tiles[i].material.color.setHex(c.contains("danger")?0xd85440:c.contains("selected")?0xffb636:
-      c.contains("recent")?0xa7c657:c.contains("dark")?0x327061:0xe4cc9d);
+      c.contains("dark")?0x885334:0xe4cc9d);
     const icon=el.querySelector(".piece");
     if(!icon)continue;
     const slot=pool[moving++], color=icon.classList.contains("w")?"w":"b";
@@ -151,8 +168,10 @@ export function paint(stage, move, motion, onLoss){
       slot.name=key;slot.add(piece(icon.dataset.kind,color));
     }
     slot.visible=true;
+    slot.children[1].userData.square=el.dataset.sq;
+    targets.push(slot.children[1]);
     const end=tiles[i].position.clone();end.y=.006;slot.position.copy(end);
-    slot.children[1].position.y=motion && c.contains("selected") ? .10 : 0;
+    slot.children[1].position.y=0;
     if(!motion || !move)continue;
     const to=el.dataset.sq;
     let from=to===move.to?move.from:null;
@@ -167,7 +186,8 @@ export function paint(stage, move, motion, onLoss){
   }
   for(let i=moving;i<pool.length;i++)pool[i].visible=false;
   resize.observe(stage);
-  if(!flights.length){draw();return}
+  inFlight=flights.length>0;
+  if(!inFlight){draw();return}
   const start=performance.now();
   function tick(now){
     if(!stage.isConnected)return;
@@ -178,6 +198,7 @@ export function paint(stage, move, motion, onLoss){
     }
     draw();
     if(u<1)frame=requestAnimationFrame(tick);
+    else inFlight=false;
   }
   tick(start);
 }

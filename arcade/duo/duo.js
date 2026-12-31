@@ -136,6 +136,10 @@ function showChess(s){
     control.disabled=true;control.setAttribute("aria-pressed","false");
     control.textContent=t("Sarsıntı kapalı","Shake off");
   }
+  // Keep the board fixed when a turn label changes or promotion is offered.
+  $(".chess-room .play>.bar small").before($("#turn"));
+  const promote=$(".promote");
+  if(promote)stage.append(promote);
   const panel=$(".ledger");
   $("aside").prepend(panel);
   if(cpu)panel.insertAdjacentHTML("afterbegin",'<div class="cpu-status"><b>♞ '+t("Yapay zekâ","Computer")+'</b><strong>'+levels[cpu]+'</strong></div>');
@@ -157,10 +161,14 @@ function showChess(s){
   const draw=module=>{
     if(!stage.isConnected)return;
     scene=module;
+    stage.classList.remove("loading-volume");
     try{scene.paint(stage,move,motion,flat)}catch{flat()}
   };
   if(scene)draw(scene);
-  else import("./scene.js").then(draw).catch(flat);
+  else {
+    stage.classList.add("loading-volume");
+    import("./scene.js").then(draw).catch(flat);
+  }
 }
 function remember() {
   if (local) return;
@@ -508,7 +516,15 @@ async function openRoom(c, role, session) {
   }
 }
 document.addEventListener("click", async (e) => {
-  const button = e.target.closest("button");
+  let button = e.target.closest("button");
+  const stage = e.target.closest(".studio.volume");
+  // A tall piece may extend past its square. Test the actual mesh for
+  // pointer clicks, keeping keyboard activation and move markers on the grid.
+  if (stage && scene && e.detail && !promotion &&
+      !button?.matches(".legal,.capture,:disabled")) {
+    const sq = scene.pickSquare(stage,e.clientX,e.clientY);
+    if (sq) button = stage.querySelector('[data-sq="'+sq+'"]');
+  }
   if (!button || button.disabled) return;
   const id = button.dataset.act;
   if (button.dataset.sq || button.dataset.promote) {
