@@ -12,7 +12,7 @@ $("#home").href = "/" + lang + "/";
 $("#solo").href = "../?lang=" + lang;
 $("#solo").textContent = t("Tek kişilik oyunlar", "Solo games");
 $("#lang").textContent = t("EN", "TR");
-$("#lang").href = "?lang=" + t("en", "tr") + location.hash;
+$("#lang").href = "?lang=" + t("en", "tr") + (params.get("game")==="chess"?"&game=chess":"") + location.hash;
 const titles = [
   t("Yörünge", "Orbit"),
   t("İkizler", "Twins"),
@@ -73,6 +73,95 @@ let me,
   fully = false;
 const act = (id, label, cls = "") =>
   '<button class="' + cls + '" data-act="' + id + '">' + label + "</button>";
+const levels = { easy:t("Başlangıç","Beginner"), medium:t("Orta","Intermediate"), hard:t("İleri","Advanced") };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let cpu = "", volume = true, shake = true, task, previous = "", lastRound, scene;
+try {
+  volume = localStorage.duetView !== "flat";
+  shake = localStorage.duetShake !== "off";
+} catch {}
+function stopComputer() {
+  if (!task) return;
+  clearTimeout(task.timer);
+  task.worker?.terminate();
+  task = null;
+}
+function computerTurn() {
+  stopComputer();
+  const s=room.state;
+  if(!cpu || s.turn !== 2 || s.winner || closed)return;
+  const turn = task = { rev:room.rev };
+  const start=performance.now();
+  const finish=move=>{
+    if(task!==turn || closed || turn.rev!==room.rev)return;
+    clearTimeout(turn.timer);
+    turn.worker?.terminate();
+    turn.timer=setTimeout(()=>{
+      if(task!==turn || closed || turn.rev!==room.rev)return;
+      task=null;
+      if(!apply(room,room.guest,{type:"move",i:move,rev:room.rev})){
+        notice(t("Hamle üretilemedi.","Move failed."));
+        return;
+      }
+      update();
+    },Math.max(0,480-performance.now()+start));
+  };
+  const fallback=async()=>{
+    if(task!==turn || turn.retry)return;
+    turn.retry=true;
+    turn.worker?.terminate();
+    try{
+      const {chooseMove}=await import("./computer.js");
+      if(task===turn)finish(chooseMove(s.moves,cpu,{budget:320}));
+    }catch{
+      if(task===turn){
+        notice(t("Yedek hamle kullanılıyor.","Using a fallback move."));
+        finish(engine(s).moves({verbose:true})[0]?.lan);
+      }
+    }
+  };
+  try{
+    turn.worker=new Worker(new URL("./think.js",import.meta.url),{type:"module"});
+    turn.worker.onmessage=e=>finish(e.data);
+    turn.worker.onerror=e=>{e.preventDefault();fallback()};
+    turn.timer=setTimeout(fallback,5000);
+    turn.worker.postMessage({moves:s.moves,level:cpu});
+  }catch{fallback()}
+}
+function showChess(s){
+  const stage = $(".studio");
+  if(!stage)return;
+  if(reduced.matches){
+    const control=$('[data-act="shake"]');
+    control.disabled=true;control.setAttribute("aria-pressed","false");
+    control.textContent=t("Sarsıntı kapalı","Shake off");
+  }
+  const panel=$(".ledger");
+  $("aside").prepend(panel);
+  if(cpu)panel.insertAdjacentHTML("afterbegin",'<div class="cpu-status"><b>♞ '+t("Yapay zekâ","Computer")+'</b><strong>'+levels[cpu]+'</strong></div>');
+  const key=s.moves.join(" ");
+  const added=lastRound===s.round && key!==previous && s.moves.slice(0,-1).join(" ")===previous;
+  const move=added?engine(s).history({verbose:true}).at(-1):null;
+  previous=key;lastRound=s.round;
+  const motion=!reduced.matches;
+  if(move && motion && shake && (move.captured || s.reason==="mate")){
+    stage.classList.add("impact");
+  }
+  if(!volume)return;
+  function flat(){
+    if(!stage.isConnected)return;
+    volume=false;
+    render();
+    notice(t("3D kullanılamadı. 2D tahta açık.","3D unavailable. Using the 2D board."));
+  }
+  const draw=module=>{
+    if(!stage.isConnected)return;
+    scene=module;
+    try{scene.paint(stage,move,motion,flat)}catch{flat()}
+  };
+  if(scene)draw(scene);
+  else import("./scene.js").then(draw).catch(flat);
+}
 function remember() {
   if (local) return;
   try {
@@ -90,10 +179,15 @@ function notice(text) {
 }
 function enter(prefill = "") {
   $("main").innerHTML =
-    `<div class="eyebrow">DEV ARCADE &nbsp; / &nbsp; 02</div><h1>${t("İki kişilik oyunlar", "Games for two")}</h1><p>${t("Bir oyun seç ve oda aç. Davet bağlantısını arkadaşına gönder.", "Choose a game, create a room and send the invite link to a friend.")}</p>
+    `<div class="eyebrow">DEV ARCADE &nbsp; / &nbsp; 02</div><h1>${game===3?t("3D Satranç","3D Chess"):t("İki kişilik oyunlar", "Games for two")}</h1><p>${t("Bir arkadaşınla oyna veya satrançta yapay zekâya meydan oku.", "Play with a friend or challenge the computer at chess.")}</p>
  <div class="nick"><label for="nickname">${t("Oyuncu adın", "Your name")}</label><input autocomplete="off" id="nickname" maxlength="20" placeholder="${t("Takma ad (isteğe bağlı)", "Nickname (optional)")}"><small>${t("Rakibin bu adı görür. Boş bırakırsan oyun bir ad seçer.", "Your opponent sees this name. Leave blank for a default.")}</small></div>
+ <section class="machine" id="machine" ${game===3?"":"hidden"}>
+ <div class="rook" aria-hidden="true">♞</div><div><small>DUET / 3D</small><h2>${t("Yapay zekâya karşı","Play the computer")}</h2>
+ <div class="levels">${Object.entries(levels).map(([id,label])=>`<label><input type="radio" name="level" value="${id}" ${id==="easy"?"checked":""}><span>${label}</span></label>`).join("")}</div></div>
+ <div class="launch"><select id="color" aria-label="${t("Taş rengin","Your color")}"><option value="1">♔ ${t("Beyaz","White")}</option><option value="2">♚ ${t("Siyah","Black")}</option></select>
+ ${act("cpu",t("Maçı başlat","Start game"),"start-machine")}</div></section>
  <div class="lobby"><div class="panel"><h2>${t("Oyun seç", "Pick a game")}</h2><div class="options">
- ${titles.map((name, i) => `<button data-act="pick${i}" aria-pressed="${i === game}"><span class="tile">${["● ○", "✦ ✦", "★", "♞"][i]}</span><span><b>${name}</b><small>${rules[i]}</small></span><i></i></button>`).join("")}
+ ${titles.map((name, i) => `<button data-act="pick${i}" aria-pressed="${i === game}"><span class="tile">${["● ○", "✦ ✦", "★", "♞"][i]}</span><span><b>${name}${i===3?t(" · 3D ve yapay zekâ"," · 3D and AI"):""}</b><small>${rules[i]}</small></span><i></i></button>`).join("")}
  </div>${act("host", t("Oda oluştur →", "Create a room →"), "primary wide")}
  <label class="second" for="second">${t("Aynı cihazda ikinci oyuncu", "Second player on this device")}<input id="second" autocomplete="off" maxlength="20" placeholder="${defaults[1]}"></label>
  ${act("local", t("Aynı cihazda oyna", "Play on one device"), "wide local")}<label class="alt"><input type="checkbox" id="backup">${t("Önce diğer sunucuyu dene", "Try the other relay first")}</label></div>
@@ -126,6 +220,7 @@ function live() {
   );
 }
 function state() {
+  if (cpu) return t("Yapay zekâ · ","Computer · ")+levels[cpu];
   if (local) return t("Aynı cihaz · İki oyuncu", "One device · Two players");
   if (departed)
     return t(
@@ -169,7 +264,7 @@ function render() {
     selectionRev = room?.rev;
   }
   const id = [
-    ...names,
+    ...names, volume, shake,
     selected,
     flipped,
     promotion,
@@ -182,33 +277,33 @@ function render() {
   old = id;
   const label = t("Oda kodu", "Room code");
   $("main").innerHTML =
-    `<div class="bar"><div class="eyebrow">DEV ARCADE / DUO</div>${act("leave", t("Odadan çık", "Leave room"))}</div>
+    `<div class="bar"><div class="eyebrow">DEV ARCADE / DUO</div>${act("leave", cpu ? t("Oyun seçimi","Game selection") : t("Odadan çık", "Leave room"))}</div>
  <div class="connection ${online ? "online" : ""}" role="status">${status}</div>
  ${
    !s || fully
      ? ""
-     : `<div class="arena ${local ? "localgame" : ""} ${!room.guest ? "wait" : ""}"><div class="play panel"><div class="bar"><h2>${titles[games.indexOf(s.game)]}</h2><small>${t("El", "Round")} ${s.round}</small></div>
+     : `<div class="arena ${s.game==="chess"?"chess-room":""} ${local ? "localgame" : ""} ${!room.guest ? "wait" : ""}"><div class="play panel"><div class="bar"><h2>${titles[games.indexOf(s.game)]}</h2><small>${t("El", "Round")} ${s.round}</small></div>
  <div class="players">${names
    .map(
      (
        n,
        i,
-     ) => `<div class="p${i + 1} ${s.turn === i + 1 && !s.winner ? "active" : ""}"><b>${i ? "◆" : "●"} ${n} ${!local && side === i + 1 ? t("(sen)", "(you)") : ""}</b>
+     ) => `<div class="p${i + 1} ${s.turn === i + 1 && !s.winner ? "active" : ""}"><b>${i ? "◆" : "●"} ${n} ${(!local || cpu) && side === i + 1 ? t("(sen)", "(you)") : ""}</b>
  <small>${room.wins[i]} ${t("galibiyet", "wins")}${s.game === "chess" ? " · " + (s.white === i + 1 ? t("Beyaz", "White") : t("Siyah", "Black")) : s.game === "orbit" ? "" : " · " + s.score[i] + t(" puan", " points")}</small></div>`,
    )
    .join("")}</div>
- <strong id="turn" role="status">${s.winner ? (s.winner === 3 ? t("Berabere!", "Draw!") : local ? names[s.winner - 1] + t(" kazandı!", " wins!") : s.winner === side ? t("Kazandın!", "You won!") : names[s.winner - 1] + t(" kazandı!", " wins!")) : !online ? status : pending ? t("Hamle gönderiliyor…", "Sending move…") : s.second !== -1 ? t("Kartları hatırla…", "Remember the cards…") : local ? t("Sıra · ", "Turn · ") + names[s.turn - 1] : s.turn === side ? t("Sıra sende", "Your turn") : t("Sıra · ", "Turn · ") + names[s.turn - 1]}</strong>
+ <strong id="turn" role="status">${s.winner ? (s.winner === 3 ? t("Berabere!", "Draw!") : local ? names[s.winner - 1] + t(" kazandı!", " wins!") : s.winner === side ? t("Kazandın!", "You won!") : names[s.winner - 1] + t(" kazandı!", " wins!")) : !online ? status : pending ? t("Hamle gönderiliyor…", "Sending move…") : s.second !== -1 ? t("Kartları hatırla…", "Remember the cards…") : cpu && s.turn===2 ? t("Yapay zekâ düşünüyor…","Computer is thinking…") : local ? t("Sıra · ", "Turn · ") + names[s.turn - 1] : s.turn === side ? t("Sıra sende", "Your turn") : t("Sıra · ", "Turn · ") + names[s.turn - 1]}</strong>
  ${
    s.game === "chess"
      ? chessPanel(
          s,
          side,
-         online && !pending && (local || side === s.turn),
+         online && !pending && !s.winner && ((local && !cpu) || side === s.turn),
          selected,
          flipped,
          promotion,
          t,
-         local,
+         local, cpu, volume, shake,
        )
      : `<div class="board ${s.game}">${s.grid
          .map((v, i) => {
@@ -239,12 +334,13 @@ function render() {
  </div>`
  } ${
    s.winner
-     ? `<div class="panel again"><h3>${t("Bir el daha?", "Play again?")}</h3>${side === 1 ? `<select aria-label="${t("Sonraki oyun", "Next game")}" id="choose">${titles.map((title, i) => '<option value="' + games[i] + '" ' + (room.next === games[i] ? "selected" : "") + ">" + title + "</option>").join("")}</select>` : titles[games.indexOf(room.next)]}
+     ? `<div class="panel again"><h3>${t("Bir el daha?", "Play again?")}</h3>${side === 1 && !cpu ? `<select aria-label="${t("Sonraki oyun", "Next game")}" id="choose">${titles.map((title, i) => '<option value="' + games[i] + '" ' + (room.next === games[i] ? "selected" : "") + ">" + title + "</option>").join("")}</select>` : titles[games.indexOf(room.next)]}
  ${local ? act("again", t("Yeni el", "New round"), "wide primary") : room.votes[side - 1] ? "<p>" + t("Rakibin onayı bekleniyor.", "Waiting for confirmation.") + "</p>" : act("again", t("Hazırım", "Ready"), "wide primary")}</div>`
      : ""
  }</aside></div>`
  }
  <footer>${local ? "" : t("Bağlantı kesilirse aynı sekmeyi açık bırak. Tekrar bağlanmayı otomatik deneyeceğiz.", "Keep this tab open if disconnected. We will try to reconnect automatically.")}</footer>`;
+  if (s?.game === "chess" && !fully) showChess(s);
   const log = $(".history");
   if (log) log.scrollTop = log.scrollHeight;
 }
@@ -261,6 +357,7 @@ function broadcast(reject) {
 function update() {
   remember();
   render();
+  if (cpu) computerTurn();
   if (side === 1) {
     broadcast();
 
@@ -355,13 +452,17 @@ function action(type, values = {}) {
     next: room.next,
   };
   if (local) {
-    const actor = room.state.turn === 1 ? room.host : room.guest;
+    const actor = cpu || room.state.turn === 1 ? room.host : room.guest;
     if (type === "again") {
+      const white=room.state.white;
       apply(room, room.host, cmd);
       apply(room, room.guest, { ...cmd, rev: room.rev });
+      if(cpu)room.state.white=room.state.turn=white;
     } else if (type === "takeback") {
-      if (apply(room, room.host, { ...cmd, type: "undo" }))
-        apply(room, room.guest, { type: "accept", rev: room.rev });
+      do {
+        if (!apply(room, room.host, {type:"undo",rev:room.rev})) break;
+        if (!apply(room, room.guest, { type:"accept",rev:room.rev })) break;
+      } while(cpu && room.state.turn===2 && room.state.moves.length);
     } else apply(room, type === "game" ? room.host : actor, cmd);
     update();
   } else if (side === 1) {
@@ -417,7 +518,7 @@ document.addEventListener("click", async (e) => {
       pending ||
       s.winner ||
       s.game !== "chess" ||
-      (!local && s.turn !== side)
+      ((!local || cpu) && s.turn !== side)
     )
       return;
     const sq = button.dataset.sq,
@@ -444,18 +545,41 @@ document.addEventListener("click", async (e) => {
   if (!id) return;
   if (id.startsWith("pick")) {
     game = Number(id.at(-1));
+    $("#machine").hidden=game!==3;
+    $("h1").textContent=game===3?t("3D Satranç","3D Chess"):t("İki kişilik oyunlar", "Games for two");
+    if(game===3)$("#machine").scrollIntoView({block:"center",behavior:reduced.matches?"instant":"smooth"});
     document
       .querySelectorAll(".options button")
       .forEach((b, i) => b.setAttribute("aria-pressed", String(game === i)));
   }
-  if (id === "local") {
+  if (id === "view" || id === "shake") {
+    if (id==="view") volume=!volume;
+    else shake=!shake;
+    try{
+      localStorage.duetView=volume?"volume":"flat";
+      localStorage.duetShake=shake?"on":"off";
+    }catch{}
+    render();
+    return;
+  }
+  if (id === "local" || id === "cpu") {
+    if(id==="cpu"){
+      game=3;
+      cpu=$('input[name="level"]:checked').value;
+    }
     local = true;
     side = 1;
     me = "one";
     room = lobby(games[game], me);
     room.names = [nickname($("#nickname").value), nickname($("#second").value)];
+    if(cpu){
+      room.names[0] ||= t("Oyuncu","Player");
+      room.names[1]=t("Yapay zekâ","Computer");
+      room.state.white=room.state.turn=Number($("#color").value);
+    }
     apply(room, "two", { type: "join" });
     update();
+    if(game===3) window.scrollTo(0,0);
     return;
   }
   if (id === "flip") {
@@ -477,6 +601,7 @@ document.addEventListener("click", async (e) => {
   if (id === "host") {
     alt = $("#backup").checked;
     openRoom(makeCode(!alt), 1);
+    if(game===3)window.scrollTo(0,0);
   }
   if (id === "leave") {
     if (
@@ -485,6 +610,7 @@ document.addEventListener("click", async (e) => {
     )
       return;
     closed = true;
+    stopComputer();
     clearInterval(pulse);
     if (!local && ready && !departed) {
       await net?.send({ type: "leave", from: me }).catch(() => {});
@@ -496,7 +622,7 @@ document.addEventListener("click", async (e) => {
     try {
       if (!local) sessionStorage.removeItem(disk);
     } catch {}
-    location.replace(location.pathname + "?lang=" + lang);
+    location.replace(location.pathname + "?lang=" + lang + (cpu?"&game=chess":""));
   }
   if (id === "share")
     try {

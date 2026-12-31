@@ -8,7 +8,7 @@ const drawings = {
   k: '<path d="M24 5v10m-5-6h10"/><path d="M16 31Q3 14 18 16l6 6 6-6q15-2 2 15l2 4H14Z"/><path d="M16 30h16M24 21v6"/>',
 };
 export const icon = (p, color) =>
-  `<svg aria-hidden="true" class="piece ${color}" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${drawings[p]}<path d="M13 35h22l3 6H10Z"/></g></svg>`;
+  `<svg aria-hidden="true" class="piece ${color}" data-kind="${p}" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${drawings[p]}<path d="M13 35h22l3 6H10Z"/></g></svg>`;
 const names = {
   p: ["Piyon", "Pawn"],
   k: ["Şah", "King"],
@@ -17,9 +17,9 @@ const names = {
   n: ["At", "Knight"],
   r: ["Kale", "Rook"],
 };
-export function chessPanel(s, side, can, sel, flip, promote, t, local) {
+export function chessPanel(s, side, can, sel, flip, promote, t, local, cpu, volume, shake) {
   const b = engine(s),
-    white = (local || side === s.white) !== flip;
+    white = ((local && !cpu) || side === s.white) !== flip;
   const legal = can && sel ? b.moves({ square: sel, verbose: true }) : [];
   const last = s.moves.at(-1) || "";
   const reason = {
@@ -71,12 +71,13 @@ export function chessPanel(s, side, can, sel, flip, promote, t, local) {
           btn("decline", t("Reddet", "Decline"))
         : btn("decline", t("İptal", "Cancel")))
     : "";
-  return `<div class="chessline"><b>${s.winner ? reason[s.reason] : b.isCheck() ? t("Şah!", "Check!") : b.turn() === "w" ? t("Beyaz oynar", "White to move") : t("Siyah oynar", "Black to move")}</b>${btn("flip", t("Tahtayı çevir", "Flip board"))}</div>
+  return `<div class="chessline"><b>${s.winner ? reason[s.reason] : b.isCheck() ? t("Şah!", "Check!") : b.turn() === "w" ? t("Beyaz oynar", "White to move") : t("Siyah oynar", "Black to move")}</b><button data-act="view" aria-pressed="${volume}">3D</button><button data-act="shake" aria-pressed="${shake}">${t("Sarsıntı","Shake")} ${shake?"✓":"–"}</button>${btn("flip", t("Tahtayı çevir", "Flip board"))}</div>
  ${promote ? '<div class="promote">' + t("Terfi", "Promote") + ["q", "r", "b", "n"].map((p) => '<button data-promote="' + p + '" aria-label="' + t(...names[p]) + '">' + icon(p, b.turn()) + "</button>").join("") + btn("cancel", "×") + "</div>" : ""}
- <div class="board chess">${cells}</div>
+ <div class="studio"><div class="board chess">${cells}</div></div>
+ <div class="ledger panel">
  <div class="taken">${t("Alınan taşlar", "Captured")} · ${captured("w")}${captured("b")}</div>
- <div class="chessline">${!s.winner ? (local ? (s.moves.length ? btn("takeback", t("Geri al", "Undo")) : "") : response || (s.moves.length ? btn("undo", t("Geri alma iste", "Ask to undo")) : "") + btn("draw", t("Beraberlik öner", "Offer draw"))) + btn("resign", t("Terk et", "Resign")) : ""}</div>
- <div class="chessline"><b>${t("Hamleler", "Moves")} · ${moves.length}</b>${btn("pgn", "PGN ↓")}</div><div class="history">${moves.map((m, i) => (i % 2 ? "" : "<small>" + (1 + i / 2) + ".</small>") + "<span>" + m.san + "</span>").join("")}</div>`;
+ <div class="chessline">${!s.winner ? (local ? (s.moves.length > (cpu && s.white===2 ? 1 : 0) ? btn("takeback", t("Geri al", "Undo")) : "") : response || (s.moves.length ? btn("undo", t("Geri alma iste", "Ask to undo")) : "") + btn("draw", t("Beraberlik öner", "Offer draw"))) + btn("resign", t("Terk et", "Resign")) : ""}</div>
+ <div class="chessline"><b>${t("Hamleler", "Moves")} · ${moves.length}</b>${btn("pgn", "PGN ↓")}</div><div class="history">${moves.map((m, i) => (i % 2 ? "" : "<small>" + (1 + i / 2) + ".</small>") + "<span>" + m.san + "</span>").join("")}</div></div>`;
 }
 export function download(s, players) {
   const b = engine(s);
