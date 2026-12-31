@@ -30,8 +30,8 @@ if ($("body > main > .profile") && ["#demos","#finder","#matcher","#ask","#metri
 }
 if ($("#finder")) {
   const audiences = {
-    business: "denge atlas mercek pusula ongoru raf rota token orderflow signal nexus izlek-agent kovan-agents".split(" "),
-    tech: "denge atlas mercek pusula ongoru token orderflow signal yanki kitapeka pulse nexus kovan-agents minik-transformer izlek-agent git-master super-lig-predictor".split(" "),
+    business: "fis-defteri denge atlas mercek pusula ongoru raf rota token orderflow signal nexus izlek-agent kovan-agents".split(" "),
+    tech: "fis-defteri denge atlas mercek pusula ongoru token orderflow signal yanki kitapeka pulse nexus kovan-agents minik-transformer izlek-agent git-master super-lig-predictor".split(" "),
     learn: "learning arcade orbit mola motionlab ikibilet pati-adasi git-master minik-transformer super-lig-predictor".split(" ")
   };
   const cards = all("[data-project]");

@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fiş Defteri · Mehmet Özlü</title>
+<meta name="description" content="Fiş fotoğrafından ürünleri ve fiyatlarını çıkar. Bir ürünün adını arayarak o ay ne kadar harcadığını gör."><link rel="canonical" href="https://navycoder70.github.io/tr/projeler/fis-defteri/"><link rel="alternate" hreflang="tr" href="https://navycoder70.github.io/tr/projeler/fis-defteri/"><link rel="alternate" hreflang="en" href="https://navycoder70.github.io/en/projects/fis-defteri/">
+<meta property="og:title" content="Fiş Defteri · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="https://navycoder70.github.io/tr/projeler/fis-defteri/"><meta property="og:description" content="Fiş fotoğrafından ürünleri ve fiyatlarını çıkar. Bir ürünün adını arayarak o ay ne kadar harcadığını gör."><meta property="og:image" content="https://navycoder70.github.io/fis-defteri.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fiş Defteri","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://navycoder70.github.io/tr/projeler/fis-defteri/","author":{"@type":"Person","name":"Mehmet Özlü"}}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/receipt.css"><script defer src="/receipt.js"></script>
+<body><header><a class="brand" href="/tr/">MÖ<span>.</span></a><nav><a class="" href="/tr/">Ana Sayfa</a><a class="" href="/tr/solutions/">Kurumsal Çözümler</a><a class="" href="/tr/playground/">AI Lab</a><a class="" href="/tr/projeler/">Projeler</a><a class="" href="/tr/blog/">Teknik Yazılar</a><a class="" href="/tr/#experience">Hakkımda</a><a class="" href="/tr/#contact">İletişim</a></nav><div class="actions"><a class="light" href="/en/projects/fis-defteri/">EN</a><button id="theme" aria-label="Temayı değiştir">◐</button></div></header>
+<main>
+    <div class="case receipt-intro">
+      <small>Kişisel finans · Web uygulaması</small>
+      <h1>Fiş Defteri</h1><p>Fiş fotoğrafından ürünleri ve fiyatlarını çıkar. Bir ürünün adını arayarak o ay ne kadar harcadığını gör.</p>
+      <div class="actions"><a class="primary" href="#demo">Örnek fişi dene</a><a class="" href="/tr/blog/fis-defteri/">Fiş Defteri · Bir fişten aylık harcamaya</a></div>
+    </div>
+    <section id="demo" aria-labelledby="try-title">
+    <small>Etkileşimli örnek · kurgusal alışveriş</small>
+    <h2 id="try-title">Eksik bir lirayı bulabilir misin?</h2>
+    <p>İki fiyatı fişle karşılaştır. Yanlış okunan tutarı düzelt, ardından alışverişi örnek aya ekle.</p>
+    <div class="receipt-grid">
+      <div class="receipt-paper">
+        <strong>DENEME MARKET</strong>
+        <div><span>SÜT</span><b>32,50</b></div>
+        <div><span>EKMEK</span><b>15,00</b></div>
+        <div><span>TOPLAM</span><b>47,50 TL</b></div>
+        <i aria-hidden="true"></i>
+      </div>
+      <div class="receipt-check">
+        <h3>Tutarları kontrol et</h3>
+        <noscript>Fiyat kontrolünü denemek için JavaScript’i aç.</noscript>
+        <form id="receipt-form" hidden>
+          <label>Süt (₺)<input name="milk" value="31,50" autocomplete="off" inputmode="decimal" maxlength="8"></label>
+          <label>Ekmek (₺)<input name="bread" value="15,00" autocomplete="off" inputmode="decimal" maxlength="8"></label>
+          <output id="receipt-check" aria-live="polite"></output>
+          <div class="actions"><button class="primary" type="submit" disabled>Örnek aya ekle</button><button type="reset">Sıfırla</button></div>
+        </form>
+        <div class="receipt-total"><span>Örnek ay</span><strong id="receipt-month">₺1.249,50</strong></div>
+        <p id="receipt-detail">Ay başında yalnızca elektrik faturası var.</p>
+      </div>
+    </div>
+    <p class="fine">Bu örnek bir okuma hatasını canlandırır. Yalnızca bu sekmede çalışır. Fotoğraf yüklemez ve gider kaydetmez.</p>
+  </section>
+    <section><h2>Bu ay süte ne kadar verdim?</h2>
+    <p>Banka hareketlerinde markete ödediğim tutarı görüyorum. Süte ne kadar verdiğimi bulmak içinse fişleri tek tek okumam gerekiyordu. Bu yüzden ürün aramasını ekledim. Örnekte fiş 47,50 TL tutsa da “Ürün ve hizmetler” sekmesinde süt aradığımda yalnızca 32,50 TL hesaba giriyor.</p>
+    <figure class="receipt-shot"><img loading="lazy" src="/fis-defteri.png" width="1366" height="900" alt="Elektrik ve market giderlerini toplam 1.297 TL olarak gösteren aylık ekran"><figcaption>Uygulamanın örnek kayıtlarla alınmış ekran görüntüsü.</figcaption></figure></section>
+    <section><h2>Nasıl geliştirdim?</h2>
+      <p>Fişin üzerindeki Türkçe metni cihazda Tesseract.js ile okuyorum. Ürün satırlarını ayırıp indirimleri düşüyor, sonucu fişteki toplamla karşılaştırıyorum. Kullanıcı kaydetmeden önce tarihi ve fiyatları kontrol ediyor.</p>
+      <p>Arayüzü React ve TypeScript ile yazdım. İstekleri Cloudflare Workers üzerinde işliyorum. Harcamaları D1 veritabanında, kullanıcı saklamayı seçerse fotoğrafı R2 dosya deposunda tutuyorum. Her işlemde oturum açan hesabı kontrol ediyorum.</p>
+      <a class="primary" href="/tr/blog/fis-defteri/">Kontrolleri ve testleri incele</a>
+      <details><summary>Özel uygulamaya erişim</summary><p>Canlı gider defterine yalnızca hesap sahibi giriş yapabilir. Yukarıdaki örnek herkese açık.</p>
+      <a class="" href="https://fis-defteri-ozlu.candyladybird1024.chatgpt.site/">Hesap sahibi girişi</a></details>
+    </section></main><footer id="contact"><h2>İletişim</h2><p>Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.</p><div class="actions"><a class="" href="mailto:mehmetozlu0@gmail.com">mehmetozlu0@gmail.com</a><a class="" href="https://www.linkedin.com/in/mehmet-%C3%B6zl%C3%BC-88b704173/">LinkedIn ↗</a><a class="" href="https://github.com/navycoder70/">GitHub ↗</a><a class="" href="/Mehmet-Ozlu-AI-TR.pdf">Özgeçmişi gör</a></div></footer></body></html>

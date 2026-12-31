@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fiş Defteri · Mehmet Özlü</title>
+<meta name="description" content="Turn a receipt photo into a list of purchases. Search for one product to see how much you spent on it this month."><link rel="canonical" href="https://navycoder70.github.io/en/projects/fis-defteri/"><link rel="alternate" hreflang="tr" href="https://navycoder70.github.io/tr/projeler/fis-defteri/"><link rel="alternate" hreflang="en" href="https://navycoder70.github.io/en/projects/fis-defteri/">
+<meta property="og:title" content="Fiş Defteri · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="https://navycoder70.github.io/en/projects/fis-defteri/"><meta property="og:description" content="Turn a receipt photo into a list of purchases. Search for one product to see how much you spent on it this month."><meta property="og:image" content="https://navycoder70.github.io/fis-defteri.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fiş Defteri","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://navycoder70.github.io/en/projects/fis-defteri/","author":{"@type":"Person","name":"Mehmet Özlü"}}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/receipt.css"><script defer src="/receipt.js"></script>
+<body><header><a class="brand" href="/en/">MÖ<span>.</span></a><nav><a class="" href="/en/">Home</a><a class="" href="/en/solutions/">Business solutions</a><a class="" href="/en/playground/">AI Lab</a><a class="" href="/en/projects/">Projects</a><a class="" href="/en/blog/">Writing</a><a class="" href="/en/#experience">About</a><a class="" href="/en/#contact">Contact</a></nav><div class="actions"><a class="light" href="/tr/projeler/fis-defteri/">TR</a><button id="theme" aria-label="Toggle theme">◐</button></div></header>
+<main>
+    <div class="case receipt-intro">
+      <small>Personal finance · Full-stack application</small>
+      <h1>Fiş Defteri</h1><p>Turn a receipt photo into a list of purchases. Search for one product to see how much you spent on it this month.</p>
+      <div class="actions"><a class="primary" href="#demo">Try the receipt</a><a class="" href="/en/blog/fis-defteri/">Fiş Defteri · From a receipt to a monthly expense</a></div>
+    </div>
+    <section id="demo" aria-labelledby="try-title">
+    <small>Interactive example · fictional purchases</small>
+    <h2 id="try-title">Can you spot the missing lira?</h2>
+    <p>Compare the two prices with the receipt. Correct the misread amount, then add the purchase to a sample month.</p>
+    <div class="receipt-grid">
+      <div class="receipt-paper">
+        <strong>DENEME MARKET</strong>
+        <div><span>SÜT · Milk</span><b>32,50</b></div>
+        <div><span>EKMEK · Bread</span><b>15,00</b></div>
+        <div><span>TOPLAM · Total</span><b>47,50 TL</b></div>
+        <i aria-hidden="true"></i>
+      </div>
+      <div class="receipt-check">
+        <h3>Check the prices</h3>
+        <noscript>Enable JavaScript to try the price check.</noscript>
+        <form id="receipt-form" hidden>
+          <label>Milk (₺)<input name="milk" value="31,50" autocomplete="off" inputmode="decimal" maxlength="8"></label>
+          <label>Bread (₺)<input name="bread" value="15,00" autocomplete="off" inputmode="decimal" maxlength="8"></label>
+          <output id="receipt-check" aria-live="polite"></output>
+          <div class="actions"><button class="primary" type="submit" disabled>Add to sample month</button><button type="reset">Reset</button></div>
+        </form>
+        <div class="receipt-total"><span>Sample month</span><strong id="receipt-month">TRY 1,249.50</strong></div>
+        <p id="receipt-detail">The month starts with one electricity bill.</p>
+      </div>
+    </div>
+    <p class="fine">This example simulates a reading error. It runs in this tab without uploading images or saving expenses.</p>
+  </section>
+    <section><h2>What did I spend on milk?</h2>
+    <p>A bank statement gives you the grocery bill. I wanted to see the items inside it. I built a product search that adds only matching lines. Here, milk costs ₺32.50 even though the receipt totals ₺47.50.</p>
+    <figure class="receipt-shot"><img loading="lazy" src="/fis-defteri.png" width="1366" height="900" alt="Monthly view showing electricity and groceries for a total of 1,297 lira"><figcaption>Screenshot of the Turkish application with test data.</figcaption></figure></section>
+    <section><h2>How I built it</h2>
+      <p>I read Turkish receipts on the device with Tesseract.js. I parse each line, subtract discounts and compare the sum with the printed total. The user reviews the date and prices before saving.</p>
+      <p>I used React and TypeScript for the interface, Cloudflare Workers for the API and D1 for expenses. The owner can choose to keep a photo in R2. Each operation checks the signed-in account.</p>
+      <a class="primary" href="/en/blog/fis-defteri/">Read about the checks and tests</a>
+      <details><summary>Private app access</summary><p>Only the owner can sign in to the live expense tracker. The example above is open to everyone.</p>
+      <a class="" href="https://fis-defteri-ozlu.candyladybird1024.chatgpt.site/">Owner sign-in</a></details>
+    </section></main><footer id="contact"><h2>Get in touch</h2><p>Open to remote software engineering and applied AI roles.</p><div class="actions"><a class="" href="mailto:mehmetozlu0@gmail.com">mehmetozlu0@gmail.com</a><a class="" href="https://www.linkedin.com/in/mehmet-%C3%B6zl%C3%BC-88b704173/">LinkedIn ↗</a><a class="" href="https://github.com/navycoder70/">GitHub ↗</a><a class="" href="/Mehmet-Ozlu-AI-EN.pdf">View résumé</a></div></footer></body></html>

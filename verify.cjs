@@ -268,8 +268,21 @@ const { chromium } = require("playwright-core"),
                 .locator('script[type="application/ld+json"]')
                 .textContent(),
             )["@type"],
-            id === "learning" ? "Course" : "SoftwareSourceCode",
+            id === "learning" ? "Course" : id === "fis-defteri" ? "WebApplication" : "SoftwareSourceCode",
           );
+          if (id === "fis-defteri") {
+            const save = p.locator('#receipt-form [type=submit]');
+            assert(await save.isDisabled());
+            await p.fill('#receipt-form [name=milk]', "32,50");
+            await save.click();
+            assert.match(await p.innerText("#receipt-month"), /1[.,]297/);
+            assert(await save.isDisabled());
+            await p.click('#receipt-form [type=reset]');
+            assert.match(await p.innerText("#receipt-month"), /1[.,]249/);
+            assert.equal(await p.locator('main a[href*="github.com"]').count(),0);
+            await go(base + "blog/fis-defteri/");
+            assert(await p.isVisible('main a[href="' + prefix + 'fis-defteri/"]'));
+          }
           if (id === "atlas") {
             await p.waitForSelector("#query");
             await p.selectOption("#query", "1");

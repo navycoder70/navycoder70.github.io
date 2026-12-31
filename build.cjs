@@ -60,6 +60,7 @@ for (const lang of ["en", "tr"]) {
       const id = slug(a),
         i = list.indexOf(a);
       if (["minik-transformer", "izlek-agent"].includes(id)) return "/" + id + "/?lang=" + lang;
+      if (id === "fis-defteri") return path(id) + "#demo";
       if (id === "arcade") return duo;
       if (id === "kovan-agents") return "/kovan-agents/?id=1&lang=" + lang;
       if (id === "git-master") return "/git-master/";
@@ -84,9 +85,9 @@ for (const lang of ["en", "tr"]) {
       tu = tr ? route : other;
     const schema = project
       ? {
-          "@type": project[0] === "learning" ? "Course" : "SoftwareSourceCode",
+          "@type": project[0] === "learning" ? "Course" : project[2] ? "SoftwareSourceCode" : "WebApplication",
           name: project[1],
-          codeRepository: gh + project[2],
+          ...(project[2] ? { codeRepository: gh + project[2] } : { applicationCategory: "FinanceApplication", operatingSystem: "Web" }),
           url: host + route,
           author: { "@type": "Person", name: "Mehmet Özlü" },
         }
@@ -109,8 +110,8 @@ for (const lang of ["en", "tr"]) {
           };
     const html = `<!DOCTYPE html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Mehmet Özlü</title>
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${host + route}"><link rel="alternate" hreflang="tr" href="${host + tu}"><link rel="alternate" hreflang="en" href="${host + en}">
-<meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + (route.includes("/solutions/") ? "/showcase/excel.png" : img(project?.[0] || "bosphorus"))}"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route.includes("/solutions/") ? '<link rel="stylesheet" href="/solutions.css">' : ""}${route === archive ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>${route.endsWith("/blog/pusula-coder/")?'<link rel="stylesheet" href="/guide.css"><script defer src="/guide.js"></script>':""}
+<meta property="og:title" content="${title} · Mehmet Özlü"><meta property="og:type" content="website"><meta property="og:url" content="${host + route}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${host + (route.includes("/solutions/") ? "/showcase/excel.png" : img(project?.[0] || (route.endsWith("/blog/fis-defteri/") ? "fis-defteri" : "bosphorus")))}"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...schema })}</script><link rel="icon" href="data:,"><link rel="stylesheet" href="/portfolio.css">${route.includes("/solutions/") ? '<link rel="stylesheet" href="/solutions.css">' : ""}${route === archive ? '<script defer src="/concepts.js"></script>' : ""}<script defer src="/site.js"></script>${project?.[0] === "fis-defteri" ? '<link rel="stylesheet" href="/receipt.css"><script defer src="/receipt.js"></script>' : ""}${route.endsWith("/blog/pusula-coder/")?'<link rel="stylesheet" href="/guide.css"><script defer src="/guide.js"></script>':""}
 <body>${route === root ? '<p class="now">' + t("This month I’m checking how often Atlas ranks the right source first.", "Bu ay Atlas’ta doğru kaynağın ne sıklıkla ilk sıraya çıktığını inceliyorum.") + "</p>" : ""}<header>${link(root, "MÖ<span>.</span>", "brand")}<nav>${link(root,t("Home","Ana Sayfa"))}${link(root+"solutions/",t("Business solutions","Kurumsal Çözümler"))}${link(root+"playground/","AI Lab")}${link(archive,t("Projects","Projeler"))}${link(root+"blog/",t("Writing","Teknik Yazılar"))}${link(root+"#experience",t("About","Hakkımda"))}${link(root+"#contact",t("Contact","İletişim"))}</nav><div class="actions">${link(other, t("TR", "EN"), "light")}<button id="theme" aria-label="${t("Toggle theme", "Temayı değiştir")}">◐</button></div></header>
 <main>${body}</main><footer id="contact"><h2>${t("Get in touch", "İletişim")}</h2><p>${t("Open to remote software engineering and applied AI roles.", "Uzaktan yazılım mühendisliği ve uygulamalı yapay zekâ rollerine açığım.")}</p><div class="actions">${link("mailto:"+email,email)}${link(linkedin, "LinkedIn ↗")}${link(gh, "GitHub ↗")}${link(cv, t("View résumé", "Özgeçmişi gör"))}</div></footer></body></html>`;
     write(route, html);
@@ -149,7 +150,7 @@ for (const lang of ["en", "tr"]) {
   function card(a) {
     const i = list.indexOf(a),
       [id, name, repo] = a;
-    return `<article data-id="${id}" data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${ext.label(i === 13 ? 2 : 1)} · ${tags(a).slice(0, 4).map(label).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { "minik-transformer":t("1,808 weights · Turkish sample","1.808 ağırlık · Türkçe örnek"), "izlek-agent":t("54/56 · synthetic tool choices","54/56 · yapay araç seçimi testi"), arcade: t("4 online games · 9 solo puzzles","4 çevrimiçi oyun · 9 solo bulmaca"), "kovan-agents": t("5 agents · 100 scenarios","5 ajan · 100 senaryo"), "git-master": t("40 lessons · 12 scenarios", "40 ders · 12 senaryo"), yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), "pati-adasi": t("3 agents · 5 goals", "3 ajan · 5 hedef"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : id === "izlek-agent" ? t("Cached model scores · live CLI", "Kayıtlı model puanları · yerel çıkarım") : id === "arcade" ? t("Room codes · Two players","Oda kodu · İki oyuncu") : id === "ikibilet" ? t("Browser storage", "Tarayıcı depolaması") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${link(gh + repo, "GitHub")}</div></div></article>`;
+    return `<article data-id="${id}" data-project="${name}" data-tags="${a[3]}"><a href="${path(id)}" tabindex="-1" aria-hidden="true">${i === 3 ? '<div class="spark">' + ml.examples["1-43"].forecast.map((n) => '<i style="height:' + n * 1.6 + '%"></i>').join("") + "</div>" : '<img loading="lazy" src="' + img(id) + '" alt="">'}</a><div class="copy"><small>${ext.label(i === 13 ? 2 : 1)} · ${tags(a).slice(0, 4).map(label).join(" · ")}</small><h3>${link(path(id), name)}</h3><p>${text(a, 6)}</p><div class="badge">${metrics[i] || { "fis-defteri":t("Price check · sample receipt","Fiyat kontrolü · örnek fiş"), "minik-transformer":t("1,808 weights · Turkish sample","1.808 ağırlık · Türkçe örnek"), "izlek-agent":t("54/56 · synthetic tool choices","54/56 · yapay araç seçimi testi"), arcade: t("4 online games · 9 solo puzzles","4 çevrimiçi oyun · 9 solo bulmaca"), "kovan-agents": t("5 agents · 100 scenarios","5 ajan · 100 senaryo"), "git-master": t("40 lessons · 12 scenarios", "40 ders · 12 senaryo"), yanki: t("16/16 sample intents", "16/16 örnek komut"), kitapeka: t("547 book-years", "547 kitap-yıl"), pulse: "ESP32 · 128 × 64", motionlab: t("42 presets", "42 hazır hareket"), "pati-adasi": t("3 agents · 5 goals", "3 ajan · 5 hedef"), mola: t("Fictional cafés", "Kurgusal kafeler") }[id] || t("Browser demo", "Tarayıcı demosu")}</div><p class="fine">${i < 3 ? t("Synthetic browser demo · ", "Sentetik tarayıcı demosu · ") + (i === 2 ? "LangGraph / Python" : "Docker · " + t("Optional Ollama", "İsteğe bağlı Ollama")) : i === 3 ? t("Live LightGBM · Local API", "Canlı LightGBM · Yerel API") : id === "izlek-agent" ? t("Cached model scores · live CLI", "Kayıtlı model puanları · yerel çıkarım") : id === "arcade" ? t("Room codes · Two players","Oda kodu · İki oyuncu") : id === "fis-defteri" ? t("On-device OCR · private records","Cihazda metin okuma · özel kayıtlar") : id === "ikibilet" ? t("Browser storage", "Tarayıcı depolaması") : t("Local execution", "Yerel çalışır")}</p><div class="actions">${link(demo(a), t("Try demo", "Dene") + " ↗", "primary")}${link(path(id), t("Case study", "İnceleme"))}${repo ? link(gh + repo, "GitHub") : link(root + "blog/" + id + "/", t("How I built it","Nasıl yaptım?"))}</div></div></article>`;
   }
   function group(id, title, arr) {
     return (
@@ -165,10 +166,10 @@ for (const lang of ["en", "tr"]) {
   const groups = [
     [list.find(a=>a[0]==="izlek-agent"),list.find(a=>a[0]==="minik-transformer"),list.find(a=>a[0]==="kovan-agents"), list.find(a=>a[0]==="nexus"), list.find(a=>a[0]==="super-lig-predictor"), list[1], list[0], list[3], list[2]],
     [list[12], list[13]],
-    list.slice(4, 8),
+    [list.find(a => a[0] === "fis-defteri"), ...list.slice(4, 8)],
     [list.find(a => a[0] === "git-master"), list[8]],
     [...list.slice(9, 12), list[14]],
-    list.slice(15).filter(a=>!["minik-transformer","izlek-agent"].includes(a[0]) && a[0]!=="kovan-agents" && a[0]!=="git-master" && a[0]!=="nexus" && a[0]!=="super-lig-predictor"),
+    list.slice(15).filter(a=>!["fis-defteri","minik-transformer","izlek-agent"].includes(a[0]) && a[0]!=="kovan-agents" && a[0]!=="git-master" && a[0]!=="nexus" && a[0]!=="super-lig-predictor"),
   ];
 
   const summary = t(
@@ -190,17 +191,17 @@ for (const lang of ["en", "tr"]) {
     [
       "Frontend",
       "Arayüz",
-      "Angular,ECharts,Tailwind,SVG,CSS,Web Animations API",
+      "React,Angular,ECharts,Tailwind,SVG,CSS,Web Animations API",
     ],
     [
       "AI Engineering",
       "Yapay zekâ",
-      "RAG,Ollama,LangGraph,MCP,NLP,LightGBM,XGBoost,TreeSHAP,k-NN,scikit-learn",
+      "OCR,Tesseract.js,RAG,Ollama,LangGraph,MCP,NLP,LightGBM,XGBoost,TreeSHAP,k-NN,scikit-learn",
     ],
     [
       "Data",
       "Veri",
-      "Pandas,Plotly,Streamlit,NumPy,SQLite,PostgreSQL,Redis,SQL Server,DuckDB,Qdrant",
+      "R2,Pandas,Plotly,Streamlit,NumPy,SQLite,PostgreSQL,Redis,SQL Server,DuckDB,Qdrant",
     ],
     ["DevOps", "Altyapı", "Docker,PlatformIO,ESP32"],
     ["Architecture", "Mimari", "Data Processing,Agent Workflows"],
@@ -514,7 +515,8 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       "Varsayılan mod kaynak metni döndürür. Ollama ile üretim isteğe bağlıdır.",
     ),
   };
-  const posts = list.slice(0, 4).map(([id]) => {
+  const written = [...list.slice(0,4), list.find(a => a[0] === "fis-defteri")];
+  const posts = written.map(([id]) => {
     const [head, ...paras] = fs
       .readFileSync("writing/" + id + "." + lang + ".md", "utf8")
       .trim()
@@ -544,6 +546,7 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
     "<h1>" +
       t("Engineering notes", "Mühendislik notları") +
       "</h1><ol><li>" +
+      link(root + "blog/fis-defteri/",posts.at(-1)[0]) + "</li><li>" +
       link(guide.route,guide.title) + "</li><li>" +
       link(root + "blog/atlas-reader/", deep.article) +
       "</li><li>" +
@@ -555,10 +558,10 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
         ),
       ) +
       "</li>" +
-      posts
+      posts.slice(0,4)
         .map(
           ([title], i) =>
-            "<li>" + link(root + "blog/" + list[i][0] + "/", title) + "</li>",
+            "<li>" + link(root + "blog/" + written[i][0] + "/", title) + "</li>",
         )
         .join("") +
       "</ol>" +
@@ -566,21 +569,21 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
         .map(
           ([title, ...paras], i) =>
             '<section id="' +
-            list[i][0] +
+            written[i][0] +
             '"><small>' +
-            list[i][1] +
+            written[i][1] +
             " · " +
             Math.ceil(paras.join(" ").split(/\s+/).length / 180) +
             t(" min read", " dk okuma") +
             "</small><h2>" +
             esc(title) +
             '</h2><p class="flow">' +
-            list[i][5].replaceAll("|", " → ") +
+            written[i][5].replaceAll("|", " → ") +
             "</p>" +
-            article(paras, list[i][0]) +
+            article(paras, written[i][0]) +
             link(
-              path(list[i][0]),
-              t("See the evidence", "Ölçümleri incele") + " →",
+              path(written[i][0]),
+              written[i][0] === "fis-defteri" ? t("Try the receipt","Örnek fişi dene") : t("See the evidence", "Ölçümleri incele") + " →",
             ) +
             "</section>",
         )
@@ -588,16 +591,16 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
   );
   posts.forEach(([title, ...body], i) =>
     page(
-      root + "blog/" + list[i][0] + "/",
+      root + "blog/" + written[i][0] + "/",
       title,
       body[0],
       "<h1>" +
         esc(title) +
         "</h1><p class=flow>" +
-        list[i][5].replaceAll("|", " → ") +
+        written[i][5].replaceAll("|", " → ") +
         "</p>" +
-        article(body, list[i][0]) +
-        link(path(list[i][0]), list[i][1]),
+        article(body, written[i][0]) +
+        link(path(written[i][0]), written[i][1]),
     ),
   );
   page(
@@ -675,6 +678,10 @@ ${group("experiments", t("Engineering experiments", "Mühendislik deneyleri"), g
       '</button><p id="timing"></p>',
   );
   for (const [i, a] of list.entries()) {
+    if (a[0] === "fis-defteri") {
+      require("./receipt.cjs")({t, path, root, page, link, project:a, text, title:posts.at(-1)[0]});
+      continue;
+    }
     const [id, name, repo, tech, file, diagram] = a,
       build = builds[repo],
       code = gh + repo + "/blob/" + (build?.sha || "main") + "/";

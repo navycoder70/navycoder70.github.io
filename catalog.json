@@ -356,5 +356,19 @@
     "Taslak aracını kapat veya puan eşiğini yükselt. Öneri ayarlarına uymadığında ajan durur.",
     "I trained 3,498 output adapter weights on frozen SmolLM2. On 56 synthetic prompts using two unseen formats, tool selection rose from 3 to 54 correct. Both mistakes concerned returns. The demo reads precomputed scores. The local CLI runs the model at each decision.",
     "SmolLM2’yi sabit tutup çıktı katmanına eklenen 3.498 ağırlığı eğittim. İki yeni kalıpla hazırlanan 56 yapay örnekte doğru araç seçimi 3’ten 54’e yükseldi. İki hata da iade görevinde gerçekleşti. Demo kayıtlı puanları okur. Yerel komut satırı sürümü her kararda modeli çalıştırır."
+  ],
+  [
+    "fis-defteri",
+    "Fiş Defteri",
+    null,
+    "OCR,React,TypeScript,Tesseract.js,Cloudflare,D1,R2,REST API",
+    null,
+    "Tesseract.js|React|Cloudflare Workers|D1 + R2",
+    "Turn a receipt photo into a list of purchases. Search for one product to see how much you spent on it this month.",
+    "Fiş fotoğrafından ürünleri ve fiyatlarını çıkar. Bir ürünün adını arayarak o ay ne kadar harcadığını gör.",
+    "Compare the two prices with the receipt. Correct the misread amount, then add the purchase to a sample month.",
+    "İki fiyatı fişle karşılaştır. Yanlış okunan tutarı düzelt, ardından alışverişi örnek aya ekle.",
+    "I read Turkish receipts on the device with Tesseract.js. I parse each line, subtract discounts and compare the sum with the printed total. The user reviews the date and prices before saving.",
+    "Fişin üzerindeki Türkçe metni cihazda Tesseract.js ile okuyorum. Ürün satırlarını ayırıp indirimleri düşüyor, sonucu fişteki toplamla karşılaştırıyorum. Kullanıcı kaydetmeden önce tarihi ve fiyatları kontrol ediyor."
   ]
 ]
